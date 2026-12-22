@@ -7,7 +7,7 @@ import { backgroundMaterial, zOffset } from 'expo-pico6';
 export default function Card() {
   return (
     <Host matchContents>
-      <Column modifiers={[backgroundMaterial({ style: 'Thick' }), zOffset(${12 + (n % 4) * 8}), paddingAll(24)]}>
+      <Column modifiers={[zOffset(${12 + (n % 4) * 8}), backgroundMaterial({ style: 'Thick' }), paddingAll(24)]}>
         <Text>Dynamic JSX bundle #${n}</Text>
       </Column>
     </Host>
@@ -22,7 +22,7 @@ const { Column, Text } = require('@expo/ui/jetpack-compose');
 const { paddingAll } = require('@expo/ui/jetpack-compose/modifiers');
 const { backgroundMaterial, zOffset } = require('expo-pico6');
 module.exports = () => jsx(Column, {
-  modifiers: [backgroundMaterial({ style: 'Regular' }), zOffset(${12 + (n % 4) * 8}), paddingAll(24)],
+  modifiers: [zOffset(${12 + (n % 4) * 8}), backgroundMaterial({ style: 'Regular' }), paddingAll(24)],
   children: jsx(Text, { children: 'Dynamic JS bundle #${n}' }),
 });
 `;

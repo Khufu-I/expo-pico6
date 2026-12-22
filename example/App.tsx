@@ -23,7 +23,7 @@ function StaticScreen() {
     <Host style={styles.fill}>
       <Column modifiers={[fillMaxSize(), paddingAll(32)]} verticalArrangement={{ spacedBy: 16 }}>
         <Column
-          modifiers={[backgroundMaterial({ style: 'Regular', highlight: 'Automatic' }), zOffset(24), paddingAll(16)]}>
+          modifiers={[zOffset(24), backgroundMaterial({ style: 'Thick', highlight: 'Visible' }), paddingAll(16)]}>
           <Text>Interactive 3D Preview</Text>
           <Text>{status}</Text>
           <SpatialModelView
@@ -34,12 +34,20 @@ function StaticScreen() {
             modifiers={[size(240, 240)]}
           />
         </Column>
-        <Row modifiers={[rotate3D({ degree: 20, axis: 'Y', pivot: 'Left' })]}>
-          <Text>Rotated 20° around Y</Text>
+        {/* NegY swings the right edge towards the viewer. Y would swing it behind the window. */}
+        <Row
+          modifiers={[
+            rotate3D({ degree: 20, axis: 'NegY', pivot: 'Left' }),
+            backgroundMaterial({ style: 'Thick', highlight: 'Visible' }),
+            paddingAll(16),
+          ]}>
+          <Text>Rotated 20° around -Y</Text>
         </Row>
       </Column>
       <Subwindow placement="Default" offset={24} rotation3D={{ degree: 12, axis: 'NegY', pivot: 'Left' }}>
-        <Text>Inspector Panel</Text>
+        <Column modifiers={[paddingAll(24)]}>
+          <Text>Inspector Panel</Text>
+        </Column>
       </Subwindow>
     </Host>
   );

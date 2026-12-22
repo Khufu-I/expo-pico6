@@ -29,6 +29,11 @@ export const backgroundMaterial = (params: BackgroundMaterialParams = {}): Modif
   ...params,
 });
 
+/**
+ * Rotates content in 3D. A positive angle around `Y` moves the right edge away from the viewer, so
+ * inside a window it can disappear behind the window's background. Use `NegY`, or put `zOffset`
+ * first, to keep it in front.
+ */
 export const rotate3D = (rotation: Rotation3DInput): ModifierConfig => ({
   $type: 'rotate3D',
   ...resolveRotation(rotation),
