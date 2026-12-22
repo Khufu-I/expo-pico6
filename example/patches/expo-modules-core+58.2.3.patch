@@ -1,0 +1,181 @@
+diff --git a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/AppContext.kt b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/AppContext.kt
+index e0b9f46..53df14e 100644
+--- a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/AppContext.kt
++++ b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/AppContext.kt
+@@ -5,7 +5,7 @@ import android.content.Context
+ import android.content.Intent
+ import android.os.Handler
+ import android.os.HandlerThread
+-import androidx.appcompat.app.AppCompatActivity
++import androidx.fragment.app.FragmentActivity
+ import com.facebook.react.bridge.ReactApplicationContext
+ import com.facebook.react.modules.network.OkHttpClientProvider
+ import expo.modules.adapters.react.NativeModulesProxy
+@@ -302,8 +302,8 @@ class AppContext(
+     // If the current activity is null, it means that the current React context was destroyed.
+     // We can just return here.
+     val activity = currentActivity ?: return
+-    check(activity is AppCompatActivity) {
+-      "Current Activity is of incorrect class, expected AppCompatActivity, received ${currentActivity?.localClassName}"
++    check(activity is FragmentActivity) {
++      "Current Activity is of incorrect class, expected FragmentActivity, received ${currentActivity?.localClassName}"
+     }
+ 
+     // We need to re-register activity contracts when reusing AppContext with new Activity after host destruction.
+@@ -326,8 +326,8 @@ class AppContext(
+ 
+   internal fun onHostDestroy() {
+     currentActivity?.let {
+-      check(it is AppCompatActivity) {
+-        "Current Activity is of incorrect class, expected AppCompatActivity, received ${currentActivity?.localClassName}"
++      check(it is FragmentActivity) {
++        "Current Activity is of incorrect class, expected FragmentActivity, received ${currentActivity?.localClassName}"
+       }
+ 
+       activityResultsManager.onHostDestroy(it)
+diff --git a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/AppCompatActivityAware.kt b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/AppCompatActivityAware.kt
+index cd90a84..be2f792 100644
+--- a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/AppCompatActivityAware.kt
++++ b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/AppCompatActivityAware.kt
+@@ -1,14 +1,14 @@
+ package expo.modules.kotlin.activityaware
+ 
+ import android.app.Activity
+-import androidx.appcompat.app.AppCompatActivity
++import androidx.fragment.app.FragmentActivity
+ import expo.modules.kotlin.AppContext
+ import kotlinx.coroutines.suspendCancellableCoroutine
+ 
+ /**
+  * Similar to [androidx.activity.contextaware.ContextAware]
+  *
+- * A [AppCompatActivityAware] class is associated with a [AppCompatActivity] sometime after
++ * A [AppCompatActivityAware] class is associated with a [FragmentActivity] sometime after
+  * the [Activity] is passed down to the [AppContext] in [AppContext.onHostResume].
+  * By adding a [OnActivityAvailableListener] you can receive a callback for that event.
+  */
+@@ -25,19 +25,19 @@ interface AppCompatActivityAware {
+ /**
+  * Similar to [androidx.activity.contextaware.ContextAware] from `androidx.activity:activity-kts`
+  *
+- * Run [onActivityAvailable] when the [AppCompatActivity] becomes available and resume with the result.
++ * Run [onActivityAvailable] when the [FragmentActivity] becomes available and resume with the result.
+  *
+- * If the [AppCompatActivity] is already available, [onActivityAvailable] will be synchronously
++ * If the [FragmentActivity] is already available, [onActivityAvailable] will be synchronously
+  * called on the current coroutine context. Otherwise, [onActivityAvailable] will be called on the
+  * the UI thread immediately when the [Activity] becomes available.
+  *
+  * No matter how many times [Activity] will become available callback would be called only once.
+  */
+ suspend inline fun <R> AppCompatActivityAware.withActivityAvailable(
+-  crossinline onActivityAvailable: (AppCompatActivity) -> R
++  crossinline onActivityAvailable: (FragmentActivity) -> R
+ ): R = suspendCancellableCoroutine { continuation ->
+   val listener = object : OnActivityAvailableListener {
+-    override fun onActivityAvailable(activity: AppCompatActivity) {
++    override fun onActivityAvailable(activity: FragmentActivity) {
+       if (continuation.isActive) {
+         removeOnActivityAvailableListener(this)
+         continuation.resumeWith(runCatching { onActivityAvailable(activity) })
+diff --git a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/AppCompatActivityAwareHelper.kt b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/AppCompatActivityAwareHelper.kt
+index c60b49e..b67c27d 100644
+--- a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/AppCompatActivityAwareHelper.kt
++++ b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/AppCompatActivityAwareHelper.kt
+@@ -1,6 +1,6 @@
+ package expo.modules.kotlin.activityaware
+ 
+-import androidx.appcompat.app.AppCompatActivity
++import androidx.fragment.app.FragmentActivity
+ import java.lang.ref.WeakReference
+ import java.util.concurrent.CopyOnWriteArrayList
+ 
+@@ -12,9 +12,9 @@ import java.util.concurrent.CopyOnWriteArrayList
+ class AppCompatActivityAwareHelper : AppCompatActivityAware {
+   val listeners = CopyOnWriteArrayList<OnActivityAvailableListener>()
+ 
+-  private var activityReference = WeakReference<AppCompatActivity>(null)
++  private var activityReference = WeakReference<FragmentActivity>(null)
+ 
+-  fun dispatchOnActivityAvailable(activity: AppCompatActivity) {
++  fun dispatchOnActivityAvailable(activity: FragmentActivity) {
+     this.activityReference = WeakReference(activity)
+ 
+     activity.runOnUiThread {
+diff --git a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/OnActivityAvailableListener.kt b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/OnActivityAvailableListener.kt
+index 2ca96ef..1d95753 100644
+--- a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/OnActivityAvailableListener.kt
++++ b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityaware/OnActivityAvailableListener.kt
+@@ -1,12 +1,12 @@
+ package expo.modules.kotlin.activityaware
+ 
+ import androidx.annotation.UiThread
+-import androidx.appcompat.app.AppCompatActivity
++import androidx.fragment.app.FragmentActivity
+ 
+ /**
+  * Similar to [androidx.activity.contextaware.OnContextAvailableListener]
+  *
+- * Listener for receiving a callback at the first moment a [AppCompatActivity] is made
++ * Listener for receiving a callback at the first moment a [FragmentActivity] is made
+  * available to the [AppCompatActivityAware] class.
+  */
+ fun interface OnActivityAvailableListener {
+@@ -14,5 +14,5 @@ fun interface OnActivityAvailableListener {
+    * This callback will be called on UI thread.
+    */
+   @UiThread
+-  fun onActivityAvailable(activity: AppCompatActivity)
++  fun onActivityAvailable(activity: FragmentActivity)
+ }
+diff --git a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityresult/ActivityResultsManager.kt b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityresult/ActivityResultsManager.kt
+index 9573f91..fb32380 100644
+--- a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityresult/ActivityResultsManager.kt
++++ b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityresult/ActivityResultsManager.kt
+@@ -2,7 +2,7 @@ package expo.modules.kotlin.activityresult
+ 
+ import android.app.Activity
+ import android.content.Intent
+-import androidx.appcompat.app.AppCompatActivity
++import androidx.fragment.app.FragmentActivity
+ import androidx.lifecycle.Lifecycle
+ import expo.modules.kotlin.AppContext
+ import expo.modules.kotlin.activityaware.AppCompatActivityAware
+@@ -57,11 +57,11 @@ class ActivityResultsManager(
+    * If you want to add some mechanism that fires only once (similar to how [Activity.onCreate] works),
+    * then use `init` block with [withActivityAvailable].
+    */
+-  fun onHostResume(activity: AppCompatActivity) {
++  fun onHostResume(activity: FragmentActivity) {
+     activityAwareHelper.dispatchOnActivityAvailable(activity)
+   }
+ 
+-  fun onHostDestroy(activity: AppCompatActivity) {
++  fun onHostDestroy(activity: FragmentActivity) {
+     registry.persistInstanceState(activity)
+   }
+ 
+diff --git a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityresult/AppContextActivityResultRegistry.kt b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityresult/AppContextActivityResultRegistry.kt
+index 4955e93..95a7755 100644
+--- a/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityresult/AppContextActivityResultRegistry.kt
++++ b/node_modules/expo-modules-core/android/src/main/java/expo/modules/kotlin/activityresult/AppContextActivityResultRegistry.kt
+@@ -17,7 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts.RequestMultiple
+ import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
+ import androidx.activity.result.contract.ActivityResultContracts.StartIntentSenderForResult
+ import androidx.annotation.MainThread
+-import androidx.appcompat.app.AppCompatActivity
++import androidx.fragment.app.FragmentActivity
+ import androidx.core.app.ActivityCompat
+ import androidx.lifecycle.Lifecycle
+ import androidx.lifecycle.LifecycleEventObserver
+@@ -87,8 +87,8 @@ class AppContextActivityResultRegistry(
+ 
+   private val pendingResults = Bundle/*<String, ActivityResult>*/()
+ 
+-  private val activity: AppCompatActivity
+-    get() = requireNotNull(currentActivityProvider.currentActivity as? AppCompatActivity) { "Current Activity is not available at the moment" }
++  private val activity: FragmentActivity
++    get() = requireNotNull(currentActivityProvider.currentActivity as? FragmentActivity) { "Current Activity is not available at the moment" }
+ 
+   /**
+    * This method body is adapted mainly from [ComponentActivity.mActivityResultRegistry]

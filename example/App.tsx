@@ -1,0 +1,116 @@
+import { Button, Column, Host, Row, Text } from '@expo/ui/jetpack-compose';
+import { fillMaxSize, paddingAll, size } from '@expo/ui/jetpack-compose/modifiers';
+import {
+  backgroundMaterial,
+  DynamicBundleHost,
+  type DynamicBundleHostRef,
+  rotate3D,
+  SpatialModelView,
+  Subwindow,
+  TabBar,
+  zOffset,
+} from 'expo-pico6';
+import { useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { jsBundle, jsxBundle } from './bundles';
+
+const MODEL = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb';
+
+function StaticScreen() {
+  const [status, setStatus] = useState('Loading model…');
+  return (
+    <Host style={styles.fill}>
+      <Column modifiers={[fillMaxSize(), paddingAll(32)]} verticalArrangement={{ spacedBy: 16 }}>
+        <Column
+          modifiers={[backgroundMaterial({ style: 'Regular', highlight: 'Automatic' }), zOffset(24), paddingAll(16)]}>
+          <Text>Interactive 3D Preview</Text>
+          <Text>{status}</Text>
+          <SpatialModelView
+            source={{ uri: MODEL }}
+            animation={{ repeat: -1 }}
+            onSuccess={({ animations }) => setStatus(`Loaded, clips: ${animations.join(', ') || 'none'}`)}
+            onError={({ message }) => setStatus(`Failed: ${message}`)}
+            modifiers={[size(240, 240)]}
+          />
+        </Column>
+        <Row modifiers={[rotate3D({ degree: 20, axis: 'Y', pivot: 'Left' })]}>
+          <Text>Rotated 20° around Y</Text>
+        </Row>
+      </Column>
+      <Subwindow placement="Default" offset={24} rotation3D={{ degree: 12, axis: 'NegY', pivot: 'Left' }}>
+        <Text>Inspector Panel</Text>
+      </Subwindow>
+    </Host>
+  );
+}
+
+const nextFrame = () => new Promise(requestAnimationFrame);
+
+function DynamicScreen() {
+  const host = useRef<DynamicBundleHostRef>(null);
+  const count = useRef(1);
+  const [log, setLog] = useState('');
+
+  // Gate 3: 50 swaps, reporting JS-side time from load() to the next frame.
+  const stress = async () => {
+    const times: number[] = [];
+    for (let i = 0; i < 50; i++) {
+      const start = performance.now();
+      await host.current?.load({ code: jsBundle(++count.current) });
+      await nextFrame();
+      times.push(performance.now() - start);
+    }
+    const mean = times.reduce((a, b) => a + b, 0) / times.length;
+    setLog(`50 swaps: mean ${mean.toFixed(1)} ms, max ${Math.max(...times).toFixed(1)} ms`);
+  };
+
+  const swap = async (code: string, format: 'js' | 'jsx') => {
+    try {
+      setLog(`Revision ${await host.current?.load({ code, format })}`);
+    } catch (e) {
+      setLog(String(e));
+    }
+  };
+
+  return (
+    <View style={styles.fill}>
+      <Host style={styles.controls}>
+        <Column modifiers={[paddingAll(16)]}>
+          <Row horizontalArrangement={{ spacedBy: 12 }}>
+            <Button onClick={() => swap(jsBundle(++count.current), 'js')}><Text>Swap JS</Text></Button>
+            <Button onClick={() => swap(jsxBundle(++count.current), 'jsx')}><Text>Swap JSX</Text></Button>
+            <Button onClick={() => swap(`require('fs')`, 'js')}><Text>Blocked import</Text></Button>
+            <Button onClick={stress}><Text>50 swaps</Text></Button>
+          </Row>
+          <Text>{log}</Text>
+        </Column>
+      </Host>
+      <DynamicBundleHost
+        ref={host}
+        style={styles.fill}
+        source={{ code: jsxBundle(1), format: 'jsx' }}
+        fallback={<Text>No bundle</Text>}
+        onError={(e) => setLog(String(e))}
+      />
+    </View>
+  );
+}
+
+export default function App() {
+  const [tab, setTab] = useState('static');
+  return (
+    <View style={styles.fill}>
+      <Host matchContents>
+        <TabBar
+          items={[{ key: 'static', title: 'Spatial UI' }, { key: 'dynamic', title: 'Dynamic JS' }]}
+          selectedKey={tab}
+          onSelect={setTab}
+        />
+      </Host>
+      {tab === 'static' ? <StaticScreen /> : <DynamicScreen />}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({ fill: { flex: 1 }, controls: { height: 140 } });

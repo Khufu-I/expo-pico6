@@ -1,0 +1,2 @@
+// Expo resolves autolinked plugins as group:id, so this must equal the plugin id.
+rootProject.name = 'expo-pico-compose-compat'
