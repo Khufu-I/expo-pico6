@@ -1,4 +1,4 @@
-package expo.modules.pico6
+package expo.modules.pico6.runtime
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
