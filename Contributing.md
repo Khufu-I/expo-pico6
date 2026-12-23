@@ -23,7 +23,9 @@ Use Kotlin instead of Java, targeting the latest Kotlin version supported by the
 
 ### TypeScript
 
-Use TypeScript instead of JavaScript, targeting the latest TypeScript version supported by the project with strict type checking enabled. Write elegant, easy-to-understand code using modern TypeScript and standard library features where they improve clarity and safety, such as `const`, `readonly`, discriminated unions, `satisfies`, `as const`, optional chaining, and nullish coalescing. Avoid `any`; use `unknown` and narrow types explicitly.
+Use TypeScript instead of JavaScript, targeting the latest TypeScript version supported by the project with strict type checking enabled. Write elegant, easy-to-understand code using modern TypeScript and standard JavaScript features where they improve clarity and safety—prefer ES modules (`import`/`export` and dynamic `import()`) over CommonJS `require`/`module.exports` (except where a tool entrypoint requires CommonJS), and use `const`, `readonly`, discriminated unions, `satisfies`, `as const`, `Object.hasOwn`, optional chaining, and nullish coalescing. Avoid `any`; use `unknown` and narrow types explicitly.
+
+In Node.js code (scripts, plugins, and tests), import built-in modules with the `node:` prefix (`node:fs/promises`, `node:path`, `node:test`, `node:assert/strict`) and prefer modern async/promise-based Node.js APIs (such as `node:fs/promises` with `async`/`await`, built-in `fetch`, and native Node test/TypeScript support) over legacy callback or synchronous variants whenever asynchronous execution is supported.
 
 ## Verification
 
