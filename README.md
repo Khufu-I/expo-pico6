@@ -4,7 +4,7 @@ PICO OS 6 Spatial UI for Expo, built on `@expo/ui`. Android / PICO only. Require
 
 ## Setup
 
-1. Copy `patches/` into your app, and add `patch-package` with `"postinstall": "patch-package"`.
+1. Copy `packages/ui/patches/` into your app, and add `patch-package` with `"postinstall": "patch-package"`.
 2. In the app's `package.json`:
    ```json
    "expo": { "autolinking": { "android": { "buildFromSource": ["expo-ui"] } } }
@@ -34,7 +34,7 @@ Plugin options: `bomVersion`, `defaultWindowSize`, `materialBackground`, `archit
 | React Native 0.87 | 0.88 | No Expo SDK ships 0.87 |
 | Stock `expo-modules-core` | patched | Requires `AppCompatActivity`; PICO's launch activity is a `FragmentActivity` |
 | Stock `@expo/ui` | patched, built from source | PICO replaces parts of Compose with its own fork, which lacks `KeyboardType.PasswordVisible` |
-| Stock Material3 | calls rewritten at build time | Material3 calls 13 Compose methods the fork lacks. See `compose-compat-gradle-plugin`. |
+| Stock Material3 | calls rewritten at build time | Material3 calls 13 Compose methods the fork lacks. See `packages/ui/compose-compat-gradle-plugin`. |
 
 Re-check the last three rows whenever you upgrade Expo or the PICO SDK.
 

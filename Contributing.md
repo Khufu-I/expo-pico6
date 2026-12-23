@@ -27,7 +27,7 @@ Use TypeScript instead of JavaScript, targeting the latest TypeScript version su
 
 ## Verification
 
-Before opening or updating a pull request, run:
+Before opening or updating a pull request, run in `packages/ui/` and `apps/example/`:
 
 * `npm run typecheck`
 * `npm run build`
@@ -35,7 +35,7 @@ Before opening or updating a pull request, run:
 
 ## Device Checks
 
-Run `example/` on a headset or the PICO emulator:
+Run `apps/example/` on a headset or the PICO emulator:
 
 1. The app launches.
 2. The static screen shows depth, material, the model and the subwindow correctly.

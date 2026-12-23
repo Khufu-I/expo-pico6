@@ -1,7 +1,7 @@
 const { getDefaultConfig } = require('expo/metro-config');
 const path = require('path');
 
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '../../packages/ui');
 const config = getDefaultConfig(__dirname);
 const escape = (p) => p.replace(/[/\\.]/g, '\\$&');
 

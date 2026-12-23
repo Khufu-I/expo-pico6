@@ -12,7 +12,7 @@
       "package": "com.example.pico6"
     },
     "plugins": [
-      "../app.plugin.js"
+      "../../packages/ui/app.plugin.js"
     ]
   }
 }

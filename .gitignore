@@ -1,8 +1,8 @@
 node_modules/
 build/
-!android/build.gradle
-example/android/
-example/.expo/
+!packages/ui/android/build.gradle
+apps/example/android/
+apps/example/.expo/
 .gradle/
 *.tsbuildinfo
 dist/
