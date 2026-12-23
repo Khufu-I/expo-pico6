@@ -19,7 +19,6 @@ android {
   defaultConfig {
     versionCode 1
     versionName '0.1.0'
-    consumerProguardFiles 'proguard-rules.pro'
   }
   buildFeatures {
     compose true
@@ -42,6 +41,5 @@ dependencies {
   implementation('com.pico.spatial.ui:foundation')
   implementation('com.pico.spatial.ui:design')
 
-  implementation 'androidx.fragment:fragment-ktx:1.8.9'
   implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
 }

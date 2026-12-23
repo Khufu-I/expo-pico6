@@ -13,7 +13,9 @@ import path from 'node:path';
 
 import withComposeCompat, { upsertBlock } from '@expo-pico6/compose-compat';
 
-import pkg from '../../../package.json';
+import pkg from '../../package.json';
+
+export { upsertBlock };
 
 export type RuntimePluginProps = {
   /** PICO Spatial SDK BOM version. */
@@ -153,4 +155,4 @@ const withPicoRuntime: ConfigPlugin<RuntimePluginProps | void> = (config, props)
   return withBootstrap(config);
 };
 
-export default createRunOncePlugin(withPicoRuntime, `${pkg.name}/runtime`, pkg.version);
+export default createRunOncePlugin(withPicoRuntime, TAG, pkg.version);
