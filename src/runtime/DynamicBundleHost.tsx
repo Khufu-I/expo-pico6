@@ -18,7 +18,7 @@ const MODULES = Object.freeze({
   'react/jsx-runtime': JsxRuntime,
   '@expo/ui/jetpack-compose': Object.freeze({ ...ExpoUI, Host: PassthroughHost }),
   '@expo/ui/jetpack-compose/modifiers': ExpoUIModifiers,
-  'expo-pico6': Object.freeze({ ...SpatialComponents, ...SpatialModifiers }),
+  '@expo-pico6/ui': Object.freeze({ ...SpatialComponents, ...SpatialModifiers }),
 });
 
 export type DynamicBundleSource = ({ code: string } | { uri: string }) & {

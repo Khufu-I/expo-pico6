@@ -9,7 +9,7 @@ import {
   Subwindow,
   TabBar,
   zOffset,
-} from 'expo-pico6';
+} from '@expo-pico6/ui';
 import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 

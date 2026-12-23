@@ -1,5 +1,5 @@
 {
-  "name": "expo-pico6",
+  "name": "@expo-pico6/ui",
   "version": "0.1.0",
   "description": "PICO OS 6 Spatial UI components and modifiers for Expo, on top of @expo/ui",
   "license": "MIT",

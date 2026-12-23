@@ -8,7 +8,7 @@ export const Z_OFFSET_WARNING_DP = 60;
 export function zOffset(z: number): ModifierConfig {
   if (__DEV__ && Math.abs(z) > Z_OFFSET_WARNING_DP) {
     console.warn(
-      `[expo-pico6] zOffset(${z}) exceeds ${Z_OFFSET_WARNING_DP} dp and may be clipped by a planar window.`
+      `[@expo-pico6/ui] zOffset(${z}) exceeds ${Z_OFFSET_WARNING_DP} dp and may be clipped by a planar window.`
     );
   }
   return { $type: 'zOffset', z };

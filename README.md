@@ -1,4 +1,4 @@
-# expo-pico6
+# @expo-pico6/ui
 
 PICO OS 6 Spatial UI for Expo, built on `@expo/ui`. Android / PICO only. Requires Expo SDK 58 (React Native 0.88).
 
@@ -9,7 +9,7 @@ PICO OS 6 Spatial UI for Expo, built on `@expo/ui`. Android / PICO only. Require
    ```json
    "expo": { "autolinking": { "android": { "buildFromSource": ["expo-ui"] } } }
    ```
-3. In `app.json`: `"plugins": ["expo-pico6"]`
+3. In `app.json`: `"plugins": ["@expo-pico6/ui"]`
 4. `npx expo prebuild --platform android --clean && npx expo run:android`
 
 Prebuild stops with an explanation if step 1 or 2 is missing.
