@@ -1,10 +1,9 @@
 import * as ExpoUI from '@expo/ui/jetpack-compose';
 import * as ExpoUIModifiers from '@expo/ui/jetpack-compose/modifiers';
+import * as SpatialUI from '..';
 import * as React from 'react';
 import * as JsxRuntime from 'react/jsx-runtime';
 
-import * as SpatialComponents from '../components';
-import * as SpatialModifiers from '../modifiers';
 import { type BundleFormat, evaluateBundle } from './evaluate';
 
 /**
@@ -18,7 +17,7 @@ const MODULES = Object.freeze({
   'react/jsx-runtime': JsxRuntime,
   '@expo/ui/jetpack-compose': Object.freeze({ ...ExpoUI, Host: PassthroughHost }),
   '@expo/ui/jetpack-compose/modifiers': ExpoUIModifiers,
-  '@expo-pico6/ui': Object.freeze({ ...SpatialComponents, ...SpatialModifiers }),
+  '@expo-pico6/ui': Object.freeze({ ...SpatialUI }),
 });
 
 export type DynamicBundleSource = ({ code: string } | { uri: string }) & {
