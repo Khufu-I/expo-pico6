@@ -8,13 +8,14 @@ import {
   withMainActivity,
   withMainApplication,
   withProjectBuildGradle,
+  withSettingsGradle,
 } from 'expo/config-plugins';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const pkg = require('../../package.json') as { name: string; version: string };
+import pkg from '../../package.json';
 
-export type ExpoPico6PluginProps = {
+export type RuntimePluginProps = {
   /** PICO Spatial SDK BOM version. */
   bomVersion?: string;
   /** Default window size in dp, as `WIDTHxHEIGHT`. */
@@ -23,6 +24,9 @@ export type ExpoPico6PluginProps = {
   materialBackground?: boolean;
   /** ABIs to build. PICO headsets are arm64; add x86_64 for an x86 emulator. */
   architectures?: string[];
+};
+
+export type UiPluginProps = RuntimePluginProps & {
   /** Path (relative to the app root) of a PICO Spatial Tools module compiling `.bundle` assets. */
   editorAssetPath?: string;
 };
@@ -79,28 +83,26 @@ ${swaps}
 }`;
 }
 
-const withGradle: ConfigPlugin<ExpoPico6PluginProps> = (config, props) => {
-  const bom = props.bomVersion ?? DEFAULT_BOM;
-  config = withProjectBuildGradle(config, (c) => {
+const withComposeFork: ConfigPlugin = (config) =>
+  withProjectBuildGradle(config, (c) => {
     if (c.modResults.language !== 'groovy') throw new Error(`[${TAG}] Only Groovy build.gradle is supported.`);
     c.modResults.contents = upsertBlock(c.modResults.contents, 'repositories', projectGradleBlock());
     return c;
   });
+
+const withGradle: ConfigPlugin<RuntimePluginProps> = (config, props) => {
+  const bom = props.bomVersion ?? DEFAULT_BOM;
   config = withAppBuildGradle(config, (c) => {
-    const editor = props.editorAssetPath ? `\n  implementation project(':editor-asset')` : '';
     c.modResults.contents = upsertBlock(
       c.modResults.contents,
       'dependencies',
       `
-android {
-  androidResources { noCompress += ['bundle', 'ktx'] }
-}
 dependencies {
   implementation(platform("com.pico.spatial:bom:${bom}"))
   implementation("com.pico.spatial.core:core")
   implementation("com.pico.spatial.ui:platform")
   implementation("com.pico.spatial.ui:foundation")
-  implementation("com.pico.spatial.ui:design")${editor}
+  implementation("com.pico.spatial.ui:design")
 }`
     );
     return c;
@@ -117,9 +119,23 @@ dependencies {
   });
 };
 
-const withEditorAsset: ConfigPlugin<ExpoPico6PluginProps> = (config, { editorAssetPath }) => {
+/** Keeps spatial model and texture files uncompressed in the APK. */
+const withSpatialAssets: ConfigPlugin<UiPluginProps> = (config, { editorAssetPath }) =>
+  withAppBuildGradle(config, (c) => {
+    const editor = editorAssetPath ? `\ndependencies {\n  implementation project(':editor-asset')\n}` : '';
+    c.modResults.contents = upsertBlock(
+      c.modResults.contents,
+      'assets',
+      `
+android {
+  androidResources { noCompress += ['bundle', 'ktx'] }
+}${editor}`
+    );
+    return c;
+  });
+
+const withEditorAsset: ConfigPlugin<UiPluginProps> = (config, { editorAssetPath }) => {
   if (!editorAssetPath) return config;
-  const { withSettingsGradle } = require('expo/config-plugins') as typeof import('expo/config-plugins');
   return withSettingsGradle(config, (c) => {
     const rel = path.relative(
       c.modRequest.platformProjectRoot,
@@ -136,7 +152,7 @@ const withEditorAsset: ConfigPlugin<ExpoPico6PluginProps> = (config, { editorAss
 
 type MetaData = { $: { 'android:name': string; 'android:value'?: string; 'android:resource'?: string } };
 
-const withSpatialManifest: ConfigPlugin<ExpoPico6PluginProps> = (config, props) =>
+const withSpatialManifest: ConfigPlugin<RuntimePluginProps> = (config, props) =>
   withAndroidManifest(config, (c) => {
     const activity = AndroidConfig.Manifest.getMainActivityOrThrow(
       c.modResults
@@ -197,8 +213,8 @@ const withBootstrap: ConfigPlugin = (config) => {
   });
 };
 
-/** Fails prebuild early instead of crashing on launch when a required project setting is missing. */
-const withPreflight: ConfigPlugin = (config) =>
+/** Fails prebuild early instead of crashing on launch when `expo-modules-core` is not patched. */
+const withRuntimePreflight: ConfigPlugin = (config) =>
   withAndroidManifest(config, (c) => {
     const root = c.modRequest.projectRoot;
     const expoPkg = require.resolve('expo/package.json', { paths: [root] });
@@ -216,6 +232,13 @@ const withPreflight: ConfigPlugin = (config) =>
           `your app's patches/ folder and run patch-package.`
       );
     }
+    return c;
+  });
+
+/** Fails prebuild early instead of at compile time when `@expo/ui` is not set up for the fork. */
+const withComposePreflight: ConfigPlugin = (config) =>
+  withAndroidManifest(config, (c) => {
+    const root = c.modRequest.projectRoot;
     const uiRoot = path.dirname(require.resolve('@expo/ui/package.json', { paths: [root] }));
     const textField = fs.readFileSync(
       path.join(uiRoot, 'android/src/main/java/expo/modules/ui/textfield/TextFieldShared.kt'),
@@ -241,13 +264,22 @@ const withPreflight: ConfigPlugin = (config) =>
     return c;
   });
 
-const withExpoPico6: ConfigPlugin<ExpoPico6PluginProps | void> = (config, props) => {
+const withComposeCompat: ConfigPlugin = (config) => withComposeFork(withComposePreflight(config));
+
+const withPicoRuntime: ConfigPlugin<RuntimePluginProps | void> = (config, props) => {
   const p = props ?? {};
-  config = withPreflight(config);
+  config = withComposeCompat(config);
+  config = withRuntimePreflight(config);
   config = withGradle(config, p);
-  config = withEditorAsset(config, p);
   config = withSpatialManifest(config, p);
   return withBootstrap(config);
 };
 
-export default createRunOncePlugin(withExpoPico6, pkg.name, pkg.version);
+const withPicoUi: ConfigPlugin<UiPluginProps | void> = (config, props) => {
+  const p = props ?? {};
+  config = withPicoRuntime(config, p);
+  config = withSpatialAssets(config, p);
+  return withEditorAsset(config, p);
+};
+
+export default createRunOncePlugin(withPicoUi, pkg.name, pkg.version);
