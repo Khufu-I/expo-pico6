@@ -94,14 +94,14 @@ export function addLaunchToMainApplication(src: string): string {
     .replace(anchor, `${anchor}\n    launch(::mainApp)`)
     .replace(
       /^(package .*)$/m,
-      '$1\n\nimport com.pico.spatial.ui.foundation.dsl.launch\nimport expo.modules.pico6.mainApp'
+      '$1\n\nimport com.pico.spatial.ui.foundation.dsl.launch\nimport expo.modules.pico6.runtime.mainApp'
     );
 }
 
 export function mainActivitySource(packageLine: string): string {
   return `${packageLine}
 
-import expo.modules.pico6.PicoSpatialActivity
+import expo.modules.pico6.runtime.PicoSpatialActivity
 
 /** PICO OS starts the default window through this activity; the UI is declared in \`mainApp\`. */
 class MainActivity : PicoSpatialActivity()

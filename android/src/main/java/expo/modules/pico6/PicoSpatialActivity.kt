@@ -1,4 +1,4 @@
-package expo.modules.pico6
+package expo.modules.pico6.runtime
 
 import android.content.Intent
 import android.content.res.Configuration
