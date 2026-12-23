@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import * as React from 'react';
 import * as jsxRuntime from 'react/jsx-runtime';
 
-import { evaluateBundle } from '../src/runtime/evaluate.ts';
+import { evaluateBundle } from '../src/dynamic/evaluate.ts';
 
 // Metro provides `require`, which evaluate.ts uses to load sucrase on first use.
 globalThis.require = createRequire(import.meta.url);

@@ -1,5 +1,5 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": { "strict": true, "paths": { "@expo-pico6/ui": ["../src"] } },
-  "exclude": ["android", "node_modules"]
+  "exclude": ["android", "node_modules", "test"]
 }
