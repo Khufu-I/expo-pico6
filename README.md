@@ -20,6 +20,8 @@ Plugin options: `bomVersion`, `defaultWindowSize`, `materialBackground`, `archit
 
 - Components: `SpatialModelView`, `StereoImage`, `Subwindow`, `Toolbar`, `SpatialPopup`, `TabBar`
 - Modifiers: `zOffset`, `backgroundMaterial`, `rotate3D`, `scale3D`
+  - Order matters: put `zOffset` before `backgroundMaterial`, or only the content moves forward, not its background.
+  - `rotate3D` with a positive angle around `Y` moves the right edge away, where the window can hide it. Use `NegY` to bring it forward.
 - Runtime: `DynamicBundleHost`. It evaluates code with `new Function`, with no sandbox. Development use only.
 - Assets: `cacheAsset`, `clearAssetCache`
 
