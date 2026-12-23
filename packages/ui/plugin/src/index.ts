@@ -1,10 +1,9 @@
 import { type ConfigPlugin, createRunOncePlugin, withAppBuildGradle, withSettingsGradle } from 'expo/config-plugins';
 import path from 'node:path';
 
-import { upsertBlock } from '@expo-pico6/compose-compat';
+import withPicoRuntime, { type RuntimePluginProps, upsertBlock } from '@expo-pico6/runtime';
 
-import pkg from '../../../package.json';
-import withPicoRuntime, { type RuntimePluginProps } from '../runtime';
+import pkg from '../../package.json';
 
 export type UiPluginProps = RuntimePluginProps & {
   /** Path (relative to the app root) of a PICO Spatial Tools module compiling `.bundle` assets. */

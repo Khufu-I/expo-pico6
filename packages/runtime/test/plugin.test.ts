@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { addLaunchToMainApplication, mainActivitySource } from '../plugin/build/runtime/index.js';
+import { addLaunchToMainApplication, mainActivitySource } from '../plugin/build/index.js';
 
 test('launches the spatial app once, after React Native is loaded', () => {
   const src =

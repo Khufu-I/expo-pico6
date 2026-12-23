@@ -3,11 +3,12 @@
   "private": true,
   "workspaces": [
     "packages/compose-compat",
+    "packages/runtime",
     "packages/ui",
     "apps/example"
   ],
   "scripts": {
-    "patch": "patch-package --patch-dir packages/compose-compat/patches && patch-package --patch-dir packages/ui/patches",
+    "patch": "patch-package --patch-dir packages/compose-compat/patches && patch-package --patch-dir packages/runtime/patches",
     "postinstall": "npm run patch",
     "prepare": "npm run build",
     "build": "npm run build --workspaces --if-present",

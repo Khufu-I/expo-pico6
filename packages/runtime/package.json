@@ -1,0 +1,29 @@
+{
+  "name": "@expo-pico6/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Launches an Expo app in a PICO OS 6 window",
+  "license": "MIT",
+  "main": "plugin/build/index.js",
+  "types": "plugin/build/index.d.ts",
+  "files": [
+    "android",
+    "!android/build",
+    "plugin/build",
+    "patches",
+    "app.plugin.ts",
+    "expo-module.config.json"
+  ],
+  "scripts": {
+    "build": "tsc -p plugin",
+    "typecheck": "tsc -p plugin --noEmit && tsc -p test",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@expo-pico6/compose-compat": "0.1.0"
+  },
+  "peerDependencies": {
+    "expo": "^58.0.0",
+    "react-native": ">=0.87"
+  }
+}
