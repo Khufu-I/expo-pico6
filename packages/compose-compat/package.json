@@ -1,0 +1,29 @@
+{
+  "name": "@expo-pico6/compose-compat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Makes Expo and Material3 work with PICO's fork of Jetpack Compose",
+  "license": "MIT",
+  "main": "plugin/build/index.js",
+  "types": "plugin/build/index.d.ts",
+  "files": [
+    "android",
+    "!android/build",
+    "compose-compat-gradle-plugin",
+    "!compose-compat-gradle-plugin/build",
+    "!compose-compat-gradle-plugin/.gradle",
+    "plugin/build",
+    "patches",
+    "app.plugin.ts",
+    "expo-module.config.json"
+  ],
+  "scripts": {
+    "build": "tsc -p plugin",
+    "typecheck": "tsc -p plugin --noEmit && tsc -p test",
+    "test": "node --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@expo/ui": "^58.0.0",
+    "expo": "^58.0.0"
+  }
+}

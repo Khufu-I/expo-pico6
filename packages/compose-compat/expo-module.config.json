@@ -1,0 +1,14 @@
+{
+  "platforms": [
+    "android"
+  ],
+  "android": {
+    "gradlePlugins": [
+      {
+        "id": "expo-pico-compose-compat",
+        "group": "expo.modules.pico6",
+        "sourceDir": "compose-compat-gradle-plugin"
+      }
+    ]
+  }
+}

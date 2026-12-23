@@ -2,7 +2,7 @@ import { type ConfigPlugin, createRunOncePlugin, withAndroidManifest, withProjec
 import fs from 'node:fs';
 import path from 'node:path';
 
-import pkg from '../../../package.json';
+import pkg from '../../package.json';
 import { upsertBlock } from './generatedBlock';
 
 export { upsertBlock };
@@ -84,4 +84,4 @@ const withComposePreflight: ConfigPlugin = (config) =>
 
 const withComposeCompat: ConfigPlugin = (config) => withComposeFork(withComposePreflight(config));
 
-export default createRunOncePlugin(withComposeCompat, `${pkg.name}/compose-compat`, pkg.version);
+export default createRunOncePlugin(withComposeCompat, TAG, pkg.version);

@@ -2,11 +2,12 @@
   "name": "expo-pico6-workspace",
   "private": true,
   "workspaces": [
+    "packages/compose-compat",
     "packages/ui",
     "apps/example"
   ],
   "scripts": {
-    "patch": "patch-package --patch-dir packages/ui/patches",
+    "patch": "patch-package --patch-dir packages/compose-compat/patches && patch-package --patch-dir packages/ui/patches",
     "postinstall": "npm run patch",
     "prepare": "npm run build",
     "build": "npm run build --workspaces --if-present",

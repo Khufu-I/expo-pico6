@@ -5,13 +5,6 @@
   "android": {
     "modules": [
       "expo.modules.pico6.ExpoPico6Module"
-    ],
-    "gradlePlugins": [
-      {
-        "id": "expo-pico-compose-compat",
-        "group": "expo.modules.pico6",
-        "sourceDir": "compose-compat-gradle-plugin"
-      }
     ]
   }
 }
