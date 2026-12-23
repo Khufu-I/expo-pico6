@@ -7,9 +7,11 @@
     "expo": "~58.1.4",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
-    "react-native": "0.88.2"
+    "react-native": "0.88.2",
+    "sucrase": "^3.35.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "~19.3.0",
     "patch-package": "^8.0.1",
     "typescript": "~6.0.3"
