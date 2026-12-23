@@ -139,8 +139,8 @@ const withRuntimePreflight: ConfigPlugin = (config) =>
     if (/is AppCompatActivity\b/.test(appContext)) {
       throw new Error(
         `[${TAG}] expo-modules-core is not patched. PICO's launch activity is a FragmentActivity, and the ` +
-          `stock package crashes on resume unless it gets an AppCompatActivity. Copy ${TAG}/patches into ` +
-          `your app's patches/ folder and run patch-package.`
+          `stock package crashes on resume unless it gets an AppCompatActivity. Run: ` +
+          `patch-package --patch-dir node_modules/${TAG}/patches`
       );
     }
     return c;

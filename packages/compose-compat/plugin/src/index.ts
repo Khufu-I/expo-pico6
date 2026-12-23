@@ -64,8 +64,8 @@ const withComposePreflight: ConfigPlugin = (config) =>
     );
     if (/KeyboardType\.PasswordVisible\b/.test(textField)) {
       throw new Error(
-        `[${TAG}] @expo/ui is not patched, so it does not compile against PICO's Compose fork. Copy ` +
-          `${TAG}/patches into your app's patches/ folder and run patch-package.`
+        `[${TAG}] @expo/ui is not patched, so it does not compile against PICO's Compose fork. Run: ` +
+          `patch-package --patch-dir node_modules/${TAG}/patches`
       );
     }
     const app = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
