@@ -1,43 +1,29 @@
-# @expo-pico6/ui
+# expo-pico6
 
-PICO OS 6 Spatial UI for Expo, built on `@expo/ui`. Android / PICO only. Requires Expo SDK 58 (React Native 0.88).
+Add PICO OS 6 support to Expo, built on `@expo/ui`. Requires Expo SDK 58 (React Native 0.88).
 
-## Setup
+## Packages
 
-1. Copy the files in `packages/*/patches/` into your app, and add `patch-package` with `"postinstall": "patch-package"`.
-2. In the app's `package.json`:
-   ```json
-   "expo": { "autolinking": { "android": { "buildFromSource": ["expo-ui"] } } }
-   ```
-3. In `app.json`: `"plugins": ["@expo-pico6/ui"]`
-4. `npx expo prebuild --platform android --clean && npx expo run:android`
-
-Prebuild stops with an explanation if step 1 or 2 is missing.
-
-Plugin options: `bomVersion`, `defaultWindowSize`, `materialBackground`, `architectures`, `editorAssetPath`.
-
-## API
-
-- Components: `SpatialModelView`, `StereoImage`, `Subwindow`, `Toolbar`, `SpatialPopup`, `TabBar`
-- Modifiers: `zOffset`, `backgroundMaterial`, `rotate3D`, `scale3D`
-  - Order matters: put `zOffset` before `backgroundMaterial`, or only the content moves forward, not its background.
-  - `rotate3D` with a positive angle around `Y` moves the right edge away, where the window can hide it. Use `NegY` to bring it forward.
-- Runtime: `DynamicBundleHost`. It evaluates code with `new Function`, with no sandbox. Development use only.
-- Assets: `cacheAsset`, `clearAssetCache`
-
-## Differences from the design document
-
-| Design | Here | Why |
+| Folder | Package | Purpose |
 | --- | --- | --- |
-| `zOffset(Dp)` in Kotlin | calls `offset(z: Dp)` | The name in SDK 6.3.4. JS keeps `zOffset`, as Expo already uses `offset`. |
-| `rotate3D(Rotation3D)` | calls `rotate3D(degree, axis, pivot)` | The overload in SDK 6.3.4 |
-| React Native 0.87 | 0.88 | No Expo SDK ships 0.87 |
-| Stock `expo-modules-core` | patched | Requires `AppCompatActivity`; PICO's launch activity is a `FragmentActivity` |
-| Stock `@expo/ui` | patched, built from source | PICO replaces parts of Compose with its own fork, which lacks `KeyboardType.PasswordVisible` |
-| Stock Material3 | calls rewritten at build time | Material3 calls 13 Compose methods the fork lacks. See `packages/compose-compat`. |
+| [`packages/ui`](./packages/ui/README.md) | `@expo-pico6/ui` | Spatial components and modifiers. The package apps install. |
+| [`packages/runtime`](./packages/runtime/README.md) | `@expo-pico6/runtime` | Launches an Expo app in a PICO window. |
+| [`packages/compose-compat`](./packages/compose-compat/README.md) | `@expo-pico6/compose-compat` | Makes Expo and Material3 work with PICO's fork of Jetpack Compose. |
+| [`apps/example`](./apps/example/README.md) | not published | Demo app, also used for device checks. |
 
-Re-check the last three rows whenever you upgrade Expo or the PICO SDK.
+Each package depends on the one below it. No package is published yet.
 
-## Contributing
+## Development
 
-See [Contributing.md](./Contributing.md) for coding style, commit and pull request guidelines, and device verification steps.
+```sh
+npm install      # needs Node 22.18 or later; also applies the patches and builds the packages
+npm run example  # prebuilds if needed, then runs on a headset or emulator
+```
+
+`npm run build`, `npm run typecheck` and `npm test` run in every package.
+
+## Documentation
+
+- [Architecture](./docs/Architecture.md): what belongs in which package, and how to publish them
+- [Upgrading](./docs/Upgrading.md): what to re-check when Expo or the PICO Spatial SDK changes
+- [Contributing](./Contributing.md): coding style, commits, pull requests and device checks
