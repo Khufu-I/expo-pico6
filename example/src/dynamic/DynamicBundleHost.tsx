@@ -1,6 +1,6 @@
 import * as ExpoUI from '@expo/ui/jetpack-compose';
 import * as ExpoUIModifiers from '@expo/ui/jetpack-compose/modifiers';
-import * as SpatialUI from '..';
+import * as SpatialUI from '@expo-pico6/ui';
 import * as React from 'react';
 import * as JsxRuntime from 'react/jsx-runtime';
 

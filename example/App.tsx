@@ -2,8 +2,6 @@ import { Button, Column, Host, Row, Text } from '@expo/ui/jetpack-compose';
 import { fillMaxSize, paddingAll, size } from '@expo/ui/jetpack-compose/modifiers';
 import {
   backgroundMaterial,
-  DynamicBundleHost,
-  type DynamicBundleHostRef,
   rotate3D,
   SpatialModelView,
   Subwindow,
@@ -14,6 +12,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { jsBundle, jsxBundle } from './bundles';
+import { DynamicBundleHost, type DynamicBundleHostRef } from './src/dynamic/DynamicBundleHost';
 
 const MODEL = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb';
 
