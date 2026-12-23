@@ -1,8 +1,9 @@
 import { type ConfigPlugin, createRunOncePlugin, withAppBuildGradle, withSettingsGradle } from 'expo/config-plugins';
 import path from 'node:path';
 
+import { upsertBlock } from '@expo-pico6/compose-compat';
+
 import pkg from '../../../package.json';
-import { upsertBlock } from '../compose-compat';
 import withPicoRuntime, { type RuntimePluginProps } from '../runtime';
 
 export type UiPluginProps = RuntimePluginProps & {

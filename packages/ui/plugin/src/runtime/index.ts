@@ -11,8 +11,9 @@ import {
 import fs from 'node:fs';
 import path from 'node:path';
 
+import withComposeCompat, { upsertBlock } from '@expo-pico6/compose-compat';
+
 import pkg from '../../../package.json';
-import withComposeCompat, { upsertBlock } from '../compose-compat';
 
 export type RuntimePluginProps = {
   /** PICO Spatial SDK BOM version. */
