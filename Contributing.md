@@ -15,6 +15,10 @@ These practices are described in more detail in [What makes a good git commit](h
 
 If a change spans multiple commits, open a pull request stack rather than a single pull request with all commits. Create one pull request per commit, with the first targeting `main` and each subsequent pull request targeting the branch of the one before it. After opening a pull request, verify that all pull request checks pass. If any check fails, analyze the root cause and fix it.
 
+## Repository Layout
+
+[Architecture](./docs/Architecture.md) explains which package a change belongs in. Update a package's `README.md` in the same pull request as its behaviour, including why any new patch or override exists and when it can be removed.
+
 ## Coding Style
 
 ### Kotlin
@@ -31,13 +35,13 @@ In Node.js code (scripts, plugins, and tests), import built-in modules with the 
 
 Before opening or updating a pull request, run:
 
-* `npm run typecheck`
 * `npm run build`
+* `npm run typecheck` (needs the build, as packages use each other's types)
 * `npm test`
 
 ## Device Checks
 
-Run `apps/example/` on a headset or the PICO emulator:
+Run [`apps/example`](./apps/example/README.md) on a headset or the PICO emulator:
 
 1. The app launches.
 2. The static screen shows depth, material, the model and the subwindow correctly.

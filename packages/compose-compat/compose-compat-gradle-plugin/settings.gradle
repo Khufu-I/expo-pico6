@@ -1,2 +1,3 @@
 // Expo resolves autolinked plugins as group:id, so this must equal the plugin id.
+// The folder name must stay unique among included builds: React Native already has a `gradle-plugin`.
 rootProject.name = 'expo-pico-compose-compat'
