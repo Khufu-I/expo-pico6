@@ -38,10 +38,6 @@ Plugin options: `bomVersion`, `defaultWindowSize`, `materialBackground`, `archit
 
 Re-check the last three rows whenever you upgrade Expo or the PICO SDK.
 
-## Device checks
+## Contributing
 
-Run `example/` on a headset or the PICO emulator:
-
-1. The app launches.
-2. The static screen shows depth, material, the model and the subwindow correctly.
-3. The dynamic screen's stress button does 50 swaps, each under 150 ms, with flat memory (`adb shell dumpsys meminfo com.example.pico6`).
+See [Contributing.md](./Contributing.md) for coding style, commit and pull request guidelines, and device verification steps.
