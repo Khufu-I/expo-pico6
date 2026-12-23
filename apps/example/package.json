@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@expo-pico6/ui": "0.1.0",
     "@expo/ui": "~58.2.0",
     "expo": "~58.1.4",
     "expo-status-bar": "~58.0.6",
@@ -10,24 +11,16 @@
     "react-native": "0.88.2",
     "sucrase": "^3.35.0"
   },
-  "devDependencies": {
-    "@types/node": "^22.0.0",
-    "@types/react": "~19.3.0",
-    "patch-package": "^8.0.1",
-    "typescript": "~6.0.3"
-  },
   "scripts": {
     "start": "expo start",
     "prebuild": "expo prebuild --platform android --clean",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit && tsc -p test --noEmit",
-    "test": "node --test test/*.test.ts",
-    "postinstall": "patch-package"
+    "test": "node --test test/*.test.ts"
   },
   "private": true,
   "expo": {
     "autolinking": {
-      "nativeModulesDir": "../../packages/ui",
       "android": {
         "buildFromSource": [
           "expo-ui"

@@ -27,7 +27,7 @@ Use TypeScript instead of JavaScript, targeting the latest TypeScript version su
 
 ## Verification
 
-Before opening or updating a pull request, run in `packages/ui/` and `apps/example/`:
+Before opening or updating a pull request, run:
 
 * `npm run typecheck`
 * `npm run build`

@@ -1,6 +1,5 @@
 node_modules/
 build/
-!packages/ui/android/build.gradle
 apps/example/android/
 apps/example/.expo/
 .gradle/
