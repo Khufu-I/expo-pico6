@@ -1,0 +1,42 @@
+# Contributing
+
+## Commits
+
+Keep different kinds of change in separate commits. Don't make the commit description too verbose.
+
+* **Logic and formatting.** Reformatted lines bury the behaviour change in the diff. What auto format does to the lines you already touched is fine, reformatting untouched code is a commit of its own
+* **Logic and refactoring.** Moving code and changing what it does at the same time makes the commit hard to read
+* **Moving and editing.** A pure move can be reviewed by comparing the two sides, a move that renames or requalifies on the way cannot. Make the edits where the code lives, then move it unchanged
+* **Logic and dependency changes.** A Google Test or Benchmark version bump is a separate commit
+
+These practices are described in more detail in [What makes a good git commit](https://www.simplethread.com/what-makes-a-good-git-commit/).
+
+## Pull Requests
+
+If a change spans multiple commits, open a pull request stack rather than a single pull request with all commits. Create one pull request per commit, with the first targeting `main` and each subsequent pull request targeting the branch of the one before it. After opening a pull request, verify that all pull request checks pass. If any check fails, analyze the root cause and fix it.
+
+## Coding Style
+
+### Kotlin
+
+Use Kotlin instead of Java, targeting the latest Kotlin version supported by the build toolchain. Write elegant, easy-to-understand code that makes good use of modern Kotlin idioms and standard library features—prefer `val` over `var`, use `data class`, `sealed interface`, and `enum class` to model domain types cleanly, and rely on null safety (`?.`, `?:`, `requireNotNull`) rather than `!!`. Favor clear, straightforward control flow over cleverness.
+
+### TypeScript
+
+Use TypeScript instead of JavaScript, targeting the latest TypeScript version supported by the project with strict type checking enabled. Write elegant, easy-to-understand code using modern TypeScript and standard library features where they improve clarity and safety, such as `const`, `readonly`, discriminated unions, `satisfies`, `as const`, optional chaining, and nullish coalescing. Avoid `any`; use `unknown` and narrow types explicitly.
+
+## Verification
+
+Before opening or updating a pull request, run:
+
+* `npm run typecheck`
+* `npm run build`
+* `npm test`
+
+## Device Checks
+
+Run `example/` on a headset or the PICO emulator:
+
+1. The app launches.
+2. The static screen shows depth, material, the model and the subwindow correctly.
+3. The dynamic screen's stress button does 50 swaps, each under 150 ms, with flat memory (`adb shell dumpsys meminfo com.example.pico6`).
