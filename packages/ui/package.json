@@ -23,7 +23,7 @@
   "scripts": {
     "build": "tsc && tsc -p plugin",
     "typecheck": "tsc --noEmit && tsc -p plugin --noEmit && tsc -p test",
-    "test": "node --test test/*.test.js test/*.test.ts"
+    "test": "node --test test/*.test.ts"
   },
   "peerDependencies": {
     "@expo/ui": "^58.0.0",
