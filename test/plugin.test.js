@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { upsertBlock, projectGradleBlock, addLaunchToMainApplication, mainActivitySource } = require('../plugin/build');
+const { upsertBlock, projectGradleBlock } = require('../plugin/build/compose-compat');
+const { addLaunchToMainApplication, mainActivitySource } = require('../plugin/build/runtime');
 
 test('generated blocks are idempotent and replaceable', () => {
   const once = upsertBlock('a', 'x', 'one');
