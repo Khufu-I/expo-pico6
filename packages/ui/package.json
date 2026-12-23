@@ -1,25 +1,34 @@
 {
   "name": "@expo-pico6/ui",
   "version": "0.1.0",
+  "private": true,
   "description": "PICO OS 6 Spatial UI components and modifiers for Expo, on top of @expo/ui",
   "license": "MIT",
   "main": "build/index.js",
   "types": "build/index.d.ts",
   "sideEffects": false,
-  "files": ["build", "src", "plugin/build", "android", "!android/build", "compose-compat-gradle-plugin", "!compose-compat-gradle-plugin/build", "!compose-compat-gradle-plugin/.gradle", "app.plugin.js", "expo-module.config.json", "patches"],
+  "files": [
+    "build",
+    "src",
+    "plugin/build",
+    "android",
+    "!android/build",
+    "compose-compat-gradle-plugin",
+    "!compose-compat-gradle-plugin/build",
+    "!compose-compat-gradle-plugin/.gradle",
+    "patches",
+    "app.plugin.js",
+    "expo-module.config.json"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && tsc -p plugin/tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p plugin/tsconfig.json --noEmit && tsc -p test/tsconfig.json",
+    "build": "tsc && tsc -p plugin",
+    "typecheck": "tsc --noEmit && tsc -p plugin --noEmit && tsc -p test",
     "test": "node --test test/*.test.js test/*.test.ts"
   },
-  "peerDependencies": { "@expo/ui": "^58.0.0", "expo": "^58.0.0", "react": "*", "react-native": ">=0.87" },
-  "devDependencies": {
-    "@expo/ui": "~58.2.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "~19.3.0",
-    "expo": "~58.1.4",
-    "react": "19.3.0",
-    "react-native": "0.88.2",
-    "typescript": "~6.0.3"
+  "peerDependencies": {
+    "@expo/ui": "^58.0.0",
+    "expo": "^58.0.0",
+    "react": "*",
+    "react-native": ">=0.87"
   }
 }

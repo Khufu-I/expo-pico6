@@ -1,0 +1,23 @@
+{
+  "name": "expo-pico6-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/ui",
+    "apps/example"
+  ],
+  "scripts": {
+    "patch": "patch-package --patch-dir packages/ui/patches",
+    "postinstall": "npm run patch",
+    "prepare": "npm run build",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "example": "npm run android --workspace apps/example"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.3.0",
+    "patch-package": "^8.0.1",
+    "typescript": "~6.0.3"
+  }
+}
