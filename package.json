@@ -17,6 +17,8 @@
     "example": "npm run android --workspace apps/example"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@naturalcycles/ktlint": "2.0.0",
     "@types/node": "^22.0.0",
     "@types/react": "~19.3.0",
     "patch-package": "^8.0.1",
