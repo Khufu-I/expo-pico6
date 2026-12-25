@@ -1,5 +1,7 @@
 plugins {
   id 'java-gradle-plugin'
+  // Matches the version Expo uses for its own Gradle plugins.
+  id 'org.jetbrains.kotlin.jvm' version '2.2.21'
 }
 
 group = 'expo.modules.pico6'
@@ -17,6 +19,12 @@ dependencies {
 java {
   sourceCompatibility = JavaVersion.VERSION_17
   targetCompatibility = JavaVersion.VERSION_17
+}
+
+kotlin {
+  compilerOptions {
+    jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+  }
 }
 
 gradlePlugin {
