@@ -1,5 +1,9 @@
-import { Button, Column, Host, Row, Text } from '@expo/ui/jetpack-compose';
-import { fillMaxSize, paddingAll, size } from '@expo/ui/jetpack-compose/modifiers';
+import { Button, Column, Host, Row, Text } from "@expo/ui/jetpack-compose";
+import {
+  fillMaxSize,
+  paddingAll,
+  size,
+} from "@expo/ui/jetpack-compose/modifiers";
 import {
   backgroundMaterial,
   rotate3D,
@@ -7,28 +11,42 @@ import {
   Subwindow,
   TabBar,
   zOffset,
-} from '@expo-pico6/ui';
-import { useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+} from "@expo-pico6/ui";
+import { useRef, useState } from "react";
+import { StyleSheet, View } from "react-native";
 
-import { jsBundle, jsxBundle } from './bundles';
-import { DynamicBundleHost, type DynamicBundleHostRef } from './src/dynamic/DynamicBundleHost';
+import { jsBundle, jsxBundle } from "./bundles";
+import {
+  DynamicBundleHost,
+  type DynamicBundleHostRef,
+} from "./src/dynamic/DynamicBundleHost";
 
-const MODEL = 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb';
+const MODEL =
+  "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb";
 
 function StaticScreen() {
-  const [status, setStatus] = useState('Loading model…');
+  const [status, setStatus] = useState("Loading model…");
   return (
     <Host style={styles.fill}>
-      <Column modifiers={[fillMaxSize(), paddingAll(32)]} verticalArrangement={{ spacedBy: 16 }}>
+      <Column
+        modifiers={[fillMaxSize(), paddingAll(32)]}
+        verticalArrangement={{ spacedBy: 16 }}
+      >
         <Column
-          modifiers={[zOffset(24), backgroundMaterial({ style: 'Thick', highlight: 'Visible' }), paddingAll(16)]}>
+          modifiers={[
+            zOffset(24),
+            backgroundMaterial({ style: "Thick", highlight: "Visible" }),
+            paddingAll(16),
+          ]}
+        >
           <Text>Interactive 3D Preview</Text>
           <Text>{status}</Text>
           <SpatialModelView
             source={{ uri: MODEL }}
             animation={{ repeat: -1 }}
-            onSuccess={({ animations }) => setStatus(`Loaded, clips: ${animations.join(', ') || 'none'}`)}
+            onSuccess={({ animations }) =>
+              setStatus(`Loaded, clips: ${animations.join(", ") || "none"}`)
+            }
             onError={({ message }) => setStatus(`Failed: ${message}`)}
             modifiers={[size(240, 240)]}
           />
@@ -36,14 +54,19 @@ function StaticScreen() {
         {/* NegY swings the right edge towards the viewer. Y would swing it behind the window. */}
         <Row
           modifiers={[
-            rotate3D({ degree: 20, axis: 'NegY', pivot: 'Left' }),
-            backgroundMaterial({ style: 'Thick', highlight: 'Visible' }),
+            rotate3D({ degree: 20, axis: "NegY", pivot: "Left" }),
+            backgroundMaterial({ style: "Thick", highlight: "Visible" }),
             paddingAll(16),
-          ]}>
+          ]}
+        >
           <Text>Rotated 20° around -Y</Text>
         </Row>
       </Column>
-      <Subwindow placement="Default" offset={24} rotation3D={{ degree: 12, axis: 'NegY', pivot: 'Left' }}>
+      <Subwindow
+        placement="Default"
+        offset={24}
+        rotation3D={{ degree: 12, axis: "NegY", pivot: "Left" }}
+      >
         <Column modifiers={[paddingAll(24)]}>
           <Text>Inspector Panel</Text>
         </Column>
@@ -57,7 +80,7 @@ const nextFrame = () => new Promise(requestAnimationFrame);
 function DynamicScreen() {
   const host = useRef<DynamicBundleHostRef>(null);
   const count = useRef(1);
-  const [log, setLog] = useState('');
+  const [log, setLog] = useState("");
 
   // Gate 3: 50 swaps, reporting JS-side time from load() to the next frame.
   const stress = async () => {
@@ -69,10 +92,12 @@ function DynamicScreen() {
       times.push(performance.now() - start);
     }
     const mean = times.reduce((a, b) => a + b, 0) / times.length;
-    setLog(`50 swaps: mean ${mean.toFixed(1)} ms, max ${Math.max(...times).toFixed(1)} ms`);
+    setLog(
+      `50 swaps: mean ${mean.toFixed(1)} ms, max ${Math.max(...times).toFixed(1)} ms`,
+    );
   };
 
-  const swap = async (code: string, format: 'js' | 'jsx') => {
+  const swap = async (code: string, format: "js" | "jsx") => {
     try {
       setLog(`Revision ${await host.current?.load({ code, format })}`);
     } catch (e) {
@@ -85,10 +110,18 @@ function DynamicScreen() {
       <Host style={styles.controls}>
         <Column modifiers={[paddingAll(16)]}>
           <Row horizontalArrangement={{ spacedBy: 12 }}>
-            <Button onClick={() => swap(jsBundle(++count.current), 'js')}><Text>Swap JS</Text></Button>
-            <Button onClick={() => swap(jsxBundle(++count.current), 'jsx')}><Text>Swap JSX</Text></Button>
-            <Button onClick={() => swap(`require('fs')`, 'js')}><Text>Blocked import</Text></Button>
-            <Button onClick={stress}><Text>50 swaps</Text></Button>
+            <Button onClick={() => swap(jsBundle(++count.current), "js")}>
+              <Text>Swap JS</Text>
+            </Button>
+            <Button onClick={() => swap(jsxBundle(++count.current), "jsx")}>
+              <Text>Swap JSX</Text>
+            </Button>
+            <Button onClick={() => swap(`require('fs')`, "js")}>
+              <Text>Blocked import</Text>
+            </Button>
+            <Button onClick={stress}>
+              <Text>50 swaps</Text>
+            </Button>
           </Row>
           <Text>{log}</Text>
         </Column>
@@ -96,7 +129,7 @@ function DynamicScreen() {
       <DynamicBundleHost
         ref={host}
         style={styles.fill}
-        source={{ code: jsxBundle(1), format: 'jsx' }}
+        source={{ code: jsxBundle(1), format: "jsx" }}
         fallback={<Text>No bundle</Text>}
         onError={(e) => setLog(String(e))}
       />
@@ -105,19 +138,25 @@ function DynamicScreen() {
 }
 
 export default function App() {
-  const [tab, setTab] = useState('static');
+  const [tab, setTab] = useState("static");
   return (
     <View style={styles.fill}>
       <Host matchContents>
         <TabBar
-          items={[{ key: 'static', title: 'Spatial UI' }, { key: 'dynamic', title: 'Dynamic JS' }]}
+          items={[
+            { key: "static", title: "Spatial UI" },
+            { key: "dynamic", title: "Dynamic JS" },
+          ]}
           selectedKey={tab}
           onSelect={setTab}
         />
       </Host>
-      {tab === 'static' ? <StaticScreen /> : <DynamicScreen />}
+      {tab === "static" ? <StaticScreen /> : <DynamicScreen />}
     </View>
   );
 }
 
-const styles = StyleSheet.create({ fill: { flex: 1 }, controls: { height: 140 } });
+const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  controls: { height: 140 },
+});

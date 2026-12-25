@@ -1,10 +1,6 @@
 {
-  "platforms": [
-    "android"
-  ],
+  "platforms": ["android"],
   "android": {
-    "modules": [
-      "expo.modules.pico6.ExpoPico6Module"
-    ]
+    "modules": ["expo.modules.pico6.ExpoPico6Module"]
   }
 }

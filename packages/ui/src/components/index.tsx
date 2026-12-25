@@ -1,10 +1,15 @@
-import { requireNativeView } from 'expo';
-import type { ComponentType, ReactNode } from 'react';
+import { requireNativeView } from "expo";
+import type { ComponentType, ReactNode } from "react";
 
-import { resolveRotation } from '../geometry';
-import type { ModifierConfig, Rotation3DInput, Vector3, ViewPoint } from '../types';
+import { resolveRotation } from "../geometry";
+import type {
+  ModifierConfig,
+  Rotation3DInput,
+  Vector3,
+  ViewPoint,
+} from "../types";
 
-const MODULE = 'ExpoPico6';
+const MODULE = "ExpoPico6";
 
 type NativeEvent<T> = { nativeEvent: T };
 
@@ -26,7 +31,7 @@ export type SpatialModelViewProps = {
   /** `asset://` for a file in Android assets, `file://`, or `https://` (downloaded and cached). */
   source: { uri: string };
   /** @default 'FitInside' */
-  resizability?: 'None' | 'FitInside' | 'FitOutside' | 'FillBounds';
+  resizability?: "None" | "FitInside" | "FitOutside" | "FillBounds";
   /** Plays natively, so no JS runs per frame. Omit to stop. */
   animation?: ModelAnimation;
   onLoad?: () => void;
@@ -36,15 +41,27 @@ export type SpatialModelViewProps = {
   modifiers?: ModifierConfig[];
 };
 
-const NativeModelView: ComponentType<any> = requireNativeView(MODULE, 'SpatialModelView');
+const NativeModelView: ComponentType<any> = requireNativeView(
+  MODULE,
+  "SpatialModelView",
+);
 
-export function SpatialModelView({ onLoad, onSuccess, onError, ...props }: SpatialModelViewProps) {
+export function SpatialModelView({
+  onLoad,
+  onSuccess,
+  onError,
+  ...props
+}: SpatialModelViewProps) {
   return (
     <NativeModelView
       {...props}
       onLoad={() => onLoad?.()}
-      onSuccess={(e: NativeEvent<{ animations: string[] }>) => onSuccess?.(e.nativeEvent)}
-      onError={(e: NativeEvent<{ message: string }>) => onError?.(e.nativeEvent)}
+      onSuccess={(e: NativeEvent<{ animations: string[] }>) =>
+        onSuccess?.(e.nativeEvent)
+      }
+      onError={(e: NativeEvent<{ message: string }>) =>
+        onError?.(e.nativeEvent)
+      }
     />
   );
 }
@@ -56,16 +73,24 @@ export function SpatialModelView({ onLoad, onSuccess, onError, ...props }: Spati
 export type StereoImageProps = {
   /** `asset://`, `file://` or `https://`. */
   uri: string;
-  textureLayout: 'SideBySide' | 'TopAndBottom';
+  textureLayout: "SideBySide" | "TopAndBottom";
   onError?: (error: { message: string }) => void;
   modifiers?: ModifierConfig[];
 };
 
-const NativeStereoImage: ComponentType<any> = requireNativeView(MODULE, 'StereoImage');
+const NativeStereoImage: ComponentType<any> = requireNativeView(
+  MODULE,
+  "StereoImage",
+);
 
 export function StereoImage({ onError, ...props }: StereoImageProps) {
   return (
-    <NativeStereoImage {...props} onError={(e: NativeEvent<{ message: string }>) => onError?.(e.nativeEvent)} />
+    <NativeStereoImage
+      {...props}
+      onError={(e: NativeEvent<{ message: string }>) =>
+        onError?.(e.nativeEvent)
+      }
+    />
   );
 }
 
@@ -80,7 +105,7 @@ const SUBWINDOW_DEFAULT_GAP_DP = 24;
 export type SubwindowProps = {
   children?: ReactNode;
   /** @default 'Default' (right in LTR layouts, left in RTL) */
-  placement?: 'Default' | 'Left' | 'Right';
+  placement?: "Default" | "Left" | "Right";
   /**
    * In dp. A number is the gap between the subwindow and the main window, on whichever side it is.
    * Pass an object for a raw x, y, z offset; that needs an explicit `placement` to be predictable.
@@ -95,10 +120,13 @@ export type SubwindowProps = {
   focusable?: boolean;
 };
 
-const NativeSubwindow: ComponentType<any> = requireNativeView(MODULE, 'Subwindow');
+const NativeSubwindow: ComponentType<any> = requireNativeView(
+  MODULE,
+  "Subwindow",
+);
 
 export function Subwindow({ offset, rotation3D, ...props }: SubwindowProps) {
-  const isGap = typeof offset === 'number';
+  const isGap = typeof offset === "number";
   return (
     <NativeSubwindow
       {...props}
@@ -124,7 +152,10 @@ export type ToolbarProps = {
 };
 
 /** Floating bar at the bottom center of the window. Children are laid out in a row. */
-export const Toolbar: ComponentType<ToolbarProps> = requireNativeView(MODULE, 'Toolbar');
+export const Toolbar: ComponentType<ToolbarProps> = requireNativeView(
+  MODULE,
+  "Toolbar",
+);
 
 export type SpatialPopupProps = {
   children?: ReactNode;
@@ -135,11 +166,22 @@ export type SpatialPopupProps = {
   modifiers?: ModifierConfig[];
 };
 
-const NativeSpatialPopup: ComponentType<any> = requireNativeView(MODULE, 'SpatialPopup');
+const NativeSpatialPopup: ComponentType<any> = requireNativeView(
+  MODULE,
+  "SpatialPopup",
+);
 
 /** Popup anchored to its parent, floating in front of the window. */
-export function SpatialPopup({ onDismissRequest, ...props }: SpatialPopupProps) {
-  return <NativeSpatialPopup {...props} onDismissRequest={() => onDismissRequest?.()} />;
+export function SpatialPopup({
+  onDismissRequest,
+  ...props
+}: SpatialPopupProps) {
+  return (
+    <NativeSpatialPopup
+      {...props}
+      onDismissRequest={() => onDismissRequest?.()}
+    />
+  );
 }
 
 export type TabBarItem = {
@@ -161,11 +203,18 @@ export type TabBarProps = {
   focusable?: boolean;
 };
 
-const NativeTabBar: ComponentType<any> = requireNativeView(MODULE, 'TabBar');
+const NativeTabBar: ComponentType<any> = requireNativeView(MODULE, "TabBar");
 
 /** Floating navigation at the top center of the window. */
 export function TabBar({ onSelect, ...props }: TabBarProps) {
-  return <NativeTabBar {...props} onSelect={(e: NativeEvent<{ key: string }>) => onSelect?.(e.nativeEvent.key)} />;
+  return (
+    <NativeTabBar
+      {...props}
+      onSelect={(e: NativeEvent<{ key: string }>) =>
+        onSelect?.(e.nativeEvent.key)
+      }
+    />
+  );
 }
 
 // endregion

@@ -6,6 +6,7 @@ PICO Spatial SDK components and modifiers for Expo, on top of `@expo/ui`.
 
 1. Install `@expo-pico6/ui`, `@expo/ui` and `patch-package`.
 2. In the app's `package.json`, apply the patches and build `@expo/ui` from source:
+
    ```json
    "scripts": {
      "postinstall": "patch-package --patch-dir node_modules/@expo-pico6/compose-compat/patches && patch-package --patch-dir node_modules/@expo-pico6/runtime/patches"
@@ -23,38 +24,44 @@ The `postinstall` paths assume a flat `node_modules`. If your package manager ne
 
 All options of [`@expo-pico6/runtime`](../runtime/README.md#plugin-options), plus:
 
-| Option | Default | Purpose |
-| --- | --- | --- |
-| `editorAssetPath` | none | Path, relative to the app root, of a PICO Spatial Tools module that compiles `.bundle` assets |
+| Option            | Default | Purpose                                                                                       |
+| ----------------- | ------- | --------------------------------------------------------------------------------------------- |
+| `editorAssetPath` | none    | Path, relative to the app root, of a PICO Spatial Tools module that compiles `.bundle` assets |
 
 ## API
 
 ```tsx
-import { Column, Host, Text } from '@expo/ui/jetpack-compose';
-import { paddingAll } from '@expo/ui/jetpack-compose/modifiers';
-import { backgroundMaterial, zOffset } from '@expo-pico6/ui';
+import { Column, Host, Text } from "@expo/ui/jetpack-compose";
+import { paddingAll } from "@expo/ui/jetpack-compose/modifiers";
+import { backgroundMaterial, zOffset } from "@expo-pico6/ui";
 
 <Host matchContents>
-  <Column modifiers={[zOffset(24), backgroundMaterial({ style: 'Thick' }), paddingAll(16)]}>
+  <Column
+    modifiers={[
+      zOffset(24),
+      backgroundMaterial({ style: "Thick" }),
+      paddingAll(16),
+    ]}
+  >
     <Text>Floating card</Text>
   </Column>
-</Host>
+</Host>;
 ```
 
-| Component | Purpose |
-| --- | --- |
+| Component          | Purpose                                                        |
+| ------------------ | -------------------------------------------------------------- |
 | `SpatialModelView` | 3D model with native animation. Give it a size in `modifiers`. |
-| `StereoImage` | Side-by-side or top-and-bottom stereo image |
-| `Subwindow` | Panel beside the main window, 360 dp wide |
-| `Toolbar` | Floating bar at the bottom center |
-| `SpatialPopup` | Popup in front of the window, anchored to its parent |
-| `TabBar` | Floating navigation at the top center, at most 7 tabs |
+| `StereoImage`      | Side-by-side or top-and-bottom stereo image                    |
+| `Subwindow`        | Panel beside the main window, 360 dp wide                      |
+| `Toolbar`          | Floating bar at the bottom center                              |
+| `SpatialPopup`     | Popup in front of the window, anchored to its parent           |
+| `TabBar`           | Floating navigation at the top center, at most 7 tabs          |
 
-| Modifier | Purpose |
-| --- | --- |
-| `zOffset` | Moves content along Z, in dp. Positive is towards the viewer. |
-| `backgroundMaterial` | Frosted glass behind the content |
-| `rotate3D`, `scale3D` | 3D transforms around a pivot |
+| Modifier              | Purpose                                                       |
+| --------------------- | ------------------------------------------------------------- |
+| `zOffset`             | Moves content along Z, in dp. Positive is towards the viewer. |
+| `backgroundMaterial`  | Frosted glass behind the content                              |
+| `rotate3D`, `scale3D` | 3D transforms around a pivot                                  |
 
 - Order matters: put `zOffset` before `backgroundMaterial`, or only the content moves forward, not its background.
 - `rotate3D` with a positive angle around `Y` moves the right edge away, where the window can hide it. Use `NegY` to bring it forward.
@@ -63,10 +70,10 @@ import { backgroundMaterial, zOffset } from '@expo-pico6/ui';
 
 ## PICO Spatial SDK naming
 
-| Here | PICO Spatial SDK 6.3.4 | Why |
-| --- | --- | --- |
-| `zOffset` | `offset(z: Dp)` | `@expo/ui` already uses `offset` for x and y |
-| `rotate3D` | `rotate3D(degree, axis, pivot)` | The overload this SDK version provides |
+| Here       | PICO Spatial SDK 6.3.4          | Why                                          |
+| ---------- | ------------------------------- | -------------------------------------------- |
+| `zOffset`  | `offset(z: Dp)`                 | `@expo/ui` already uses `offset` for x and y |
+| `rotate3D` | `rotate3D(degree, axis, pivot)` | The overload this SDK version provides       |
 
 ## Layout
 
