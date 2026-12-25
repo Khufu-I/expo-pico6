@@ -7,13 +7,13 @@ import {
   withGradleProperties,
   withMainActivity,
   withMainApplication,
-} from 'expo/config-plugins';
-import fs from 'node:fs';
-import path from 'node:path';
+} from "expo/config-plugins";
+import fs from "node:fs";
+import path from "node:path";
 
-import withComposeCompat, { upsertBlock } from '@expo-pico6/compose-compat';
+import withComposeCompat, { upsertBlock } from "@expo-pico6/compose-compat";
 
-import pkg from '../../package.json';
+import pkg from "../../package.json";
 
 export { upsertBlock };
 
@@ -30,14 +30,14 @@ export type RuntimePluginProps = {
 
 const TAG = pkg.name;
 
-const DEFAULT_BOM = '6.3.4';
+const DEFAULT_BOM = "6.3.4";
 
 const withGradle: ConfigPlugin<RuntimePluginProps> = (config, props) => {
   const bom = props.bomVersion ?? DEFAULT_BOM;
   config = withAppBuildGradle(config, (c) => {
     c.modResults.contents = upsertBlock(
       c.modResults.contents,
-      'dependencies',
+      "dependencies",
       `
 dependencies {
   implementation(platform("com.pico.spatial:bom:${bom}"))
@@ -45,59 +45,77 @@ dependencies {
   implementation("com.pico.spatial.ui:platform")
   implementation("com.pico.spatial.ui:foundation")
   implementation("com.pico.spatial.ui:design")
-}`
+}`,
     );
     return c;
   });
   return withGradleProperties(config, (c) => {
     const set = (key: string, value: string) => {
-      const found = c.modResults.find((p) => p.type === 'property' && p.key === key);
-      if (found?.type === 'property') found.value = value;
-      else c.modResults.push({ type: 'property', key, value });
+      const found = c.modResults.find(
+        (p) => p.type === "property" && p.key === key,
+      );
+      if (found?.type === "property") found.value = value;
+      else c.modResults.push({ type: "property", key, value });
     };
-    set('reactNativeArchitectures', (props.architectures ?? ['arm64-v8a']).join(','));
-    set('picoSpatial.bomVersion', bom);
+    set(
+      "reactNativeArchitectures",
+      (props.architectures ?? ["arm64-v8a"]).join(","),
+    );
+    set("picoSpatial.bomVersion", bom);
     return c;
   });
 };
 
-type MetaData = { $: { 'android:name': string; 'android:value'?: string; 'android:resource'?: string } };
+type MetaData = {
+  $: {
+    "android:name": string;
+    "android:value"?: string;
+    "android:resource"?: string;
+  };
+};
 
 const withSpatialManifest: ConfigPlugin<RuntimePluginProps> = (config, props) =>
   withAndroidManifest(config, (c) => {
     const activity = AndroidConfig.Manifest.getMainActivityOrThrow(
-      c.modResults
-    ) as AndroidConfig.Manifest.ManifestActivity & { 'meta-data'?: MetaData[] };
-    activity.$['android:theme'] = '@style/Theme.PicoSpatialApp';
+      c.modResults,
+    ) as AndroidConfig.Manifest.ManifestActivity & { "meta-data"?: MetaData[] };
+    activity.$["android:theme"] = "@style/Theme.PicoSpatialApp";
     // A spatial window has no screen orientation to lock.
-    delete activity.$['android:screenOrientation'];
+    delete activity.$["android:screenOrientation"];
     const meta: Record<string, string> = {
-      'pico.spatial.windowcontainer.id': 'Main',
-      'pico.spatial.windowcontainer.style': '1', // planar
-      'pico.spatial.windowcontainer.defaultsize': props.defaultWindowSize ?? '1280x720',
-      'pico.spatial.windowcontainer.resizetype': '1', // content min size
-      'pico.spatial.windowcontainer.worldscaletype': '1', // dynamic
-      'pico.spatial.windowcontainer.materialbackground': (props.materialBackground ?? true) ? '1' : '0',
+      "pico.spatial.windowcontainer.id": "Main",
+      "pico.spatial.windowcontainer.style": "1", // planar
+      "pico.spatial.windowcontainer.defaultsize":
+        props.defaultWindowSize ?? "1280x720",
+      "pico.spatial.windowcontainer.resizetype": "1", // content min size
+      "pico.spatial.windowcontainer.worldscaletype": "1", // dynamic
+      "pico.spatial.windowcontainer.materialbackground":
+        (props.materialBackground ?? true) ? "1" : "0",
     };
-    const others = (activity['meta-data'] ?? []).filter((m) => !(m.$['android:name'] in meta));
-    activity['meta-data'] = [
+    const others = (activity["meta-data"] ?? []).filter(
+      (m) => !(m.$["android:name"] in meta),
+    );
+    activity["meta-data"] = [
       ...others,
       ...Object.entries(meta).map(([name, value]) => ({
-        $: { 'android:name': name, 'android:value': value },
+        $: { "android:name": name, "android:value": value },
       })),
     ];
     return c;
   });
 
 export function addLaunchToMainApplication(src: string): string {
-  if (src.includes('launch(::mainApp)')) return src;
-  const anchor = 'ApplicationLifecycleDispatcher.onApplicationCreate(this)';
-  if (!src.includes(anchor)) throw new Error(`[${TAG}] Unrecognized MainApplication.kt: "${anchor}" not found.`);
+  if (src.includes("launch(::mainApp)")) return src;
+  const anchor = "ApplicationLifecycleDispatcher.onApplicationCreate(this)";
+  if (!src.includes(anchor))
+    throw new Error(
+      `[${TAG}] Unrecognized MainApplication.kt: "${anchor}" not found.`,
+    );
   return src
     .replace(anchor, `${anchor}\n    launch(::mainApp)`)
     .replace(
       /^(package .*)$/m,
-      '$1\n\nimport com.pico.spatial.ui.foundation.dsl.launch\nimport expo.modules.pico6.runtime.mainApp'
+      "$1\n\nimport com.pico.spatial.ui.foundation.dsl.launch\nimport expo.modules.pico6.runtime.mainApp",
     );
 }
 
@@ -118,7 +136,8 @@ const withBootstrap: ConfigPlugin = (config) => {
   });
   return withMainActivity(config, (c) => {
     const line = c.modResults.contents.match(/^package .*$/m)?.[0];
-    if (!line) throw new Error(`[${TAG}] No package declaration in MainActivity.`);
+    if (!line)
+      throw new Error(`[${TAG}] No package declaration in MainActivity.`);
     c.modResults.contents = mainActivitySource(line);
     return c;
   });
@@ -128,25 +147,33 @@ const withBootstrap: ConfigPlugin = (config) => {
 const withRuntimePreflight: ConfigPlugin = (config) =>
   withAndroidManifest(config, (c) => {
     const root = c.modRequest.projectRoot;
-    const expoPkg = require.resolve('expo/package.json', { paths: [root] });
+    const expoPkg = require.resolve("expo/package.json", { paths: [root] });
     const core = path.dirname(
-      require.resolve('expo-modules-core/package.json', { paths: [path.dirname(expoPkg)] })
+      require.resolve("expo-modules-core/package.json", {
+        paths: [path.dirname(expoPkg)],
+      }),
     );
     const appContext = fs.readFileSync(
-      path.join(core, 'android/src/main/java/expo/modules/kotlin/AppContext.kt'),
-      'utf8'
+      path.join(
+        core,
+        "android/src/main/java/expo/modules/kotlin/AppContext.kt",
+      ),
+      "utf8",
     );
     if (/is AppCompatActivity\b/.test(appContext)) {
       throw new Error(
         `[${TAG}] expo-modules-core is not patched. PICO's launch activity is a FragmentActivity, and the ` +
           `stock package crashes on resume unless it gets an AppCompatActivity. Run: ` +
-          `patch-package --patch-dir node_modules/${TAG}/patches`
+          `patch-package --patch-dir node_modules/${TAG}/patches`,
       );
     }
     return c;
   });
 
-const withPicoRuntime: ConfigPlugin<RuntimePluginProps | void> = (config, props) => {
+const withPicoRuntime: ConfigPlugin<RuntimePluginProps | void> = (
+  config,
+  props,
+) => {
   const p = props ?? {};
   config = withComposeCompat(config);
   config = withRuntimePreflight(config);

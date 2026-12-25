@@ -1,5 +1,9 @@
-import { resolvePivot, resolveRotation } from '../geometry';
-import type { ModifierConfig, NormalizedPoint3DInput, Rotation3DInput } from '../types';
+import { resolvePivot, resolveRotation } from "../geometry";
+import type {
+  ModifierConfig,
+  NormalizedPoint3DInput,
+  Rotation3DInput,
+} from "../types";
 
 /** Above this depth a planar window starts clipping (about 40 mm at the default viewing distance). */
 export const Z_OFFSET_WARNING_DP = 60;
@@ -8,24 +12,26 @@ export const Z_OFFSET_WARNING_DP = 60;
 export function zOffset(z: number): ModifierConfig {
   if (__DEV__ && Math.abs(z) > Z_OFFSET_WARNING_DP) {
     console.warn(
-      `[@expo-pico6/ui] zOffset(${z}) exceeds ${Z_OFFSET_WARNING_DP} dp and may be clipped by a planar window.`
+      `[@expo-pico6/ui] zOffset(${z}) exceeds ${Z_OFFSET_WARNING_DP} dp and may be clipped by a planar window.`,
     );
   }
-  return { $type: 'zOffset', z };
+  return { $type: "zOffset", z };
 }
 
 export type BackgroundMaterialParams = {
   /** @default true */
   enable?: boolean;
   /** Background materials only. Vibrant styles are for foreground content and are not accepted here. @default 'Regular' */
-  style?: 'Thin' | 'Regular' | 'Thick' | 'Thickest';
+  style?: "Thin" | "Regular" | "Thick" | "Thickest";
   /** @default 'Automatic' */
-  highlight?: 'Automatic' | 'Hidden' | 'Visible';
+  highlight?: "Automatic" | "Hidden" | "Visible";
 };
 
 /** Frosted glass behind the content. */
-export const backgroundMaterial = (params: BackgroundMaterialParams = {}): ModifierConfig => ({
-  $type: 'backgroundMaterial',
+export const backgroundMaterial = (
+  params: BackgroundMaterialParams = {},
+): ModifierConfig => ({
+  $type: "backgroundMaterial",
   ...params,
 });
 
@@ -35,7 +41,7 @@ export const backgroundMaterial = (params: BackgroundMaterialParams = {}): Modif
  * first, to keep it in front.
  */
 export const rotate3D = (rotation: Rotation3DInput): ModifierConfig => ({
-  $type: 'rotate3D',
+  $type: "rotate3D",
   ...resolveRotation(rotation),
 });
 
@@ -47,8 +53,13 @@ export type Scale3DParams = {
   pivot?: NormalizedPoint3DInput;
 };
 
-export const scale3D = ({ scaleX = 1, scaleY = 1, scaleZ = 1, pivot }: Scale3DParams): ModifierConfig => ({
-  $type: 'scale3D',
+export const scale3D = ({
+  scaleX = 1,
+  scaleY = 1,
+  scaleZ = 1,
+  pivot,
+}: Scale3DParams): ModifierConfig => ({
+  $type: "scale3D",
   scaleX,
   scaleY,
   scaleZ,

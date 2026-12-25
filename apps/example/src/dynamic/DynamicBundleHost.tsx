@@ -1,23 +1,28 @@
-import * as ExpoUI from '@expo/ui/jetpack-compose';
-import * as ExpoUIModifiers from '@expo/ui/jetpack-compose/modifiers';
-import * as SpatialUI from '@expo-pico6/ui';
-import * as React from 'react';
-import * as JsxRuntime from 'react/jsx-runtime';
+import * as ExpoUI from "@expo/ui/jetpack-compose";
+import * as ExpoUIModifiers from "@expo/ui/jetpack-compose/modifiers";
+import * as SpatialUI from "@expo-pico6/ui";
+import * as React from "react";
+import * as JsxRuntime from "react/jsx-runtime";
 
-import { type BundleFormat, evaluateBundle } from './evaluate';
+import { type BundleFormat, evaluateBundle } from "./evaluate";
 
 /**
  * The app owns the single `Host`. Bundles written as standalone screens bring their own, so inside
  * a bundle `Host` only renders its children.
  */
-const PassthroughHost = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
+const PassthroughHost = ({ children }: { children?: React.ReactNode }) => (
+  <>{children}</>
+);
 
 const MODULES = Object.freeze({
   react: React,
-  'react/jsx-runtime': JsxRuntime,
-  '@expo/ui/jetpack-compose': Object.freeze({ ...ExpoUI, Host: PassthroughHost }),
-  '@expo/ui/jetpack-compose/modifiers': ExpoUIModifiers,
-  '@expo-pico6/ui': Object.freeze({ ...SpatialUI }),
+  "react/jsx-runtime": JsxRuntime,
+  "@expo/ui/jetpack-compose": Object.freeze({
+    ...ExpoUI,
+    Host: PassthroughHost,
+  }),
+  "@expo/ui/jetpack-compose/modifiers": ExpoUIModifiers,
+  "@expo-pico6/ui": Object.freeze({ ...SpatialUI }),
 });
 
 export type DynamicBundleSource = ({ code: string } | { uri: string }) & {
@@ -30,7 +35,10 @@ export type DynamicBundleHostRef = {
   load(source: DynamicBundleSource): Promise<number>;
 };
 
-export type DynamicBundleHostProps = Omit<React.ComponentProps<typeof ExpoUI.Host>, 'children'> & {
+export type DynamicBundleHostProps = Omit<
+  React.ComponentProps<typeof ExpoUI.Host>,
+  "children"
+> & {
   source?: DynamicBundleSource;
   /** Compose content shown until a bundle loads, and when one crashes while rendering. */
   fallback?: React.ReactNode;
@@ -41,7 +49,11 @@ export type DynamicBundleHostProps = Omit<React.ComponentProps<typeof ExpoUI.Hos
 };
 
 class BundleErrorBoundary extends React.Component<
-  { children: React.ReactNode; fallback: React.ReactNode; onError: (error: Error) => void },
+  {
+    children: React.ReactNode;
+    fallback: React.ReactNode;
+    onError: (error: Error) => void;
+  },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -60,9 +72,10 @@ class BundleErrorBoundary extends React.Component<
 }
 
 async function readSource(source: DynamicBundleSource): Promise<string> {
-  if ('code' in source) return source.code;
+  if ("code" in source) return source.code;
   const response = await fetch(source.uri);
-  if (!response.ok) throw new Error(`HTTP ${response.status} loading ${source.uri}`);
+  if (!response.ok)
+    throw new Error(`HTTP ${response.status} loading ${source.uri}`);
   return response.text();
 }
 
@@ -74,7 +87,10 @@ export function DynamicBundleHost({
   ref,
   ...hostProps
 }: DynamicBundleHostProps) {
-  const [bundle, setBundle] = React.useState<{ Component: React.ComponentType; revision: number } | null>(null);
+  const [bundle, setBundle] = React.useState<{
+    Component: React.ComponentType;
+    revision: number;
+  } | null>(null);
   const request = React.useRef(0);
   const callbacks = React.useRef({ onLoad, onError });
   React.useEffect(() => {
@@ -83,7 +99,11 @@ export function DynamicBundleHost({
 
   const load = React.useCallback(async (next: DynamicBundleSource) => {
     const revision = ++request.current;
-    const Component = evaluateBundle(await readSource(next), MODULES, next.format);
+    const Component = evaluateBundle(
+      await readSource(next),
+      MODULES,
+      next.format,
+    );
     // A newer load started while this one was downloading.
     if (revision !== request.current) return request.current;
     setBundle({ Component, revision });
@@ -93,7 +113,7 @@ export function DynamicBundleHost({
 
   React.useImperativeHandle(ref, () => ({ load }), [load]);
 
-  const key = source && ('code' in source ? source.code : source.uri);
+  const key = source && ("code" in source ? source.code : source.uri);
   const format = source?.format;
   React.useEffect(() => {
     if (!source) return;
@@ -104,13 +124,20 @@ export function DynamicBundleHost({
     // `source` is usually an inline object, so its contents are compared instead.
   }, [key, format, load]);
 
-  const reportError = React.useCallback((error: Error) => callbacks.current.onError?.(error), []);
+  const reportError = React.useCallback(
+    (error: Error) => callbacks.current.onError?.(error),
+    [],
+  );
 
   return (
     <ExpoUI.Host {...hostProps}>
       {bundle ? (
         // A new key unmounts the previous tree, which disposes its native Compose content.
-        <BundleErrorBoundary key={bundle.revision} fallback={fallback} onError={reportError}>
+        <BundleErrorBoundary
+          key={bundle.revision}
+          fallback={fallback}
+          onError={reportError}
+        >
           <bundle.Component />
         </BundleErrorBoundary>
       ) : (
