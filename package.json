@@ -14,9 +14,12 @@
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
+    "format": "biome format --write",
+    "format:check": "biome format",
     "example": "npm run android --workspace apps/example"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.12",
     "@types/node": "^22.0.0",
     "@types/react": "~19.3.0",
     "patch-package": "^8.0.1",
