@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import withComposeCompat, { upsertBlock } from "@expo-pico6/compose-compat";
 import {
   AndroidConfig,
   type ConfigPlugin,
@@ -8,10 +11,6 @@ import {
   withMainActivity,
   withMainApplication,
 } from "expo/config-plugins";
-import fs from "node:fs";
-import path from "node:path";
-
-import withComposeCompat, { upsertBlock } from "@expo-pico6/compose-compat";
 
 import pkg from "../../package.json";
 
@@ -170,6 +169,7 @@ const withRuntimePreflight: ConfigPlugin = (config) =>
     return c;
   });
 
+// biome-ignore lint/suspicious/noConfusingVoidType: `void` lets the plugin be called without options.
 const withPicoRuntime: ConfigPlugin<RuntimePluginProps | void> = (
   config,
   props,

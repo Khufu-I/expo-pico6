@@ -28,6 +28,10 @@ export function transformJsx(code: string): string {
   }).code;
 }
 
+const isComponent = (value: unknown): value is ComponentType =>
+  typeof value === "function" ||
+  (typeof value === "object" && value !== null && "$$typeof" in value);
+
 /**
  * Evaluates a CommonJS bundle and returns its default export.
  *
@@ -38,18 +42,15 @@ export function evaluateBundle(
   code: string,
   modules: ModuleRegistry,
   format: BundleFormat = "js",
-): ComponentType<any> {
+): ComponentType {
   const source = format === "jsx" ? transformJsx(code) : code;
-  const module = { exports: {} as any };
+  const module: { exports: unknown } = { exports: {} };
   const factory = new Function("require", "exports", "module", source);
   factory(createRequire(modules), module.exports, module);
-  const component = module.exports?.default ?? module.exports;
-  const isComponent =
-    typeof component === "function" ||
-    (typeof component === "object" &&
-      component !== null &&
-      "$$typeof" in component);
-  if (!isComponent) {
+  const component =
+    (module.exports as { default?: unknown } | null | undefined)?.default ??
+    module.exports;
+  if (!isComponent(component)) {
     throw new Error(
       "A dynamic bundle must export a component, as `module.exports` or `exports.default`.",
     );

@@ -41,7 +41,15 @@ export type SpatialModelViewProps = {
   modifiers?: ModifierConfig[];
 };
 
-const NativeModelView: ComponentType<any> = requireNativeView(
+type NativeModelViewProps = Omit<
+  SpatialModelViewProps,
+  "onSuccess" | "onError"
+> & {
+  onSuccess: (event: NativeEvent<{ animations: string[] }>) => void;
+  onError: (event: NativeEvent<{ message: string }>) => void;
+};
+
+const NativeModelView = requireNativeView<NativeModelViewProps>(
   MODULE,
   "SpatialModelView",
 );
@@ -56,12 +64,8 @@ export function SpatialModelView({
     <NativeModelView
       {...props}
       onLoad={() => onLoad?.()}
-      onSuccess={(e: NativeEvent<{ animations: string[] }>) =>
-        onSuccess?.(e.nativeEvent)
-      }
-      onError={(e: NativeEvent<{ message: string }>) =>
-        onError?.(e.nativeEvent)
-      }
+      onSuccess={(e) => onSuccess?.(e.nativeEvent)}
+      onError={(e) => onError?.(e.nativeEvent)}
     />
   );
 }
@@ -78,19 +82,18 @@ export type StereoImageProps = {
   modifiers?: ModifierConfig[];
 };
 
-const NativeStereoImage: ComponentType<any> = requireNativeView(
+type NativeStereoImageProps = Omit<StereoImageProps, "onError"> & {
+  onError: (event: NativeEvent<{ message: string }>) => void;
+};
+
+const NativeStereoImage = requireNativeView<NativeStereoImageProps>(
   MODULE,
   "StereoImage",
 );
 
 export function StereoImage({ onError, ...props }: StereoImageProps) {
   return (
-    <NativeStereoImage
-      {...props}
-      onError={(e: NativeEvent<{ message: string }>) =>
-        onError?.(e.nativeEvent)
-      }
-    />
+    <NativeStereoImage {...props} onError={(e) => onError?.(e.nativeEvent)} />
   );
 }
 
@@ -120,7 +123,13 @@ export type SubwindowProps = {
   focusable?: boolean;
 };
 
-const NativeSubwindow: ComponentType<any> = requireNativeView(
+type NativeSubwindowProps = Omit<SubwindowProps, "offset" | "rotation3D"> & {
+  gap?: number;
+  offset?: Vector3;
+  rotation3D?: ReturnType<typeof resolveRotation>;
+};
+
+const NativeSubwindow = requireNativeView<NativeSubwindowProps>(
   MODULE,
   "Subwindow",
 );
@@ -166,7 +175,7 @@ export type SpatialPopupProps = {
   modifiers?: ModifierConfig[];
 };
 
-const NativeSpatialPopup: ComponentType<any> = requireNativeView(
+const NativeSpatialPopup = requireNativeView<SpatialPopupProps>(
   MODULE,
   "SpatialPopup",
 );
@@ -203,17 +212,16 @@ export type TabBarProps = {
   focusable?: boolean;
 };
 
-const NativeTabBar: ComponentType<any> = requireNativeView(MODULE, "TabBar");
+type NativeTabBarProps = Omit<TabBarProps, "onSelect"> & {
+  onSelect: (event: NativeEvent<{ key: string }>) => void;
+};
+
+const NativeTabBar = requireNativeView<NativeTabBarProps>(MODULE, "TabBar");
 
 /** Floating navigation at the top center of the window. */
 export function TabBar({ onSelect, ...props }: TabBarProps) {
   return (
-    <NativeTabBar
-      {...props}
-      onSelect={(e: NativeEvent<{ key: string }>) =>
-        onSelect?.(e.nativeEvent.key)
-      }
-    />
+    <NativeTabBar {...props} onSelect={(e) => onSelect?.(e.nativeEvent.key)} />
   );
 }
 

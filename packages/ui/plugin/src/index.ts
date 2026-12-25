@@ -1,15 +1,14 @@
+import path from "node:path";
+import withPicoRuntime, {
+  type RuntimePluginProps,
+  upsertBlock,
+} from "@expo-pico6/runtime";
 import {
   type ConfigPlugin,
   createRunOncePlugin,
   withAppBuildGradle,
   withSettingsGradle,
 } from "expo/config-plugins";
-import path from "node:path";
-
-import withPicoRuntime, {
-  type RuntimePluginProps,
-  upsertBlock,
-} from "@expo-pico6/runtime";
 
 import pkg from "../../package.json";
 
@@ -57,6 +56,7 @@ const withEditorAsset: ConfigPlugin<UiPluginProps> = (
   });
 };
 
+// biome-ignore lint/suspicious/noConfusingVoidType: `void` lets the plugin be called without options.
 const withPicoUi: ConfigPlugin<UiPluginProps | void> = (config, props) => {
   const p = props ?? {};
   config = withPicoRuntime(config, p);
