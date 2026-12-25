@@ -21,7 +21,7 @@ If a change spans multiple commits, open a pull request stack rather than a sing
 
 ## Coding Style
 
-Run `npm run format` to format TypeScript, JSON and Markdown with [Biome](https://biomejs.dev).
+Run `npm run format` to format TypeScript, JSON and Markdown with [Biome](https://biomejs.dev), and `npm run lint` to check the formatting, lint rules and import order.
 
 ### Kotlin
 
@@ -37,7 +37,7 @@ In Node.js code (scripts, plugins, and tests), import built-in modules with the 
 
 Before opening or updating a pull request, run:
 
-- `npm run format:check`
+- `npm run lint`
 - `npm run build`
 - `npm run typecheck` (needs the build, as packages use each other's types)
 - `npm test`
