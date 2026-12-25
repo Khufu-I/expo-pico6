@@ -21,6 +21,8 @@ If a change spans multiple commits, open a pull request stack rather than a sing
 
 ## Coding Style
 
+Run `npm run format` to format the code. It uses [Biome](https://biomejs.dev) for TypeScript, JSON and Markdown, and [ktlint](https://ktlint.github.io) for Kotlin. ktlint needs Java.
+
 ### Kotlin
 
 Use Kotlin instead of Java, targeting the latest Kotlin version supported by the build toolchain. Write elegant, easy-to-understand code that makes good use of modern Kotlin idioms and standard library features—prefer `val` over `var`, use `data class`, `sealed interface`, and `enum class` to model domain types cleanly, and rely on null safety (`?.`, `?:`, `requireNotNull`) rather than `!!`. Favor clear, straightforward control flow over cleverness.
@@ -35,6 +37,7 @@ In Node.js code (scripts, plugins, and tests), import built-in modules with the 
 
 Before opening or updating a pull request, run:
 
+* `npm run format:check`
 * `npm run build`
 * `npm run typecheck` (needs the build, as packages use each other's types)
 * `npm test`
