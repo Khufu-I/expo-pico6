@@ -113,16 +113,20 @@ export function DynamicBundleHost({
 
   React.useImperativeHandle(ref, () => ({ load }), [load]);
 
-  const key = source && ("code" in source ? source.code : source.uri);
+  // `source` is usually an inline object, so the effect depends on its contents instead.
+  const code = source && "code" in source ? source.code : undefined;
+  const uri = source && "uri" in source ? source.uri : undefined;
   const format = source?.format;
   React.useEffect(() => {
-    if (!source) return;
-    load(source).catch((error) => callbacks.current.onError?.(error));
+    let next: DynamicBundleSource;
+    if (code !== undefined) next = { code, format };
+    else if (uri !== undefined) next = { uri, format };
+    else return;
+    load(next).catch((error) => callbacks.current.onError?.(error));
     return () => {
       request.current++;
     };
-    // `source` is usually an inline object, so its contents are compared instead.
-  }, [key, format, load]);
+  }, [code, uri, format, load]);
 
   const reportError = React.useCallback(
     (error: Error) => callbacks.current.onError?.(error),

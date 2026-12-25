@@ -1,11 +1,11 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
   type ConfigPlugin,
   createRunOncePlugin,
   withAndroidManifest,
   withProjectBuildGradle,
 } from "expo/config-plugins";
-import fs from "node:fs";
-import path from "node:path";
 
 import pkg from "../../package.json";
 import { upsertBlock } from "./generatedBlock";
