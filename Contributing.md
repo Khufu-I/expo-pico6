@@ -7,7 +7,7 @@ Keep different kinds of change in separate commits. Don't make the commit descri
 - **Logic and formatting.** Reformatted lines bury the behaviour change in the diff. What auto format does to the lines you already touched is fine, reformatting untouched code is a commit of its own
 - **Logic and refactoring.** Moving code and changing what it does at the same time makes the commit hard to read
 - **Moving and editing.** A pure move can be reviewed by comparing the two sides, a move that renames or requalifies on the way cannot. Make the edits where the code lives, then move it unchanged
-- **Logic and dependency changes.** A Google Test or Benchmark version bump is a separate commit
+- **Logic and dependency changes.** A package version bump is a separate commit
 
 These practices are described in more detail in [What makes a good git commit](https://www.simplethread.com/what-makes-a-good-git-commit/).
 
