@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   EulerAngles,
+  Matrix4,
   NormalizedPoint3D,
   Quat,
   Rotation3D,
@@ -237,4 +238,30 @@ test("copies Rotation3D, keeping omitted values and methods", () => {
     Rotation3D(90, RotationAxis3D.Y, NormalizedPoint3D.Left),
   );
   assertClose(rotation.copy(45).rotateBy(rotation), { degree: 135 });
+});
+
+test("converts Quat to a row-major Matrix4", () => {
+  const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  assert.deepEqual(Matrix4.identity().toFloatArray(), identity);
+  assert.deepEqual(Quat().toMatrix(), Matrix4.identity());
+  assert.deepEqual(Quat(1e-7, 0, 0, 0).toMatrix(), Matrix4.identity());
+
+  // Not normalized, and rotating around every axis.
+  const quat = Quat(1, -2, 3, 4);
+  const m = quat.toMatrix();
+  const { x, y, z } = quat.normalize().rotateVector({ x: 5, y: 6, z: 7 });
+  assertClose(
+    {
+      x: m.m00 * 5 + m.m01 * 6 + m.m02 * 7,
+      y: m.m10 * 5 + m.m11 * 6 + m.m12 * 7,
+      z: m.m20 * 5 + m.m21 * 6 + m.m22 * 7,
+    },
+    { x, y, z },
+  );
+  assert.deepEqual(m.toFloatArray(), Object.values(m));
+  assert.deepEqual(m.toFloatArray().slice(12), [0, 0, 0, 1]);
+  assert.throws(
+    () => Matrix4(Number.NaN, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1),
+    RangeError,
+  );
 });

@@ -70,11 +70,11 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 
 ## Differences from PICO Spatial SDK 6.3.4
 
-| Here                                         | PICO Spatial SDK | Why                                                           |
-| -------------------------------------------- | ---------------- | ------------------------------------------------------------- |
-| `modifiers`                                  | `modifier`       | `@expo/ui` passes modifiers as an array                       |
-| `Quat` has no `toMatrix`                     | `toMatrix`       | `Matrix4` isn't wrapped, as nothing in this package takes one |
-| No `hashCode` or `toString` on value classes | Both             | Only useful with Kotlin collections and string templates      |
+| Here                                                         | PICO Spatial SDK                            | Why                                                      |
+| ------------------------------------------------------------ | ------------------------------------------- | -------------------------------------------------------- |
+| `modifiers`                                                  | `modifier`                                  | `@expo/ui` passes modifiers as an array                  |
+| `Matrix4` has only its values, `identity` and `toFloatArray` | Also operators, decomposition and factories | Only needed for the result of `Quat.toMatrix`            |
+| No `hashCode` or `toString` on value classes                 | Both                                        | Only useful with Kotlin collections and string templates |
 
 ## Layout
 

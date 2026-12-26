@@ -76,6 +76,102 @@ const describeMethods = (methods: object): PropertyDescriptorMap =>
     Object.entries(methods).map(([name, value]) => [name, { value }]),
   );
 
+type Matrix4Methods = {
+  /** Returns the values in row-major order. */
+  toFloatArray(): number[];
+};
+
+/** A row-major matrix for column vectors: `m03`, `m13` and `m23` are the translation. */
+export type Matrix4 = {
+  readonly m00: number;
+  readonly m01: number;
+  readonly m02: number;
+  readonly m03: number;
+  readonly m10: number;
+  readonly m11: number;
+  readonly m12: number;
+  readonly m13: number;
+  readonly m20: number;
+  readonly m21: number;
+  readonly m22: number;
+  readonly m23: number;
+  readonly m30: number;
+  readonly m31: number;
+  readonly m32: number;
+  readonly m33: number;
+  readonly __brand: "Matrix4";
+} & Matrix4Methods;
+
+const matrixMethods = describeMethods({
+  toFloatArray() {
+    return [
+      this.m00,
+      this.m01,
+      this.m02,
+      this.m03,
+      this.m10,
+      this.m11,
+      this.m12,
+      this.m13,
+      this.m20,
+      this.m21,
+      this.m22,
+      this.m23,
+      this.m30,
+      this.m31,
+      this.m32,
+      this.m33,
+    ];
+  },
+} satisfies Matrix4Methods & ThisType<Matrix4>);
+
+const makeMatrix = (
+  m00: number,
+  m01: number,
+  m02: number,
+  m03: number,
+  m10: number,
+  m11: number,
+  m12: number,
+  m13: number,
+  m20: number,
+  m21: number,
+  m22: number,
+  m23: number,
+  m30: number,
+  m31: number,
+  m32: number,
+  m33: number,
+): Matrix4 => {
+  const values = {
+    m00,
+    m01,
+    m02,
+    m03,
+    m10,
+    m11,
+    m12,
+    m13,
+    m20,
+    m21,
+    m22,
+    m23,
+    m30,
+    m31,
+    m32,
+    m33,
+  };
+  for (const [name, value] of Object.entries(values))
+    if (!Number.isFinite(value))
+      throw new RangeError(`Matrix4 ${name} must be finite: ${value}`);
+  return Object.defineProperties(values as Matrix4, matrixMethods);
+};
+
+export const Matrix4 = Object.assign(makeMatrix, {
+  identity: (): Matrix4 =>
+    makeMatrix(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1),
+});
+
 type QuatMethods = {
   /** Multiplies two quaternions. The result rotates by `other` first, then by this one. */
   times(other: Quat): Quat;
@@ -96,6 +192,8 @@ type QuatMethods = {
   equivalentCheck(other: Quat): boolean;
   /** Assumes a unit quaternion. */
   toEulerAngles(): EulerAngles;
+  /** Returns the rotation matrix. Normalizes the quaternion first. */
+  toMatrix(): Matrix4;
   /** Returns the angle in degrees, between 0 and 180, and the normalized axis. */
   toAngleAxis(): readonly [angle: number, axis: Vector3];
   /** Rotates `vector`. Assumes a unit quaternion. */
@@ -189,6 +287,28 @@ const quatMethods = describeMethods({
       radianToDegree(pitch),
       radianToDegree(yaw),
       radianToDegree(roll),
+    );
+  },
+  toMatrix() {
+    if (this.length() < EPSILON) return Matrix4.identity();
+    const { x, y, z, w } = this.normalize();
+    return makeMatrix(
+      1 - 2 * (y * y + z * z),
+      2 * (x * y - z * w),
+      2 * (x * z + y * w),
+      0,
+      2 * (x * y + z * w),
+      1 - 2 * (x * x + z * z),
+      2 * (y * z - x * w),
+      0,
+      2 * (x * z - y * w),
+      2 * (y * z + x * w),
+      1 - 2 * (x * x + y * y),
+      0,
+      0,
+      0,
+      0,
+      1,
     );
   },
   toAngleAxis() {
