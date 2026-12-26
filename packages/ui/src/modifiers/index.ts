@@ -1,11 +1,5 @@
-import { resolvePivot, resolveRotation } from "../geometry";
-import {
-  Material,
-  MaterialHighlight,
-  type ModifierConfig,
-  type NormalizedPoint3DInput,
-  type Rotation3DInput,
-} from "../types";
+import { NormalizedPoint3D, type RotationAxis3D } from "../geometry";
+import { Material, MaterialHighlight, type ModifierConfig } from "../types";
 
 /** Above this depth a planar window starts clipping (about 40 mm at the default viewing distance). */
 export const Z_OFFSET_WARNING_DP = 60;
@@ -33,32 +27,51 @@ export const backgroundMaterial = (
 });
 
 /**
- * Rotates content in 3D. A positive angle around `Y` moves the right edge away from the viewer, so
- * inside a window it can disappear behind the window's background. Use `NegY`, or put `zOffset`
- * first, to keep it in front.
+ * Rotates content in 3D. A positive angle around `RotationAxis3D.Y` moves the right edge away from
+ * the viewer, so inside a window it can disappear behind the window's background. Use a negative
+ * degree (or `RotationAxis3D(0, -1, 0)`), or put `zOffset` first, to keep it in front.
  */
-export const rotate3D = (rotation: Rotation3DInput): ModifierConfig => ({
+export const rotate3D = (
+  degree: number,
+  axis: RotationAxis3D,
+  pivot: NormalizedPoint3D = NormalizedPoint3D.Center,
+): ModifierConfig => ({
   $type: "rotate3D",
-  ...resolveRotation(rotation),
-});
-
-export type Scale3DParams = {
-  scaleX?: number;
-  scaleY?: number;
-  scaleZ?: number;
-  /** @default 'Center' */
-  pivot?: NormalizedPoint3DInput;
-};
-
-export const scale3D = ({
-  scaleX = 1,
-  scaleY = 1,
-  scaleZ = 1,
+  degree,
+  axis,
   pivot,
-}: Scale3DParams): ModifierConfig => ({
-  $type: "scale3D",
-  scaleX,
-  scaleY,
-  scaleZ,
-  pivot: resolvePivot(pivot),
 });
+
+export function scale3D(
+  scale: number,
+  pivot?: NormalizedPoint3D,
+): ModifierConfig;
+export function scale3D(
+  scaleX: number,
+  scaleY: number,
+  scaleZ: number,
+  pivot?: NormalizedPoint3D,
+): ModifierConfig;
+export function scale3D(
+  scaleOrX: number,
+  pivotOrY?: NormalizedPoint3D | number,
+  scaleZ?: number,
+  pivot: NormalizedPoint3D = NormalizedPoint3D.Center,
+): ModifierConfig {
+  if (typeof pivotOrY === "number") {
+    return {
+      $type: "scale3D",
+      scaleX: scaleOrX,
+      scaleY: pivotOrY,
+      scaleZ: scaleZ ?? 1,
+      pivot,
+    };
+  }
+  return {
+    $type: "scale3D",
+    scaleX: scaleOrX,
+    scaleY: scaleOrX,
+    scaleZ: scaleOrX,
+    pivot: pivotOrY ?? NormalizedPoint3D.Center,
+  };
+}

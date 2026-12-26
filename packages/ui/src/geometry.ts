@@ -1,45 +1,79 @@
-import type {
-  NormalizedPoint3DInput,
-  PivotName,
-  Rotation3DInput,
-  RotationAxis3DInput,
-  RotationAxisName,
-  Vector3,
-} from "./types";
-
-const v = (x: number, y: number, z: number): Vector3 => ({ x, y, z });
-
-export const AXES: Record<RotationAxisName, Vector3> = {
-  X: v(1, 0, 0),
-  Y: v(0, 1, 0),
-  Z: v(0, 0, 1),
-  XY: v(1, 1, 0),
-  XZ: v(1, 0, 1),
-  YZ: v(0, 1, 1),
-  XYZ: v(1, 1, 1),
-  NegX: v(-1, 0, 0),
-  NegY: v(0, -1, 0),
-  NegZ: v(0, 0, -1),
+export type RotationAxis3D = {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly __brand: "RotationAxis3D";
 };
+
+const makeAxis = (x = 0, y = 0, z = 0): RotationAxis3D =>
+  ({ x, y, z }) as RotationAxis3D;
+
+export const RotationAxis3D = Object.assign(makeAxis, {
+  X: makeAxis(1, 0, 0),
+  Y: makeAxis(0, 1, 0),
+  Z: makeAxis(0, 0, 1),
+  XY: makeAxis(1, 1, 0),
+  XZ: makeAxis(1, 0, 1),
+  YZ: makeAxis(0, 1, 1),
+  XYZ: makeAxis(1, 1, 1),
+  Zero: makeAxis(0, 0, 0),
+});
+
+export type NormalizedPoint3D = {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly __brand: "NormalizedPoint3D";
+};
+
+const makePoint = (x: number, y: number, z: number): NormalizedPoint3D =>
+  ({ x, y, z }) as NormalizedPoint3D;
 
 /** Normalized to the content's bounds: 0 is left, top and back; 1 is right, bottom and front. */
-export const PIVOTS: Record<PivotName, Vector3> = {
-  Center: v(0.5, 0.5, 0.5),
-  Left: v(0, 0.5, 0.5),
-  Right: v(1, 0.5, 0.5),
-  Top: v(0.5, 0, 0.5),
-  Bottom: v(0.5, 1, 0.5),
-  Front: v(0.5, 0.5, 1),
-  Back: v(0.5, 0.5, 0),
+export const NormalizedPoint3D = Object.assign(makePoint, {
+  Top: makePoint(0.5, 0, 0.5),
+  TopLeft: makePoint(0, 0, 0.5),
+  TopRight: makePoint(1, 0, 0.5),
+  TopFront: makePoint(0.5, 0, 1),
+  TopLeftFront: makePoint(0, 0, 1),
+  TopRightFront: makePoint(1, 0, 1),
+  TopBack: makePoint(0.5, 0, 0),
+  TopLeftBack: makePoint(0, 0, 0),
+  TopRightBack: makePoint(1, 0, 0),
+  Center: makePoint(0.5, 0.5, 0.5),
+  Right: makePoint(1, 0.5, 0.5),
+  Left: makePoint(0, 0.5, 0.5),
+  Front: makePoint(0.5, 0.5, 1),
+  Back: makePoint(0.5, 0.5, 0),
+  LeftFront: makePoint(0, 0.5, 1),
+  RightFront: makePoint(1, 0.5, 1),
+  LeftBack: makePoint(0, 0.5, 0),
+  RightBack: makePoint(1, 0.5, 0),
+  Bottom: makePoint(0.5, 1, 0.5),
+  BottomLeft: makePoint(0, 1, 0.5),
+  BottomRight: makePoint(1, 1, 0.5),
+  BottomFront: makePoint(0.5, 1, 1),
+  BottomBack: makePoint(0.5, 1, 0),
+  BottomLeftFront: makePoint(0, 1, 1),
+  BottomRightFront: makePoint(1, 1, 1),
+  BottomLeftBack: makePoint(0, 1, 0),
+  BottomRightBack: makePoint(1, 1, 0),
+});
+
+export type Rotation3D = {
+  readonly degree: number;
+  readonly axis: RotationAxis3D;
+  readonly pivot: NormalizedPoint3D;
+  readonly __brand: "Rotation3D";
 };
 
-export const resolveAxis = (axis: RotationAxis3DInput) =>
-  typeof axis === "string" ? AXES[axis] : axis;
-export const resolvePivot = (pivot: NormalizedPoint3DInput = "Center") =>
-  typeof pivot === "string" ? PIVOTS[pivot] : pivot;
+const makeRotation = (
+  degree: number,
+  axis: RotationAxis3D,
+  pivot: NormalizedPoint3D = NormalizedPoint3D.Center,
+): Rotation3D => ({ degree, axis, pivot }) as Rotation3D;
 
-export const resolveRotation = ({ degree, axis, pivot }: Rotation3DInput) => ({
-  degree,
-  axis: resolveAxis(axis),
-  pivot: resolvePivot(pivot),
+export const Rotation3D = Object.assign(makeRotation, {
+  identity: (): Rotation3D =>
+    makeRotation(0, RotationAxis3D.Zero, NormalizedPoint3D.Center),
 });

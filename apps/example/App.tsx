@@ -8,6 +8,9 @@ import {
   backgroundMaterial,
   Material,
   MaterialHighlight,
+  NormalizedPoint3D,
+  Rotation3D,
+  RotationAxis3D,
   rotate3D,
   SpatialModelView,
   Subwindow,
@@ -53,21 +56,21 @@ function StaticScreen() {
             modifiers={[size(240, 240)]}
           />
         </Column>
-        {/* NegY swings the right edge towards the viewer. Y would swing it behind the window. */}
+        {/* Negative degree around Y swings the right edge towards the viewer. Positive would swing it behind the window. */}
         <Row
           modifiers={[
-            rotate3D({ degree: 20, axis: "NegY", pivot: "Left" }),
+            rotate3D(-20, RotationAxis3D.Y, NormalizedPoint3D.Left),
             backgroundMaterial(true, Material.Thick, MaterialHighlight.Visible),
             paddingAll(16),
           ]}
         >
-          <Text>Rotated 20° around -Y</Text>
+          <Text>Rotated -20° around Y</Text>
         </Row>
       </Column>
       <Subwindow
         placement="Default"
         offset={24}
-        rotation3D={{ degree: 12, axis: "NegY", pivot: "Left" }}
+        rotation3D={Rotation3D(-12, RotationAxis3D.Y, NormalizedPoint3D.Left)}
       >
         <Column modifiers={[paddingAll(24)]}>
           <Text>Inspector Panel</Text>
