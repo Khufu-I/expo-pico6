@@ -2,13 +2,24 @@ import { requireNativeView } from "expo";
 import type { ComponentType, ReactNode } from "react";
 
 import type { Rotation3D } from "../geometry";
-import type { ModifierConfig, Vector3, ViewPoint } from "../types";
+import type { Source } from "../source";
+import type {
+  ModifierConfig,
+  Resizability,
+  Vector3,
+  ViewPoint,
+} from "../types";
 
 const MODULE = "ExpoPico6";
 
 type NativeEvent<T> = { nativeEvent: T };
 
 // region SpatialModelView
+
+export type LoadedModel = {
+  /** Names of the model's animation resources. */
+  animations: string[];
+};
 
 export type ModelAnimation = {
   /** Clip name, as reported by `onSuccess`. Defaults to the first clip. */
@@ -23,24 +34,26 @@ export type ModelAnimation = {
 };
 
 export type SpatialModelViewProps = {
-  /** `asset://` for a file in Android assets, `file://`, or `https://` (downloaded and cached). */
-  source: { uri: string };
-  /** @default 'FitInside' */
-  resizability?: "None" | "FitInside" | "FitOutside" | "FillBounds";
-  /** Plays natively, so no JS runs per frame. Omit to stop. */
-  animation?: ModelAnimation;
-  onLoad?: () => void;
-  onSuccess?: (event: { animations: string[] }) => void;
-  onError?: (error: { message: string }) => void;
+  /** `Source`, or the URI of a remote (downloaded and cached) or local file. */
+  source: Source | { uri: string };
   /** Set a size here: the view has no intrinsic one while loading. */
   modifiers?: ModifierConfig[];
+  /** @default Resizability.None */
+  resizability?: Resizability;
+  onLoad?: () => void;
+  onError?: (reason: string) => void;
+  onSuccess?: (model: LoadedModel) => void;
+  /** Shown inside the view, together with the model. */
+  children?: ReactNode;
+  /** Plays natively, so no JS runs per frame. Omit to stop. */
+  animation?: ModelAnimation;
 };
 
 type NativeModelViewProps = Omit<
   SpatialModelViewProps,
   "onSuccess" | "onError"
 > & {
-  onSuccess: (event: NativeEvent<{ animations: string[] }>) => void;
+  onSuccess: (event: NativeEvent<LoadedModel>) => void;
   onError: (event: NativeEvent<{ message: string }>) => void;
 };
 
@@ -51,16 +64,16 @@ const NativeModelView = requireNativeView<NativeModelViewProps>(
 
 export function SpatialModelView({
   onLoad,
-  onSuccess,
   onError,
+  onSuccess,
   ...props
 }: SpatialModelViewProps) {
   return (
     <NativeModelView
       {...props}
       onLoad={() => onLoad?.()}
+      onError={(e) => onError?.(e.nativeEvent.message)}
       onSuccess={(e) => onSuccess?.(e.nativeEvent)}
-      onError={(e) => onError?.(e.nativeEvent)}
     />
   );
 }

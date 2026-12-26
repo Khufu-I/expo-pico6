@@ -70,10 +70,14 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 
 ## Differences from PICO Spatial SDK 6.3.4
 
-| Here                                      | PICO Spatial SDK                              | Why                                             |
-| ----------------------------------------- | --------------------------------------------- | ----------------------------------------------- |
-| `modifiers`                               | `modifier`                                    | `@expo/ui` passes modifiers as an array         |
-| `Quat` has only its values and `identity` | Also operators, interpolation and conversions | Only needed to convert to and from `Rotation3D` |
+| Here                                      | PICO Spatial SDK                              | Why                                                                                                                                                              |
+| ----------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `modifiers`                               | `modifier`                                    | `@expo/ui` passes modifiers as an array                                                                                                                          |
+| `source={{ uri }}`                        | none                                          | Accepts `https://` and `file://` URIs besides `Source.assets` and `Source.file`. `Source.bundle` isn't supported: an `AssetBundle` can't cross the native bridge |
+| `SpatialModelView` always shows the model | `Model(model)` in `content`                   | A `LoadedModel` can't cross the native bridge. `children` are shown together with the model                                                                      |
+| `onSuccess({ animations })`               | `onSuccess(LoadedModel)`                      | Same reason. `animations` has the names from `animationPlayer.getAnimationResources()`                                                                           |
+| `animation`                               | `animationPlayer.playAnimation`               | Same reason. Of `AnimationPlayConfig`, only `transitionDuration` is supported                                                                                    |
+| `Quat` has only its values and `identity` | Also operators, interpolation and conversions | Only needed to convert to and from `Rotation3D`                                                                                                                  |
 
 ## Layout
 
