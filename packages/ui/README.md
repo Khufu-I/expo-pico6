@@ -68,17 +68,6 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 
 `cacheAsset(url)` downloads a model or image and returns its `file://` URI. `clearAssetCache()` empties the cache.
 
-## PICO Spatial SDK naming
-
-Names match PICO Spatial SDK 6.3.4, except that its lambda overloads, such as `zOffset { ... }` and `rotate3D { ... }`, aren't supported.
-
-`offset(z)` moves content along Z, like PICO's `offset(z: Dp)`. `@expo/ui` has a separate `offset(x, y)`, so alias one of them to use both:
-
-```tsx
-import { offset as offsetXY } from "@expo/ui/jetpack-compose/modifiers";
-import { offset } from "@expo-pico6/ui";
-```
-
 ## Layout
 
 - `src/`: TypeScript API
