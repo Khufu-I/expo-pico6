@@ -1,7 +1,12 @@
-import { requireNativeView } from "expo";
-import type { ComponentType, ReactNode } from "react";
+import { requireNativeModule, requireNativeView } from "expo";
+import { type ComponentType, type ReactNode, useState } from "react";
 
 import type { Rotation3D } from "../geometry";
+import {
+  LoadedModel,
+  ModelLoadingState,
+  type NativeLoadedModel,
+} from "../model";
 import type { Source } from "../source";
 import type {
   ModifierConfig,
@@ -16,45 +21,40 @@ type NativeEvent<T> = { nativeEvent: T };
 
 // region SpatialModelView
 
-export type LoadedModel = {
-  /** Names of the model's animation resources. */
-  animations: string[];
-};
-
-export type ModelAnimation = {
-  /** Clip name, as reported by `onSuccess`. Defaults to the first clip. */
-  name?: string;
-  /** Times to play, or -1 to loop. @default -1 */
-  repeat?: number;
-  /** @default 1 */
-  speed?: number;
-  paused?: boolean;
-  /** Blend time in seconds. */
-  transitionDuration?: number;
-};
-
-export type SpatialModelViewProps = {
+type ModelViewProps = {
   /** `Source`, or the URI of a remote (downloaded and cached) or local file. */
   source: Source | { uri: string };
   /** Set a size here: the view has no intrinsic one while loading. */
   modifiers?: ModifierConfig[];
   /** @default Resizability.None */
   resizability?: Resizability;
+};
+
+type ModelViewCallbacks = {
   onLoad?: () => void;
   onError?: (reason: string) => void;
   onSuccess?: (model: LoadedModel) => void;
-  /** Shown inside the view, together with the model. */
-  children?: ReactNode;
-  /** Plays natively, so no JS runs per frame. Omit to stop. */
-  animation?: ModelAnimation;
 };
 
-type NativeModelViewProps = Omit<
-  SpatialModelViewProps,
-  "onSuccess" | "onError"
-> & {
-  onSuccess: (event: NativeEvent<LoadedModel>) => void;
+/** Like PICO's two overloads: `children` either gets the loading state, or comes with callbacks. */
+export type SpatialModelViewProps = ModelViewProps &
+  (
+    | ({
+        /** Rendered for every loading state. Omit it, and the callbacks, to just show the model. */
+        children?: (state: ModelLoadingState) => ReactNode;
+      } & { [Callback in keyof ModelViewCallbacks]?: never })
+    | (ModelViewCallbacks & {
+        /** Shown inside the view. The model is only shown by a `Model` in here. */
+        children?: ReactNode;
+      })
+  );
+
+type NativeModelViewProps = ModelViewProps & {
+  children?: ReactNode;
+  showsModel: boolean;
+  onLoad: () => void;
   onError: (event: NativeEvent<{ message: string }>) => void;
+  onSuccess: (event: NativeEvent<{ id: number; animations: string[] }>) => void;
 };
 
 const NativeModelView = requireNativeView<NativeModelViewProps>(
@@ -62,20 +62,83 @@ const NativeModelView = requireNativeView<NativeModelViewProps>(
   "SpatialModelView",
 );
 
-export function SpatialModelView({
+const nativeModule = requireNativeModule<{
+  takeLoadedModel(id: number): NativeLoadedModel | null;
+}>(MODULE);
+
+function CallbackModelView({
   onLoad,
   onError,
   onSuccess,
   ...props
-}: SpatialModelViewProps) {
+}: ModelViewProps & ModelViewCallbacks & { children?: ReactNode }) {
+  // PICO's default content. It is rendered natively, without a round trip to JS.
+  const showsModel =
+    props.children === undefined && !onLoad && !onError && !onSuccess;
   return (
     <NativeModelView
       {...props}
+      // PICO destroys a model once it is no longer shown, so switching has to load it again.
+      key={String(showsModel)}
+      showsModel={showsModel}
       onLoad={() => onLoad?.()}
       onError={(e) => onError?.(e.nativeEvent.message)}
-      onSuccess={(e) => onSuccess?.(e.nativeEvent)}
+      onSuccess={({ nativeEvent: { id, animations } }) => {
+        // Null if the view unloaded the model while the event was on its way.
+        const native = nativeModule.takeLoadedModel(id);
+        if (native) onSuccess?.(new LoadedModel(native, animations));
+      }}
     />
   );
+}
+
+function StateModelView({
+  content,
+  ...props
+}: ModelViewProps & { content: (state: ModelLoadingState) => ReactNode }) {
+  const [state, setState] = useState<ModelLoadingState>(
+    ModelLoadingState.Loading,
+  );
+  const [uri, setUri] = useState(props.source.uri);
+  if (uri !== props.source.uri) {
+    setUri(props.source.uri);
+    setState(ModelLoadingState.Loading);
+  }
+  return (
+    <CallbackModelView
+      {...props}
+      onLoad={() => setState(ModelLoadingState.Loading)}
+      onError={(reason) => setState(new ModelLoadingState.Error(reason))}
+      onSuccess={(model) => setState(new ModelLoadingState.Success(model))}
+    >
+      {content(state)}
+    </CallbackModelView>
+  );
+}
+
+export function SpatialModelView({
+  children,
+  ...props
+}: SpatialModelViewProps) {
+  return typeof children === "function" ? (
+    <StateModelView {...props} content={children} />
+  ) : (
+    <CallbackModelView {...props}>{children}</CallbackModelView>
+  );
+}
+
+export type ModelProps = {
+  model: LoadedModel;
+  modifiers?: ModifierConfig[];
+};
+
+const NativeModel = requireNativeView<
+  Omit<ModelProps, "model"> & { model: NativeLoadedModel }
+>(MODULE, "Model");
+
+/** Shows a loaded model. Only works inside the `SpatialModelView` that loaded it. */
+export function Model({ model, ...props }: ModelProps) {
+  return <NativeModel {...props} model={model.native} />;
 }
 
 // endregion

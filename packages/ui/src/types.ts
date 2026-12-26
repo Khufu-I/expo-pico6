@@ -45,3 +45,41 @@ export const Resizability = {
   /** Stretches the model. */
   FillBounds: "FillBounds" as Resizability,
 } as const;
+
+export type AnimationTransitionMode = string & {
+  readonly __brand: "AnimationTransitionMode";
+};
+export const AnimationTransitionMode = {
+  /** `CROSSFADE` for skeletal animations, `COMPOSE` for others. */
+  DEFAULT: "DEFAULT" as AnimationTransitionMode,
+  CROSSFADE: "CROSSFADE" as AnimationTransitionMode,
+  COMPOSE: "COMPOSE" as AnimationTransitionMode,
+  STOP_AND_CROSSFADE: "STOP_AND_CROSSFADE" as AnimationTransitionMode,
+  UNKNOWN: "UNKNOWN" as AnimationTransitionMode,
+} as const;
+
+export type AnimationPlayConfig = {
+  readonly transitionDuration: number;
+  readonly transitionMode: AnimationTransitionMode;
+  readonly blendLayer: number;
+  readonly blendWeight: number;
+  readonly __brand: "AnimationPlayConfig";
+};
+
+/**
+ * @param transitionDuration Blend time in seconds.
+ * @param blendLayer -1 is the default layer.
+ * @param blendWeight From 0 to 1.
+ */
+export const AnimationPlayConfig = (
+  transitionDuration = 0,
+  transitionMode: AnimationTransitionMode = AnimationTransitionMode.DEFAULT,
+  blendLayer = -1,
+  blendWeight = 1,
+): AnimationPlayConfig =>
+  ({
+    transitionDuration,
+    transitionMode,
+    blendLayer,
+    blendWeight,
+  }) as AnimationPlayConfig;

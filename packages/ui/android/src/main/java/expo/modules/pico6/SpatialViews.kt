@@ -4,7 +4,10 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
@@ -19,8 +22,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.pico.spatial.core.ecs.animation.AnimationPlayConfig
-import com.pico.spatial.core.ecs.animation.AnimationPlaybackController
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.NumberBadge
 import com.pico.spatial.ui.design.Text
@@ -29,10 +30,10 @@ import com.pico.spatial.ui.design.windows.SpatialPopup
 import com.pico.spatial.ui.design.windows.Subwindow
 import com.pico.spatial.ui.design.windows.TabBar
 import com.pico.spatial.ui.design.windows.Toolbar
-import com.pico.spatial.ui.foundation.content.LoadedModel
 import com.pico.spatial.ui.foundation.content.Model
 import com.pico.spatial.ui.foundation.content.ModelLoadingState
 import com.pico.spatial.ui.foundation.content.Source
+import com.pico.spatial.ui.foundation.content.SpatialModelScope
 import com.pico.spatial.ui.foundation.content.SpatialModelView
 import com.pico.spatial.ui.foundation.geometry.DpOffset3D
 import expo.modules.kotlin.records.Field
@@ -67,18 +68,9 @@ data class ModelSourceRecord(
 ) : Record
 
 @OptimizedRecord
-data class ModelAnimationRecord(
-  /** Animation to play. The first one is used when omitted. */
-  @Field val name: String? = null,
-  /** Number of times to play, or -1 to loop. */
-  @Field val repeat: Int = -1,
-  @Field val speed: Float = 1f,
-  @Field val paused: Boolean = false,
-  @Field val transitionDuration: Float = 0f
-) : Record
-
-@OptimizedRecord
 data class ModelLoadedEvent(
+  /** For `takeLoadedModel`. */
+  @Field val id: Int = 0,
   @Field val animations: List<String> = emptyList()
 ) : Record
 
@@ -91,13 +83,20 @@ data class ErrorEvent(
 data class SpatialModelViewProps(
   val source: ModelSourceRecord = ModelSourceRecord(),
   val resizability: ResizabilityName = ResizabilityName.NONE,
-  val animation: ModelAnimationRecord? = null,
+  /** Shows the model without JS, instead of the children. */
+  val showsModel: Boolean = false,
   val modifiers: ModifierList = emptyList()
 ) : ComposeProps
+
+/** What a [ModelContent] needs from the [SpatialModelView] around it. */
+private class ModelViewContent(val scope: SpatialModelScope, val model: LoadedModelRef?)
+
+private val LocalModelViewContent = compositionLocalOf<ModelViewContent?> { null }
 
 @Composable
 fun FunctionalComposableScope.SpatialModelViewContent(
   props: SpatialModelViewProps,
+  pendingModels: PendingModels,
   onLoad: () -> Unit,
   onSuccess: (ModelLoadedEvent) -> Unit,
   onError: (ErrorEvent) -> Unit
@@ -143,47 +142,47 @@ fun FunctionalComposableScope.SpatialModelViewContent(
     modifier = modifier,
     resizability = props.resizability.toPico()
   ) { state ->
+    if (props.showsModel) {
+      if (state is ModelLoadingState.Success) Model(state.model)
+      return@SpatialModelView
+    }
+
+    val model = remember(state) { (state as? ModelLoadingState.Success)?.let { LoadedModelRef(it.model) } }
+    DisposableEffect(model) {
+      onDispose {
+        model?.onUnload()
+        model?.let(pendingModels::remove)
+      }
+    }
     LaunchedEffect(state) {
       when (state) {
-        is ModelLoadingState.Success -> currentOnSuccess(
-          ModelLoadedEvent(state.model.animationPlayer.getAnimationResources().map { it.getName().orEmpty() })
-        )
+        is ModelLoadingState.Success -> model?.let {
+          val animations = it.loadAnimationNames()
+          currentOnSuccess(ModelLoadedEvent(pendingModels.add(it), animations))
+        }
         is ModelLoadingState.Error -> currentOnError(ErrorEvent(state.reason))
         // Remote sources already reported the start of the download.
         else -> if (!isRemote(uri)) currentOnLoad()
       }
     }
-    if (state is ModelLoadingState.Success) {
-      Model(state.model)
-      ModelAnimation(state.model, props.animation)
-    }
-    children()
+    val content = remember(this, model) { ModelViewContent(this, model) }
+    CompositionLocalProvider(LocalModelViewContent provides content) { children() }
   }
 }
 
+@OptimizedComposeProps
+data class ModelProps(
+  val model: LoadedModelRef? = null,
+  val modifiers: ModifierList = emptyList()
+) : ComposeProps
+
 @Composable
-private fun ModelAnimation(model: LoadedModel, animation: ModelAnimationRecord?) {
-  var controller by remember(model) { mutableStateOf<AnimationPlaybackController?>(null) }
-
-  LaunchedEffect(model, animation?.name, animation?.repeat, animation == null) {
-    controller?.stop()
-    controller = null
-    if (animation == null) return@LaunchedEffect
-    val player = model.animationPlayer
-    val clips = player.getAnimationResources()
-    val clip = if (animation.name == null) clips.firstOrNull() else clips.firstOrNull { it.getName() == animation.name }
-    if (clip != null) {
-      controller = player.playAnimation(
-        clip.repeat(animation.repeat),
-        AnimationPlayConfig(transitionDuration = animation.transitionDuration)
-      )
-    }
-  }
-
-  LaunchedEffect(controller, animation?.speed, animation?.paused) {
-    val active = controller ?: return@LaunchedEffect
-    active.setSpeed(animation?.speed ?: 1f)
-    if (animation?.paused == true) active.pause() else if (active.isPaused()) active.resume()
+fun FunctionalComposableScope.ModelContent(props: ModelProps) {
+  val content = LocalModelViewContent.current
+  val model = props.model
+  // While the view loads another source, JS can still show the previous model, which PICO destroyed.
+  if (model != null && model === content?.model) {
+    content.scope.Model(model.ref, modifierOf(props.modifiers))
   }
 }
 

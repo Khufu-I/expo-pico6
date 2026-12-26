@@ -48,14 +48,15 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 </Host>;
 ```
 
-| Component          | Purpose                                                        |
-| ------------------ | -------------------------------------------------------------- |
-| `SpatialModelView` | 3D model with native animation. Give it a size in `modifiers`. |
-| `StereoImage`      | Side-by-side or top-and-bottom stereo image                    |
-| `Subwindow`        | Panel beside the main window, 360 dp wide                      |
-| `Toolbar`          | Floating bar at the bottom center                              |
-| `SpatialPopup`     | Popup in front of the window, anchored to its parent           |
-| `TabBar`           | Floating navigation at the top center, at most 7 tabs          |
+| Component          | Purpose                                               |
+| ------------------ | ----------------------------------------------------- |
+| `SpatialModelView` | Loads a 3D model. Give it a size in `modifiers`.      |
+| `Model`            | Shows the loaded model, inside its `SpatialModelView` |
+| `StereoImage`      | Side-by-side or top-and-bottom stereo image           |
+| `Subwindow`        | Panel beside the main window, 360 dp wide             |
+| `Toolbar`          | Floating bar at the bottom center                     |
+| `SpatialPopup`     | Popup in front of the window, anchored to its parent  |
+| `TabBar`           | Floating navigation at the top center, at most 7 tabs |
 
 | Modifier              | Purpose                                                       |
 | --------------------- | ------------------------------------------------------------- |
@@ -68,16 +69,59 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 
 `cacheAsset(url)` downloads a model or image and returns its `file://` URI. `clearAssetCache()` empties the cache.
 
+### Models
+
+`SpatialModelView` has the same two forms as in PICO Spatial SDK. `children` can be a function of the loading state:
+
+```tsx
+<SpatialModelView
+  source={Source.assets("models/fox.glb")}
+  modifiers={[size(240, 240)]}
+>
+  {(state) =>
+    state instanceof ModelLoadingState.Success ? (
+      <Model model={state.model} />
+    ) : (
+      <Text>Loading</Text>
+    )
+  }
+</SpatialModelView>;
+```
+
+Or it takes callbacks, and `children` that show the model:
+
+```tsx
+const [model, setModel] = useState<LoadedModel>();
+
+<SpatialModelView
+  source={Source.assets("models/fox.glb")}
+  modifiers={[size(240, 240)]}
+  onSuccess={(loaded) => {
+    const player = loaded.animationPlayer;
+    const [clip] = player.getAnimationResources();
+    if (clip) player.playAnimation(clip.repeat(-1));
+    setModel(loaded);
+  }}
+>
+  {model && <Model model={model} />}
+</SpatialModelView>;
+```
+
+- With callbacks but no `Model` in `children`, nothing is shown.
+- Without callbacks and `children`, the model is shown natively as soon as it loads, without waiting for JS.
+- A `LoadedModel` is a reference to the native model, so passing it around is cheap, and animations run without JS.
+- PICO destroys a model when its `Model` is removed. To show it again, load it again.
+
 ## Differences from PICO Spatial SDK 6.3.4
 
-| Here                                      | PICO Spatial SDK                              | Why                                                                                                                                                              |
-| ----------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `modifiers`                               | `modifier`                                    | `@expo/ui` passes modifiers as an array                                                                                                                          |
-| `source={{ uri }}`                        | none                                          | Accepts `https://` and `file://` URIs besides `Source.assets` and `Source.file`. `Source.bundle` isn't supported: an `AssetBundle` can't cross the native bridge |
-| `SpatialModelView` always shows the model | `Model(model)` in `content`                   | A `LoadedModel` can't cross the native bridge. `children` are shown together with the model                                                                      |
-| `onSuccess({ animations })`               | `onSuccess(LoadedModel)`                      | Same reason. `animations` has the names from `animationPlayer.getAnimationResources()`                                                                           |
-| `animation`                               | `animationPlayer.playAnimation`               | Same reason. Of `AnimationPlayConfig`, only `transitionDuration` is supported                                                                                    |
-| `Quat` has only its values and `identity` | Also operators, interpolation and conversions | Only needed to convert to and from `Rotation3D`                                                                                                                  |
+| Here                                                                              | PICO Spatial SDK                                     | Why                                                                                                                                                              |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `modifiers`                                                                       | `modifier`                                           | `@expo/ui` passes modifiers as an array                                                                                                                          |
+| `source={{ uri }}`                                                                | none                                                 | Accepts `https://` and `file://` URIs besides `Source.assets` and `Source.file`. `Source.bundle` isn't supported: an `AssetBundle` can't cross the native bridge |
+| `state instanceof ModelLoadingState.Success`                                      | `state is ModelLoadingState.Success`                 | TypeScript has no `is` operator. Works for `Error` too. `Loading` is a single object, so compare it with `===`                                                   |
+| `AnimationPlaybackController` getters return promises, and `valid` is `isValid()` | They return values                                   | PICO only allows them on the main thread, and JS runs on another. The other methods are queued there in order. `entity` isn't wrapped                            |
+| `AnimationResource` only has `getName` and `repeat`                               | `group`, `sequence`, `generate`, `toGlobal`, `close` | Not wrapped                                                                                                                                                      |
+| `Quat` has only its values and `identity`                                         | Also operators, interpolation and conversions        | Only needed to convert to and from `Rotation3D`                                                                                                                  |
 
 ## Layout
 
