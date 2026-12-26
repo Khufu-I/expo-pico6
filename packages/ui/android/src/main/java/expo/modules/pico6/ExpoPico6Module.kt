@@ -60,6 +60,8 @@ class ExpoPico6Module : Module() {
       SpatialAssetCache.clear(context)
     }
 
+    spatialMathFunctions()
+
     ExpoUIView<SpatialModelViewProps>("SpatialModelView") {
       val onLoad by Event<Unit>()
       val onSuccess by Event<ModelLoadedEvent>()

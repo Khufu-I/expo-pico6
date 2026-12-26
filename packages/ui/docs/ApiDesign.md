@@ -1,6 +1,6 @@
 # API Design Guide
 
-`@expo-pico6/ui` wraps PICO Spatial SDK APIs so developers can follow the official PICO Spatial SDK documentation and write nearly identical TypeScript.
+`@expo-pico6/ui` wraps PICO Spatial SDK APIs so developers can follow the official PICO Spatial SDK documentation and write nearly identical TypeScript. It is a wrapper: behaviour comes from the SDK, not from this package.
 
 ## Principles
 
@@ -8,7 +8,8 @@
 2. **Use function parameters for modifiers.** Mirror PICO's Kotlin modifier signatures with positional parameters instead of wrapping arguments in a custom options object.
 3. **Use named types instead of raw strings.** Whenever PICO defines an enum, sealed class, or class with companion constants, export a matching named type and value in TypeScript rather than accepting plain string literals. Enums and value classes use different patterns, see [Named Types Pattern](#named-types-pattern).
 4. **Cover the full enum surface.** Include every value defined by the pinned PICO SDK version (for example `Material.None`, not just the blurred styles).
-5. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md).
+5. **Forward to Kotlin.** TypeScript only holds values and calls the PICO API. Anything PICO computes, such as `Rotation3D.rotateBy`, is a call into the native module, so results always match the SDK. See [Member Functions](#member-functions).
+6. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md).
 
 ## Named Types Pattern
 
@@ -59,6 +60,21 @@ export const NormalizedPoint3D = Object.assign(makePoint, {
 ```
 
 Callers write `NormalizedPoint3D.Left` or `NormalizedPoint3D(0.25, 0.5, 0.5)`, just like Kotlin. Both serialize to the `{ x, y, z }` record the native module expects.
+
+### Member Functions
+
+Forward member and companion functions to a synchronous `Function` in [`SpatialMath.kt`](../android/src/main/java/expo/modules/pico6/SpatialMath.kt), named after the PICO API it calls:
+
+```kotlin
+Function("Rotation3D.rotateBy") { rotation: Rotate3DRecord, other: Rotate3DRecord ->
+  rotation.toRotation3D().rotateBy(other.toRotation3D()).toRecord()
+}
+```
+
+- PICO overloads need one native function each, such as `Rotation3D.rotateByQuat`. The TypeScript method picks the right one.
+- Define the methods on the instance as non-enumerable properties. Callers write `rotation.rotateBy(other)`, just like Kotlin, and the native bridge only copies enumerable properties, so the record stays plain data. Spreading an instance drops its methods.
+- Native results are plain data. Add the methods back before returning them.
+- Forward constructors that check their values, such as `Quat`. Others, such as `Rotation3D`, only store values and stay in TypeScript.
 
 ## Modifier Pattern
 
@@ -137,3 +153,4 @@ Lambda overloads, such as `scale3D { ... }` and `rotate3D { ... }`, aren't suppo
 2. Add or update enum types in `src/types.ts` or value classes in `src/geometry.ts`, and make sure `src/index.ts` re-exports them.
 3. Add or update the modifier in `src/modifiers/index.ts` or component in `src/components/index.tsx`.
 4. Add or update the Kotlin `Enumerable`, `@OptimizedRecord` / `@OptimizedComposeProps`, and `ExpoPico6Module` / `SpatialViews` binding.
+5. For member functions, add the native `Function` in `SpatialMath.kt` and the method that forwards to it in `src/geometry.ts`.
