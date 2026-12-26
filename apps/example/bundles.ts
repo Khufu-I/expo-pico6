@@ -2,12 +2,12 @@
 export const jsxBundle = (n: number) => `
 import { Host, Column, Text } from '@expo/ui/jetpack-compose';
 import { paddingAll } from '@expo/ui/jetpack-compose/modifiers';
-import { backgroundMaterial, zOffset } from '@expo-pico6/ui';
+import { Material, backgroundMaterial, zOffset } from '@expo-pico6/ui';
 
 export default function Card() {
   return (
     <Host matchContents>
-      <Column modifiers={[zOffset(${12 + (n % 4) * 8}), backgroundMaterial({ style: 'Thick' }), paddingAll(24)]}>
+      <Column modifiers={[zOffset(${12 + (n % 4) * 8}), backgroundMaterial(true, Material.Thick), paddingAll(24)]}>
         <Text>Dynamic JSX bundle #${n}</Text>
       </Column>
     </Host>
@@ -20,9 +20,9 @@ export const jsBundle = (n: number) => `
 const { jsx, jsxs } = require('react/jsx-runtime');
 const { Column, Text } = require('@expo/ui/jetpack-compose');
 const { paddingAll } = require('@expo/ui/jetpack-compose/modifiers');
-const { backgroundMaterial, zOffset } = require('@expo-pico6/ui');
+const { Material, backgroundMaterial, zOffset } = require('@expo-pico6/ui');
 module.exports = () => jsx(Column, {
-  modifiers: [zOffset(${12 + (n % 4) * 8}), backgroundMaterial({ style: 'Regular' }), paddingAll(24)],
+  modifiers: [zOffset(${12 + (n % 4) * 8}), backgroundMaterial(true, Material.Regular), paddingAll(24)],
   children: jsx(Text, { children: 'Dynamic JS bundle #${n}' }),
 });
 `;

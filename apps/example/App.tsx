@@ -6,6 +6,8 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers";
 import {
   backgroundMaterial,
+  Material,
+  MaterialHighlight,
   rotate3D,
   SpatialModelView,
   Subwindow,
@@ -35,7 +37,7 @@ function StaticScreen() {
         <Column
           modifiers={[
             zOffset(24),
-            backgroundMaterial({ style: "Thick", highlight: "Visible" }),
+            backgroundMaterial(true, Material.Thick, MaterialHighlight.Visible),
             paddingAll(16),
           ]}
         >
@@ -55,7 +57,7 @@ function StaticScreen() {
         <Row
           modifiers={[
             rotate3D({ degree: 20, axis: "NegY", pivot: "Left" }),
-            backgroundMaterial({ style: "Thick", highlight: "Visible" }),
+            backgroundMaterial(true, Material.Thick, MaterialHighlight.Visible),
             paddingAll(16),
           ]}
         >
