@@ -22,8 +22,7 @@ type NativeEvent<T> = { nativeEvent: T };
 // region SpatialModelView
 
 type ModelViewProps = {
-  /** `Source`, or the URI of a remote (downloaded and cached) or local file. */
-  source: Source | { uri: string };
+  source: Source;
   /** Set a size here: the view has no intrinsic one while loading. */
   modifiers?: ModifierConfig[];
   /** @default Resizability.None */
@@ -146,7 +145,7 @@ export function Model({ model, ...props }: ModelProps) {
 // region StereoImage
 
 export type StereoImageProps = {
-  /** `asset://`, `file://` or `https://`. */
+  /** `asset://` or `file://`. */
   uri: string;
   textureLayout: "SideBySide" | "TopAndBottom";
   onError?: (error: { message: string }) => void;

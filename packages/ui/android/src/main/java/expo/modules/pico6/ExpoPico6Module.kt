@@ -1,6 +1,5 @@
 package expo.modules.pico6
 
-import android.net.Uri
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.pico.spatial.core.ecs.animation.AnimationPlaybackController
@@ -9,8 +8,6 @@ import com.pico.spatial.ui.foundation.effect3d.scale3D
 import com.pico.spatial.ui.foundation.layout.offset
 import com.pico.spatial.ui.foundation.material.backgroundMaterial
 import expo.modules.kotlin.classcomponent.ClassComponentBuilder
-import expo.modules.kotlin.exception.Exceptions
-import expo.modules.kotlin.functions.Coroutine
 import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -32,9 +29,6 @@ private inline fun <reified T> ClassComponentBuilder<AnimationPlaybackController
 ) = AsyncFunction(name) { ref: AnimationPlaybackControllerRef -> ref.withController(default, getter) }.runOnQueue(Queues.MAIN)
 
 class ExpoPico6Module : Module() {
-  private val context
-    get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
-
   private val pendingModels = PendingModels()
 
   override fun definition() = ModuleDefinition {
@@ -66,14 +60,6 @@ class ExpoPico6Module : Module() {
 
     OnDestroy {
       MODIFIERS.forEach(ModifierRegistry::unregister)
-    }
-
-    AsyncFunction("cacheAsset") Coroutine { url: String ->
-      Uri.fromFile(SpatialAssetCache.resolve(context, url)).toString()
-    }
-
-    AsyncFunction("clearAssetCache") {
-      SpatialAssetCache.clear(context)
     }
 
     Function("takeLoadedModel") { id: Int -> pendingModels.take(id) }
