@@ -80,3 +80,4 @@ import { backgroundMaterial, zOffset } from "@expo-pico6/ui";
 - `src/`: TypeScript API
 - `android/`: the `ExpoPico6` native module
 - `plugin/`: config plugin for spatial assets
+- [`docs/ApiDesign.md`](./docs/ApiDesign.md): guide for wrapping PICO Spatial SDK APIs in this package
