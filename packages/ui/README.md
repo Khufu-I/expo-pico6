@@ -48,15 +48,15 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 </Host>;
 ```
 
-| Component          | Purpose                                               |
-| ------------------ | ----------------------------------------------------- |
-| `SpatialModelView` | Loads a 3D model. Give it a size in `modifiers`.      |
-| `Model`            | Shows the loaded model, inside its `SpatialModelView` |
-| `StereoImage`      | Normal, side-by-side or top-and-bottom stereo image   |
-| `Subwindow`        | Panel beside the main window, 360 dp wide             |
-| `Toolbar`          | Floating bar at the bottom center                     |
-| `SpatialPopup`     | Popup in front of the window, anchored to its parent  |
-| `TabBar`           | Floating navigation at the top center, at most 7 tabs |
+| Component          | Purpose                                                |
+| ------------------ | ------------------------------------------------------ |
+| `SpatialModelView` | Loads a 3D model. Give it a size in `modifiers`.       |
+| `Model`            | Shows the loaded model, inside its `SpatialModelView`  |
+| `StereoImage`      | Normal, side-by-side or top-and-bottom stereo image    |
+| `Subwindow`        | Panel beside the main window, 360 dp wide              |
+| `Toolbar`          | Floating bar at the bottom center, in one or two parts |
+| `SpatialPopup`     | Popup in front of the window, anchored to its parent   |
+| `TabBar`           | Floating navigation at the top center, at most 7 tabs  |
 
 | Modifier              | Purpose                                                       |
 | --------------------- | ------------------------------------------------------------- |

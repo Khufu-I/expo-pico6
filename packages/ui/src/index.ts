@@ -32,6 +32,10 @@ export {
   type TabBarProps,
 } from "./ui/design/windows/TabBar.tsx";
 export { Toolbar, type ToolbarProps } from "./ui/design/windows/Toolbar.tsx";
+export {
+  ToolbarDefaults,
+  type ToolbarSegmentConfiguration,
+} from "./ui/design/windows/ToolbarDefaults.ts";
 export type { LoadedModel } from "./ui/foundation/content/LoadedModel.ts";
 export { Model, type ModelProps } from "./ui/foundation/content/Model.tsx";
 export { ModelLoadingState } from "./ui/foundation/content/ModelLoadingState.ts";

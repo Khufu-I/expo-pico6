@@ -4,6 +4,7 @@ import { TextureLayout } from "../src/ui/design/stereoImage/TextureLayout.ts";
 import { HorizontalPlacement } from "../src/ui/design/windows/popup/HorizontalPlacement.ts";
 import { VerticalPlacement } from "../src/ui/design/windows/popup/VerticalPlacement.ts";
 import { rememberSpatialPopupPositionProvider } from "../src/ui/design/windows/rememberSpatialPopupPositionProvider.ts";
+import { ToolbarDefaults } from "../src/ui/design/windows/ToolbarDefaults.ts";
 import { Source } from "../src/ui/foundation/content/Source.ts";
 import { ViewPoint } from "../src/ui/platform/ViewPoint.ts";
 
@@ -36,4 +37,19 @@ test("popup position provider defaults to above the start of the anchor", () => 
     horizontalPlacement: { placement: "ToEndOf", offset: 4 },
     verticalPlacement: { placement: "Center", offset: 0 },
   });
+});
+
+test("ToolbarDefaults matches PICO's defaults", () => {
+  expect(ToolbarDefaults.contentConfiguration()).toStrictEqual({
+    enableMaterial: true,
+    backgroundColor: "transparent",
+    cornerSize: 32,
+    contentPadding: { start: 8, top: 8, end: 8, bottom: 8 },
+    itemGap: 4,
+    minWidth: 72,
+  });
+  expect(
+    ToolbarDefaults.supportingConfiguration(false, "red", 16, { start: 4 })
+      .contentPadding,
+  ).toStrictEqual({ start: 4 });
 });
