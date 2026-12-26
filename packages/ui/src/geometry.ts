@@ -74,6 +74,5 @@ const makeRotation = (
 ): Rotation3D => ({ degree, axis, pivot }) as Rotation3D;
 
 export const Rotation3D = Object.assign(makeRotation, {
-  identity: (): Rotation3D =>
-    makeRotation(0, RotationAxis3D.Zero, NormalizedPoint3D.Center),
+  identity: (): Rotation3D => makeRotation(0, RotationAxis3D.Z),
 });

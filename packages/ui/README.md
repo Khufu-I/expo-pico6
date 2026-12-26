@@ -68,6 +68,13 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 
 `cacheAsset(url)` downloads a model or image and returns its `file://` URI. `clearAssetCache()` empties the cache.
 
+## Differences from PICO Spatial SDK 6.3.4
+
+| Here                                                    | PICO Spatial SDK                             | Why                                     |
+| ------------------------------------------------------- | -------------------------------------------- | --------------------------------------- |
+| `modifiers`                                             | `modifier`                                   | `@expo/ui` passes modifiers as an array |
+| `Rotation3D` has no `rotateBy` or quaternion conversion | `rotateBy`, `toQuaternion`, `fromQuaternion` | `Quat` isn't wrapped                    |
+
 ## Layout
 
 - `src/`: TypeScript API

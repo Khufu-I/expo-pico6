@@ -39,7 +39,7 @@ test("constructs Rotation3D with explicit, default, and identity values", () => 
   });
   assert.deepEqual(Rotation3D.identity(), {
     degree: 0,
-    axis: { x: 0, y: 0, z: 0 },
+    axis: { x: 0, y: 0, z: 1 },
     pivot: { x: 0.5, y: 0.5, z: 0.5 },
   });
 });
