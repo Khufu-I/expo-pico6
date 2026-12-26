@@ -6,8 +6,10 @@ import {
 } from "@expo/ui/jetpack-compose/modifiers";
 import {
   backgroundMaterial,
+  type LoadedModel,
   Material,
   MaterialHighlight,
+  Model,
   NormalizedPoint3D,
   offset,
   Resizability,
@@ -32,6 +34,18 @@ const MODEL =
 
 function StaticScreen() {
   const [status, setStatus] = useState("Loading model…");
+  const [model, setModel] = useState<LoadedModel>();
+
+  const onSuccess = (loaded: LoadedModel) => {
+    const player = loaded.animationPlayer;
+    const clips = player.getAnimationResources();
+    if (clips[0]) player.playAnimation(clips[0].repeat(-1));
+    setModel(loaded);
+    setStatus(
+      `Loaded, clips: ${clips.map((clip) => clip.getName()).join(", ") || "none"}`,
+    );
+  };
+
   return (
     <Host style={styles.fill}>
       <Column
@@ -50,13 +64,12 @@ function StaticScreen() {
           <SpatialModelView
             source={{ uri: MODEL }}
             resizability={Resizability.FitInside}
-            animation={{ repeat: -1 }}
-            onSuccess={({ animations }) =>
-              setStatus(`Loaded, clips: ${animations.join(", ") || "none"}`)
-            }
+            onSuccess={onSuccess}
             onError={(reason) => setStatus(`Failed: ${reason}`)}
             modifiers={[size(240, 240)]}
-          />
+          >
+            {model && <Model model={model} />}
+          </SpatialModelView>
         </Column>
         {/* Negative degree around Y swings the right edge towards the viewer. Positive would swing it behind the window. */}
         <Row

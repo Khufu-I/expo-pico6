@@ -146,6 +146,10 @@ Lambda overloads, such as `scale3D { ... }` and `rotate3D { ... }`, aren't suppo
 | Lambda overloads (`scale3D { ... }`, `rotate3D { ... }`)                      | Not supported                                                                                                                               |
 | Operator overloads (e.g. `-RotationAxis3D.Y`)                                 | Use PICO-equivalent values (e.g. negative `degree` or explicit coordinates) rather than inventing enum names that do not exist in PICO docs |
 | Trailing `@Composable` content lambdas                                        | `children` for single-slot containers; keep prop names aligned with PICO's slot names for multi-slot components                             |
+| Content lambdas with a parameter (`content: (state) -> Unit`)                 | A function as `children`                                                                                                                    |
+| `sealed class` (`ModelLoadingState`)                                          | Union type + object of the same name with the subclasses, checked with `instanceof`                                                         |
+| Native objects (`LoadedModel`)                                                | Expo shared object, so only an id crosses the bridge. View events can't contain one: send an id and let JS fetch the object                 |
+| `@MainThread` methods (`AnimationPlaybackController`)                         | Queue calls on the main thread without blocking JS. Getters return promises                                                                 |
 
 ## Checklist for Adding or Updating an API
 
