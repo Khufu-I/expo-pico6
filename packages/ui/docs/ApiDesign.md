@@ -60,6 +60,8 @@ export const NormalizedPoint3D = Object.assign(makePoint, {
 
 Callers write `NormalizedPoint3D.Left` or `NormalizedPoint3D(0.25, 0.5, 0.5)`, just like Kotlin. Both serialize to the `{ x, y, z }` record the native module expects.
 
+When the class has member functions, such as `Rotation3D.rotateBy`, define them on the instance as non-enumerable properties. Callers write `rotation.rotateBy(other)`, just like Kotlin, and the native bridge only copies enumerable properties, so the record stays plain data. Spreading an instance drops its methods.
+
 ## Modifier Pattern
 
 Compare the PICO Spatial SDK signature with its `@expo-pico6/ui` counterpart:

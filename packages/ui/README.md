@@ -70,10 +70,10 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 
 ## Differences from PICO Spatial SDK 6.3.4
 
-| Here                                                    | PICO Spatial SDK                             | Why                                     |
-| ------------------------------------------------------- | -------------------------------------------- | --------------------------------------- |
-| `modifiers`                                             | `modifier`                                   | `@expo/ui` passes modifiers as an array |
-| `Rotation3D` has no `rotateBy` or quaternion conversion | `rotateBy`, `toQuaternion`, `fromQuaternion` | `Quat` isn't wrapped                    |
+| Here                                                | PICO Spatial SDK                                                         | Why                                                                           |
+| --------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| `modifiers`                                         | `modifier`                                                               | `@expo/ui` passes modifiers as an array                                       |
+| `Quat` has only `x`, `y`, `z`, `w` and `identity()` | Also math operators, interpolation, and copy and axis-angle constructors | Only needed to convert to and from `Rotation3D`, which also covers axis-angle |
 
 ## Layout
 
