@@ -6,9 +6,6 @@ const makeSource = (uri: string): Source => ({ uri }) as Source;
 export const Source = {
   /** A file in Android assets. */
   assets: (path: string): Source => makeSource(`asset://${path}`),
-  /** A local file. Use `{ uri }` for something that already is a `file://` URI. */
-  file: (absolutePath: string): Source =>
-    makeSource(
-      `file://${absolutePath.split("/").map(encodeURIComponent).join("/")}`,
-    ),
+  /** A local file. */
+  file: (absolutePath: string): Source => makeSource(`file://${absolutePath}`),
 } as const;

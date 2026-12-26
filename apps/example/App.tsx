@@ -16,6 +16,7 @@ import {
   Rotation3D,
   RotationAxis3D,
   rotate3D,
+  Source,
   SpatialModelView,
   Subwindow,
   TabBar,
@@ -28,9 +29,6 @@ import {
   DynamicBundleHost,
   type DynamicBundleHostRef,
 } from "./src/dynamic/DynamicBundleHost";
-
-const MODEL =
-  "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb";
 
 function StaticScreen() {
   const [status, setStatus] = useState("Loading model…");
@@ -62,7 +60,7 @@ function StaticScreen() {
           <Text>Interactive 3D Preview</Text>
           <Text>{status}</Text>
           <SpatialModelView
-            source={{ uri: MODEL }}
+            source={Source.assets("fox.glb")}
             resizability={Resizability.FitInside}
             onSuccess={onSuccess}
             onError={(reason) => setStatus(`Failed: ${reason}`)}

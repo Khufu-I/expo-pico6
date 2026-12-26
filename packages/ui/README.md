@@ -67,15 +67,13 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 - Order matters: put `offset` before `backgroundMaterial`, or only the content moves forward, not its background.
 - `rotate3D` with a positive angle around `RotationAxis3D.Y` moves the right edge away, where the window can hide it. Use a negative angle (or `RotationAxis3D(0, -1, 0)`) to bring it forward.
 
-`cacheAsset(url)` downloads a model or image and returns its `file://` URI. `clearAssetCache()` empties the cache.
-
 ### Models
 
 `SpatialModelView` has the same two forms as in PICO Spatial SDK. `children` can be a function of the loading state:
 
 ```tsx
 <SpatialModelView
-  source={Source.assets("models/fox.glb")}
+  source={Source.assets("fox.glb")}
   modifiers={[size(240, 240)]}
 >
   {(state) =>
@@ -94,7 +92,7 @@ Or it takes callbacks, and `children` that show the model:
 const [model, setModel] = useState<LoadedModel>();
 
 <SpatialModelView
-  source={Source.assets("models/fox.glb")}
+  source={Source.assets("fox.glb")}
   modifiers={[size(240, 240)]}
   onSuccess={(loaded) => {
     const player = loaded.animationPlayer;
@@ -107,6 +105,7 @@ const [model, setModel] = useState<LoadedModel>();
 </SpatialModelView>;
 ```
 
+- To use `Source.assets("fox.glb")`, pack the file into Android assets with the [`expo-asset` config plugin](https://docs.expo.dev/versions/latest/sdk/asset/): `["expo-asset", { "assets": ["./assets/models/fox.glb"] }]`. It drops the folder from the path.
 - With callbacks but no `Model` in `children`, nothing is shown.
 - Without callbacks and `children`, the model is shown natively as soon as it loads, without waiting for JS.
 - A `LoadedModel` is a reference to the native model, so passing it around is cheap, and animations run without JS.
@@ -114,14 +113,14 @@ const [model, setModel] = useState<LoadedModel>();
 
 ## Differences from PICO Spatial SDK 6.3.4
 
-| Here                                                                              | PICO Spatial SDK                                     | Why                                                                                                                                                              |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `modifiers`                                                                       | `modifier`                                           | `@expo/ui` passes modifiers as an array                                                                                                                          |
-| `source={{ uri }}`                                                                | none                                                 | Accepts `https://` and `file://` URIs besides `Source.assets` and `Source.file`. `Source.bundle` isn't supported: an `AssetBundle` can't cross the native bridge |
-| `state instanceof ModelLoadingState.Success`                                      | `state is ModelLoadingState.Success`                 | TypeScript has no `is` operator. Works for `Error` too. `Loading` is a single object, so compare it with `===`                                                   |
-| `AnimationPlaybackController` getters return promises, and `valid` is `isValid()` | They return values                                   | PICO only allows them on the main thread, and JS runs on another. The other methods are queued there in order. `entity` isn't wrapped                            |
-| `AnimationResource` only has `getName` and `repeat`                               | `group`, `sequence`, `generate`, `toGlobal`, `close` | Not wrapped                                                                                                                                                      |
-| `Quat` has only its values and `identity`                                         | Also operators, interpolation and conversions        | Only needed to convert to and from `Rotation3D`                                                                                                                  |
+| Here                                                                              | PICO Spatial SDK                                     | Why                                                                                                                                   |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `modifiers`                                                                       | `modifier`                                           | `@expo/ui` passes modifiers as an array                                                                                               |
+| No `Source.bundle`                                                                | `Source.bundle`                                      | An `AssetBundle` can't cross the native bridge                                                                                        |
+| `state instanceof ModelLoadingState.Success`                                      | `state is ModelLoadingState.Success`                 | TypeScript has no `is` operator. Works for `Error` too. `Loading` is a single object, so compare it with `===`                        |
+| `AnimationPlaybackController` getters return promises, and `valid` is `isValid()` | They return values                                   | PICO only allows them on the main thread, and JS runs on another. The other methods are queued there in order. `entity` isn't wrapped |
+| `AnimationResource` only has `getName` and `repeat`                               | `group`, `sequence`, `generate`, `toGlobal`, `close` | Not wrapped                                                                                                                           |
+| `Quat` has only its values and `identity`                                         | Also operators, interpolation and conversions        | Only needed to convert to and from `Rotation3D`                                                                                       |
 
 ## Layout
 

@@ -9,6 +9,9 @@
     "android": {
       "package": "com.example.pico6"
     },
-    "plugins": ["@expo-pico6/ui"]
+    "plugins": [
+      "@expo-pico6/ui",
+      ["expo-asset", { "assets": ["./assets/models/fox.glb"] }]
+    ]
   }
 }

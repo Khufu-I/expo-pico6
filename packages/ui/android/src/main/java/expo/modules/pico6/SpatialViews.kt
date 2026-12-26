@@ -9,12 +9,10 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -45,7 +43,6 @@ import expo.modules.kotlin.views.OptimizedComposeProps
 import expo.modules.ui.ModifierList
 import expo.modules.ui.ModifierRegistry
 import expo.modules.ui.UIComposableScope
-import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -55,8 +52,6 @@ import kotlinx.coroutines.withContext
 private fun FunctionalComposableScope.modifierOf(modifiers: ModifierList) =
   ModifierRegistry.applyModifiers(modifiers, appContext, composableScope, globalEventDispatcher)
 
-private fun isRemote(uri: String) = uri.startsWith("http://") || uri.startsWith("https://")
-
 private fun filePath(uri: String): String =
   if (uri.startsWith("file:")) requireNotNull(Uri.parse(uri).path) { "Invalid file URI: $uri" } else uri
 
@@ -65,7 +60,10 @@ private fun filePath(uri: String): String =
 @OptimizedRecord
 data class ModelSourceRecord(
   @Field val uri: String = ""
-) : Record
+) : Record {
+  fun toPico() =
+    if (uri.startsWith("asset://")) Source.assets(uri.removePrefix("asset://")) else Source.file(uri.removePrefix("file://"))
+}
 
 @OptimizedRecord
 data class ModelLoadedEvent(
@@ -101,45 +99,13 @@ fun FunctionalComposableScope.SpatialModelViewContent(
   onSuccess: (ModelLoadedEvent) -> Unit,
   onError: (ErrorEvent) -> Unit
 ) {
-  val context = LocalContext.current
-  val uri = props.source.uri
   val currentOnLoad by rememberUpdatedState(onLoad)
   val currentOnSuccess by rememberUpdatedState(onSuccess)
   val currentOnError by rememberUpdatedState(onError)
-  var source by remember(uri) { mutableStateOf<Source<*>?>(null) }
-
-  // Leaving the composition or changing the URI cancels the download.
-  LaunchedEffect(uri) {
-    try {
-      source = when {
-        uri.isEmpty() -> null
-        isRemote(uri) -> {
-          currentOnLoad()
-          Source.file(SpatialAssetCache.resolve(context, uri))
-        }
-        uri.startsWith("asset://") -> Source.assets(uri.removePrefix("asset://").trimStart('/'))
-        else -> Source.file(File(filePath(uri)))
-      }
-    } catch (e: CancellationException) {
-      throw e
-    } catch (e: Exception) {
-      currentOnError(ErrorEvent(e.message ?: e.toString()))
-    }
-  }
-
-  val modifier = modifierOf(props.modifiers)
-  // Movable, so children keep their state when the placeholder is replaced by the model view.
-  val children = remember { movableContentOf { Children(UIComposableScope()) } }
-  val resolved = source
-  if (resolved == null) {
-    // Keeps the layout stable while a remote model downloads.
-    Box(modifier, contentAlignment = Alignment.Center) { children() }
-    return
-  }
 
   SpatialModelView(
-    source = resolved,
-    modifier = modifier,
+    source = props.source.toPico(),
+    modifier = modifierOf(props.modifiers),
     resizability = props.resizability.toPico()
   ) { state ->
     if (props.showsModel) {
@@ -161,12 +127,11 @@ fun FunctionalComposableScope.SpatialModelViewContent(
           currentOnSuccess(ModelLoadedEvent(pendingModels.add(it), animations))
         }
         is ModelLoadingState.Error -> currentOnError(ErrorEvent(state.reason))
-        // Remote sources already reported the start of the download.
-        else -> if (!isRemote(uri)) currentOnLoad()
+        is ModelLoadingState.Loading -> currentOnLoad()
       }
     }
     val content = remember(this, model) { ModelViewContent(this, model) }
-    CompositionLocalProvider(LocalModelViewContent provides content) { children() }
+    CompositionLocalProvider(LocalModelViewContent provides content) { Children(UIComposableScope()) }
   }
 }
 
@@ -199,7 +164,6 @@ data class StereoImageProps(
 
 @Composable
 fun FunctionalComposableScope.StereoImageContent(props: StereoImageProps, onError: (ErrorEvent) -> Unit) {
-  val context = LocalContext.current
   val uri = props.uri
   val modifier = modifierOf(props.modifiers)
   val layout = props.textureLayout.toPico()
@@ -209,15 +173,14 @@ fun FunctionalComposableScope.StereoImageContent(props: StereoImageProps, onErro
     return
   }
 
-  // PICO only reads asset URIs itself, so files and remote images are decoded here.
+  // PICO only reads asset URIs itself, so files are decoded here.
   val currentOnError by rememberUpdatedState(onError)
   var bitmap by remember(uri) { mutableStateOf<ImageBitmap?>(null) }
   LaunchedEffect(uri) {
     if (uri.isEmpty()) return@LaunchedEffect
     try {
-      val file = if (isRemote(uri)) SpatialAssetCache.resolve(context, uri) else File(filePath(uri))
       bitmap = withContext(Dispatchers.IO) {
-        BitmapFactory.decodeFile(file.path)?.asImageBitmap() ?: throw IOException("Could not decode $uri")
+        BitmapFactory.decodeFile(filePath(uri))?.asImageBitmap() ?: throw IOException("Could not decode $uri")
       }
     } catch (e: CancellationException) {
       throw e
