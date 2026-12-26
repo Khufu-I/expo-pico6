@@ -60,7 +60,7 @@ export const NormalizedPoint3D = Object.assign(makePoint, {
 
 Callers write `NormalizedPoint3D.Left` or `NormalizedPoint3D(0.25, 0.5, 0.5)`, just like Kotlin. Both serialize to the `{ x, y, z }` record the native module expects.
 
-When the class has member functions, such as `Rotation3D.rotateBy`, define them on the instance as non-enumerable properties. Callers write `rotation.rotateBy(other)`, just like Kotlin, and the native bridge only copies enumerable properties, so the record stays plain data. Spreading an instance drops its methods.
+When the class has member functions, such as `Rotation3D.rotateBy`, define them on the instance as non-enumerable properties. Callers write `rotation.rotateBy(other)`, just like Kotlin, and the native bridge only copies enumerable properties, so the record stays plain data. Spreading an instance drops its methods, so use `copy` instead.
 
 ## Modifier Pattern
 
@@ -131,6 +131,8 @@ Lambda overloads, such as `scale3D { ... }` and `rotate3D { ... }`, aren't suppo
 | Overloads (`scale3D`)                                                         | One TypeScript overload signature per supported PICO overload                                                                               |
 | Lambda overloads (`scale3D { ... }`, `rotate3D { ... }`)                      | Not supported                                                                                                                               |
 | Operator overloads (e.g. `-RotationAxis3D.Y`)                                 | Use PICO-equivalent values (e.g. negative `degree` or explicit coordinates) rather than inventing enum names that do not exist in PICO docs |
+| Operator functions on classes with member functions (`a * b` on `Quat`)       | Methods with Kotlin's operator function names, such as `a.times(b)` and `a.unaryMinus()`                                                    |
+| `Pair` results (`Quat.toAngleAxis`)                                           | Readonly tuple, so `const [angle, axis] = ...` matches Kotlin destructuring                                                                 |
 | Trailing `@Composable` content lambdas                                        | `children` for single-slot containers; keep prop names aligned with PICO's slot names for multi-slot components                             |
 
 ## Checklist for Adding or Updating an API
