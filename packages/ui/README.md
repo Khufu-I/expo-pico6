@@ -52,7 +52,7 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 | ------------------ | ----------------------------------------------------- |
 | `SpatialModelView` | Loads a 3D model. Give it a size in `modifiers`.      |
 | `Model`            | Shows the loaded model, inside its `SpatialModelView` |
-| `StereoImage`      | Side-by-side or top-and-bottom stereo image           |
+| `StereoImage`      | Normal, side-by-side or top-and-bottom stereo image   |
 | `Subwindow`        | Panel beside the main window, 360 dp wide             |
 | `Toolbar`          | Floating bar at the bottom center                     |
 | `SpatialPopup`     | Popup in front of the window, anchored to its parent  |
@@ -120,6 +120,8 @@ const [model, setModel] = useState<LoadedModel>();
 | `state instanceof ModelLoadingState.Success`                                      | `state is ModelLoadingState.Success`                 | TypeScript has no `is` operator. Works for `Error` too. `Loading` is a single object, so compare it with `===`                        |
 | `AnimationPlaybackController` getters return promises, and `valid` is `isValid()` | They return values                                   | PICO only allows them on the main thread, and JS runs on another. The other methods are queued there in order. `entity` isn't wrapped |
 | `AnimationResource` only has `getName` and `repeat`                               | `group`, `sequence`, `generate`, `toGlobal`, `close` | Not wrapped                                                                                                                           |
+| `assetUri` accepts `file://`                                                      | `bitmap: ImageBitmap` overload                       | An `ImageBitmap` can't cross the native bridge                                                                                        |
+| `StereoImage` `onError`                                                           | none                                                 | Decoding can fail                                                                                                                     |
 | `Quat` has only its values and `identity`                                         | Also operators, interpolation and conversions        | Only needed to convert to and from `Rotation3D`                                                                                       |
 
 ## Layout

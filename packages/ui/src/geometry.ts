@@ -161,3 +161,37 @@ const makeOffset = (x: number, y: number, z: number): DpOffset3D =>
 export const DpOffset3D = Object.assign(makeOffset, {
   Zero: makeOffset(0, 0, 0),
 });
+
+export type Rect = {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+  readonly __brand: "Rect";
+};
+
+const makeRect = (
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+): Rect => ({ left, top, right, bottom }) as Rect;
+
+export const Rect = Object.assign(makeRect, { Zero: makeRect(0, 0, 0, 0) });
+
+export type DeviceCrop = {
+  readonly cornerBounds: Rect;
+  readonly clipBounds: Rect;
+  readonly radius: number;
+  readonly __brand: "DeviceCrop";
+};
+
+/**
+ * Crop area of a `StereoImage`, in dp. Both bounds are relative to the window, not to the image:
+ * `cornerBounds` is where the corners are rounded by `radius`, `clipBounds` is what stays visible.
+ */
+export const DeviceCrop = (
+  cornerBounds: Rect,
+  clipBounds: Rect,
+  radius: number,
+): DeviceCrop => ({ cornerBounds, clipBounds, radius }) as DeviceCrop;

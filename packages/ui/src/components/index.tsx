@@ -1,7 +1,7 @@
 import { requireNativeModule, requireNativeView } from "expo";
 import { type ComponentType, type ReactNode, useState } from "react";
 
-import type { DpOffset3D, Rotation3D } from "../geometry";
+import type { DeviceCrop, DpOffset3D, Rotation3D } from "../geometry";
 import {
   LoadedModel,
   ModelLoadingState,
@@ -12,6 +12,7 @@ import type {
   ModifierConfig,
   Resizability,
   SubwindowPlacement,
+  TextureLayout,
   ViewPoint,
 } from "../types";
 
@@ -146,10 +147,12 @@ export function Model({ model, ...props }: ModelProps) {
 
 export type StereoImageProps = {
   /** `asset://` or `file://`. */
-  uri: string;
-  textureLayout: "SideBySide" | "TopAndBottom";
-  onError?: (error: { message: string }) => void;
+  assetUri: string;
+  textureLayout: TextureLayout;
+  deviceCrop?: DeviceCrop;
   modifiers?: ModifierConfig[];
+  /** Reports `file://` images that can't be read. `asset://` images never call it. */
+  onError?: (reason: string) => void;
 };
 
 type NativeStereoImageProps = Omit<StereoImageProps, "onError"> & {
@@ -163,7 +166,10 @@ const NativeStereoImage = requireNativeView<NativeStereoImageProps>(
 
 export function StereoImage({ onError, ...props }: StereoImageProps) {
   return (
-    <NativeStereoImage {...props} onError={(e) => onError?.(e.nativeEvent)} />
+    <NativeStereoImage
+      {...props}
+      onError={(e) => onError?.(e.nativeEvent.message)}
+    />
   );
 }
 

@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { Source } from "../src/source.ts";
-import { ViewPoint } from "../src/types.ts";
+import { TextureLayout, ViewPoint } from "../src/types.ts";
 
 test("enum values serialize as their PICO names", () => {
+  assert.equal(TextureLayout.None, "None");
   assert.deepEqual(ViewPoint.FrontOnly, ["Front"]);
   assert.deepEqual(ViewPoint.All, ["Front", "Right", "Back", "Left"]);
 });

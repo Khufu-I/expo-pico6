@@ -154,19 +154,21 @@ fun FunctionalComposableScope.ModelContent(props: ModelProps) {
 
 @OptimizedComposeProps
 data class StereoImageProps(
-  val uri: String = "",
-  val textureLayout: TextureLayoutName = TextureLayoutName.SIDE_BY_SIDE,
+  val assetUri: String = "",
+  val textureLayout: TextureLayoutName = TextureLayoutName.NONE,
+  val deviceCrop: DeviceCropRecord? = null,
   val modifiers: ModifierList = emptyList()
 ) : ComposeProps
 
 @Composable
 fun FunctionalComposableScope.StereoImageContent(props: StereoImageProps, onError: (ErrorEvent) -> Unit) {
-  val uri = props.uri
+  val uri = props.assetUri
   val modifier = modifierOf(props.modifiers)
   val layout = props.textureLayout.toPico()
+  val crop = props.deviceCrop?.toDeviceCrop()
 
   if (uri.startsWith("asset://")) {
-    StereoImage(assetUri = uri, textureLayout = layout, modifier = modifier)
+    StereoImage(assetUri = uri, textureLayout = layout, deviceCrop = crop, modifier = modifier)
     return
   }
 
@@ -190,7 +192,7 @@ fun FunctionalComposableScope.StereoImageContent(props: StereoImageProps, onErro
   if (decoded == null) {
     Box(modifier)
   } else {
-    StereoImage(bitmap = decoded, textureLayout = layout, modifier = modifier)
+    StereoImage(bitmap = decoded, textureLayout = layout, deviceCrop = crop, modifier = modifier)
   }
 }
 
