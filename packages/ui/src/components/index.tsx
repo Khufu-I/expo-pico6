@@ -1,13 +1,8 @@
 import { requireNativeView } from "expo";
 import type { ComponentType, ReactNode } from "react";
 
-import { resolveRotation } from "../geometry";
-import type {
-  ModifierConfig,
-  Rotation3DInput,
-  Vector3,
-  ViewPoint,
-} from "../types";
+import type { Rotation3D } from "../geometry";
+import type { ModifierConfig, Vector3, ViewPoint } from "../types";
 
 const MODULE = "ExpoPico6";
 
@@ -116,17 +111,16 @@ export type SubwindowProps = {
    */
   offset?: number | Partial<Vector3>;
   /** `pivot.z` is ignored by PICO. */
-  rotation3D?: Rotation3DInput;
+  rotation3D?: Rotation3D;
   /** @default all viewpoints */
   followViewpoints?: ViewPoint[];
   /** @default true */
   focusable?: boolean;
 };
 
-type NativeSubwindowProps = Omit<SubwindowProps, "offset" | "rotation3D"> & {
+type NativeSubwindowProps = Omit<SubwindowProps, "offset"> & {
   gap?: number;
   offset?: Vector3;
-  rotation3D?: ReturnType<typeof resolveRotation>;
 };
 
 const NativeSubwindow = requireNativeView<NativeSubwindowProps>(
@@ -134,14 +128,13 @@ const NativeSubwindow = requireNativeView<NativeSubwindowProps>(
   "Subwindow",
 );
 
-export function Subwindow({ offset, rotation3D, ...props }: SubwindowProps) {
+export function Subwindow({ offset, ...props }: SubwindowProps) {
   const isGap = typeof offset === "number";
   return (
     <NativeSubwindow
       {...props}
       gap={isGap && offset !== SUBWINDOW_DEFAULT_GAP_DP ? offset : undefined}
       offset={offset && !isGap ? { x: 0, y: 0, z: 0, ...offset } : undefined}
-      rotation3D={rotation3D && resolveRotation(rotation3D)}
     />
   );
 }

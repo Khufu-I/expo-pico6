@@ -64,16 +64,15 @@ import { backgroundMaterial, Material, zOffset } from "@expo-pico6/ui";
 | `rotate3D`, `scale3D` | 3D transforms around a pivot                                  |
 
 - Order matters: put `zOffset` before `backgroundMaterial`, or only the content moves forward, not its background.
-- `rotate3D` with a positive angle around `Y` moves the right edge away, where the window can hide it. Use `NegY` to bring it forward.
+- `rotate3D` with a positive angle around `RotationAxis3D.Y` moves the right edge away, where the window can hide it. Use a negative angle (or `RotationAxis3D(0, -1, 0)`) to bring it forward.
 
 `cacheAsset(url)` downloads a model or image and returns its `file://` URI. `clearAssetCache()` empties the cache.
 
 ## PICO Spatial SDK naming
 
-| Here       | PICO Spatial SDK 6.3.4          | Why                                          |
-| ---------- | ------------------------------- | -------------------------------------------- |
-| `zOffset`  | `offset(z: Dp)`                 | `@expo/ui` already uses `offset` for x and y |
-| `rotate3D` | `rotate3D(degree, axis, pivot)` | The overload this SDK version provides       |
+| Here      | PICO Spatial SDK 6.3.4 | Why                                                                                      |
+| --------- | ---------------------- | ---------------------------------------------------------------------------------------- |
+| `zOffset` | `offset(z: Dp)`        | `@expo/ui` already uses `offset` for x and y (PICO also has a lambda `zOffset` overload) |
 
 ## Layout
 
