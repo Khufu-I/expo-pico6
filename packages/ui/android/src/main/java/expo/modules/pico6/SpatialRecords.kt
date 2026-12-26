@@ -1,6 +1,8 @@
 package expo.modules.pico6
 
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.dp
+import com.pico.spatial.ui.design.stereoImage.DeviceCrop
 import com.pico.spatial.ui.design.stereoImage.TextureLayout
 import com.pico.spatial.ui.design.windows.SubwindowPlacement
 import com.pico.spatial.ui.foundation.content.Resizability
@@ -116,11 +118,32 @@ enum class PlacementName(val value: String) : Enumerable {
 
 fun Vector3Record.toDpOffset3D() = DpOffset3D(x.dp, y.dp, z.dp)
 
+@OptimizedRecord
+data class RectRecord(
+  @Field val left: Float = 0f,
+  @Field val top: Float = 0f,
+  @Field val right: Float = 0f,
+  @Field val bottom: Float = 0f
+) : Record {
+  fun toRect() = Rect(left, top, right, bottom)
+}
+
+@OptimizedRecord
+data class DeviceCropRecord(
+  @Field val cornerBounds: RectRecord = RectRecord(),
+  @Field val clipBounds: RectRecord = RectRecord(),
+  @Field val radius: Float = 0f
+) : Record {
+  fun toDeviceCrop() = DeviceCrop(cornerBounds.toRect(), clipBounds.toRect(), radius.dp)
+}
+
 enum class TextureLayoutName(val value: String) : Enumerable {
+  NONE("None"),
   SIDE_BY_SIDE("SideBySide"),
   TOP_AND_BOTTOM("TopAndBottom");
 
   fun toPico() = when (this) {
+    NONE -> TextureLayout.None
     SIDE_BY_SIDE -> TextureLayout.SideBySide
     TOP_AND_BOTTOM -> TextureLayout.TopAndBottom
   }
