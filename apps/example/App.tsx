@@ -158,14 +158,18 @@ export default function App() {
   return (
     <View style={styles.fill}>
       <Host matchContents>
-        <TabBar
-          items={[
-            { key: "static", title: "Spatial UI" },
-            { key: "dynamic", title: "Dynamic JS" },
-          ]}
-          selectedKey={tab}
-          onSelect={setTab}
-        />
+        <TabBar>
+          <TabBar.Item
+            selected={tab === "static"}
+            onClick={() => setTab("static")}
+            mainContent="Spatial UI"
+          />
+          <TabBar.Item
+            selected={tab === "dynamic"}
+            onClick={() => setTab("dynamic")}
+            mainContent="Dynamic JS"
+          />
+        </TabBar>
       </Host>
       {tab === "static" ? <StaticScreen /> : <DynamicScreen />}
     </View>

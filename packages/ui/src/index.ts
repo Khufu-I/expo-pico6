@@ -28,7 +28,7 @@ export {
 export { SubwindowPlacement } from "./ui/design/windows/SubwindowPlacement.ts";
 export {
   TabBar,
-  type TabBarItem,
+  type TabBarItemProps,
   type TabBarProps,
 } from "./ui/design/windows/TabBar.tsx";
 export { Toolbar, type ToolbarProps } from "./ui/design/windows/Toolbar.tsx";

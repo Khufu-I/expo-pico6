@@ -1,70 +1,116 @@
 package expo.modules.pico6.ui.design.windows
 
+import android.annotation.SuppressLint
+import android.content.Context
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import com.pico.spatial.ui.design.Icon
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.pico.spatial.ui.design.NumberBadge
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.windows.TabBar
+import com.pico.spatial.ui.design.windows.TabBarDefaults
+import com.pico.spatial.ui.design.windows.TabBarScope
+import expo.modules.kotlin.AppContext
 import expo.modules.kotlin.modules.ModuleDefinitionBuilder
-import expo.modules.kotlin.records.Field
-import expo.modules.kotlin.records.Record
-import expo.modules.kotlin.types.OptimizedRecord
+import expo.modules.kotlin.viewevent.EventDispatcher
+import expo.modules.kotlin.views.ComposableScope
 import expo.modules.kotlin.views.ComposeProps
+import expo.modules.kotlin.views.ExpoComposeView
 import expo.modules.kotlin.views.OptimizedComposeProps
+import expo.modules.pico6.ui.SlotContent
 import expo.modules.pico6.ui.platform.ViewPointName
 import expo.modules.pico6.ui.platform.toViewPoints
-import expo.modules.ui.ExpoUIView
-
-@OptimizedRecord
-data class TabBarItemRecord(
-  @Field val key: String = "",
-  @Field val title: String = "",
-  /** Name of an Android drawable resource. */
-  @Field val icon: String? = null,
-  @Field val badge: Int? = null
-) : Record
-
-@OptimizedRecord
-data class TabSelectedEvent(@Field val key: String = "") : Record
+import expo.modules.ui.ModifierList
+import expo.modules.ui.ModifierRegistry
 
 @OptimizedComposeProps
 data class TabBarProps(
-  val items: List<TabBarItemRecord> = emptyList(),
-  val selectedKey: String? = null,
-  val followViewpoints: List<ViewPointName>? = null,
-  val focusable: Boolean = true
+  val followViewpoints: MutableState<List<ViewPointName>?> = mutableStateOf(null),
+  val focusable: MutableState<Boolean> = mutableStateOf(true),
+  val extraContentHeight: MutableState<Float?> = mutableStateOf(null)
 ) : ComposeProps
 
-@Composable
-fun TabBarContent(props: TabBarProps, onSelect: (TabSelectedEvent) -> Unit) {
-  val context = LocalContext.current
-  TabBar(followViewpoints = props.followViewpoints.toViewPoints(), focusable = props.focusable) {
-    props.items.forEach { tab ->
-      val icon = tab.icon
-        ?.let { context.resources.getIdentifier(it, "drawable", context.packageName) }
-        ?.takeIf { it != 0 }
-      item(
-        selected = tab.key == props.selectedKey,
-        onClick = { onSelect(TabSelectedEvent(tab.key)) },
-        mainContent = {
-          if (icon != null) {
-            Icon(painterResource(icon), contentDescription = tab.title)
-          } else {
-            Text(tab.title)
-          }
-        },
-        badge = tab.badge?.let { count -> { NumberBadge(number = count) } },
-        supportContent = if (icon != null) ({ Text(tab.title) }) else null
-      )
+/** Class-based, like [TabBarItemView], because `TabBarScope` isn't composable: it reads its items as data. */
+@SuppressLint("ViewConstructor")
+class TabBarView(context: Context, appContext: AppContext) :
+  ExpoComposeView<TabBarProps>(context, appContext) {
+  override val props = TabBarProps()
+
+  private val items = mutableStateOf(emptyList<TabBarItemView>())
+
+  override fun onComposableChildrenChanged() {
+    super.onComposableChildrenChanged()
+    items.value = (0..<childCount).mapNotNull { getChildAt(it) as? TabBarItemView }
+  }
+
+  @Composable
+  override fun ComposableScope.Content() {
+    val itemsWithModifier = items.value.map { it to it.composeModifier(this) }
+    TabBar(
+      followViewpoints = props.followViewpoints.value.toViewPoints(),
+      focusable = props.focusable.value,
+      extraContentHeight =
+        props.extraContentHeight.value?.dp ?: TabBarDefaults.ExpandedContentHeight
+    ) {
+      itemsWithModifier.forEach { (item, modifier) -> item.addTo(this, modifier) }
     }
   }
 }
 
+@OptimizedComposeProps
+data class TabBarItemProps(
+  val selected: MutableState<Boolean> = mutableStateOf(false),
+  val modifiers: MutableState<ModifierList> = mutableStateOf(emptyList()),
+  val mainText: MutableState<String?> = mutableStateOf(null),
+  val badgeNumber: MutableState<Int?> = mutableStateOf(null),
+  val supportText: MutableState<String?> = mutableStateOf(null),
+  /** Names of the slots that have children. PICO lays out tabs differently when a slot is null. */
+  val slots: MutableState<List<String>> = mutableStateOf(emptyList())
+) : ComposeProps
+
+@SuppressLint("ViewConstructor")
+class TabBarItemView(context: Context, appContext: AppContext) :
+  ExpoComposeView<TabBarItemProps>(context, appContext) {
+  override val props = TabBarItemProps()
+  private val onItemClick by EventDispatcher<Unit>()
+
+  @Composable
+  internal fun composeModifier(scope: ComposableScope): Modifier =
+    ModifierRegistry.applyModifiers(props.modifiers.value, appContext, scope, globalEventDispatcher)
+
+  internal fun addTo(scope: TabBarScope, modifier: Modifier) {
+    scope.item(
+      selected = props.selected.value,
+      onClick = { onItemClick(Unit) },
+      mainContent = text(props.mainText.value) ?: slot("mainContent") ?: {},
+      modifier = modifier,
+      badge =
+        props.badgeNumber.value?.let { number -> { NumberBadge(number = number) } }
+          ?: slot("badge"),
+      supportContent = text(props.supportText.value) ?: slot("supportContent"),
+      extraContent = slot("extraContent")
+    )
+  }
+
+  private fun text(value: String?): (@Composable () -> Unit)? = value?.let { { Text(it) } }
+
+  private fun slot(name: String): (@Composable () -> Unit)? =
+    if (name in props.slots.value) ({ SlotContent(name) }) else null
+
+  /** [TabBarView] renders the item. */
+  @Composable
+  override fun ComposableScope.Content() = Unit
+}
+
 internal fun ModuleDefinitionBuilder.tabBarView() {
-  ExpoUIView<TabBarProps>("TabBar") {
-    val onSelect by Event<TabSelectedEvent>()
-    Content { props -> TabBarContent(props) { onSelect(it) } }
+  View(TabBarView::class) {
+    Name("TabBar")
+  }
+
+  View(TabBarItemView::class) {
+    Name("TabBarItem")
+    Events("onItemClick")
   }
 }
