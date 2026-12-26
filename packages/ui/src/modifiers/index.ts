@@ -15,7 +15,7 @@ export function offset(z: number): ModifierConfig {
     );
   }
   // @expo/ui already registers "offset" natively, for x and y.
-  return { $type: "zOffset", z };
+  return { $type: "offsetZ", z };
 }
 
 /** Frosted glass behind the content. */
