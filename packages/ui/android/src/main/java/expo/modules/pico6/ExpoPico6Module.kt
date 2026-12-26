@@ -27,7 +27,7 @@ class ExpoPico6Module : Module() {
     OnCreate {
       ModifierRegistry.register("zOffset") { map, _, ctx, _ ->
         val record = recordFromMap<ZOffsetRecord>(map, ctx)
-        // Named zOffset in JS because @expo/ui already owns "offset" for x and y.
+        // Exported as offset in JS. Registered as "zOffset" because @expo/ui already registers "offset" for x and y.
         Modifier.offset(z = record.z.dp)
       }
       ModifierRegistry.register("backgroundMaterial") { map, _, ctx, _ ->

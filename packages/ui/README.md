@@ -33,12 +33,12 @@ All options of [`@expo-pico6/runtime`](../runtime/README.md#plugin-options), plu
 ```tsx
 import { Column, Host, Text } from "@expo/ui/jetpack-compose";
 import { paddingAll } from "@expo/ui/jetpack-compose/modifiers";
-import { backgroundMaterial, Material, zOffset } from "@expo-pico6/ui";
+import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 
 <Host matchContents>
   <Column
     modifiers={[
-      zOffset(24),
+      offset(24),
       backgroundMaterial(true, Material.Thick),
       paddingAll(16),
     ]}
@@ -59,20 +59,25 @@ import { backgroundMaterial, Material, zOffset } from "@expo-pico6/ui";
 
 | Modifier              | Purpose                                                       |
 | --------------------- | ------------------------------------------------------------- |
-| `zOffset`             | Moves content along Z, in dp. Positive is towards the viewer. |
+| `offset`              | Moves content along Z, in dp. Positive is towards the viewer. |
 | `backgroundMaterial`  | Frosted glass behind the content                              |
 | `rotate3D`, `scale3D` | 3D transforms around a pivot                                  |
 
-- Order matters: put `zOffset` before `backgroundMaterial`, or only the content moves forward, not its background.
+- Order matters: put `offset` before `backgroundMaterial`, or only the content moves forward, not its background.
 - `rotate3D` with a positive angle around `RotationAxis3D.Y` moves the right edge away, where the window can hide it. Use a negative angle (or `RotationAxis3D(0, -1, 0)`) to bring it forward.
 
 `cacheAsset(url)` downloads a model or image and returns its `file://` URI. `clearAssetCache()` empties the cache.
 
 ## PICO Spatial SDK naming
 
-| Here      | PICO Spatial SDK 6.3.4 | Why                                                                                      |
-| --------- | ---------------------- | ---------------------------------------------------------------------------------------- |
-| `zOffset` | `offset(z: Dp)`        | `@expo/ui` already uses `offset` for x and y (PICO also has a lambda `zOffset` overload) |
+Names match PICO Spatial SDK 6.3.4, except that its lambda overloads, such as `zOffset { ... }` and `rotate3D { ... }`, aren't supported.
+
+`offset(z)` moves content along Z, like PICO's `offset(z: Dp)`. `@expo/ui` has a separate `offset(x, y)`, so alias one of them to use both:
+
+```tsx
+import { offset as offsetXY } from "@expo/ui/jetpack-compose/modifiers";
+import { offset } from "@expo-pico6/ui";
+```
 
 ## Layout
 
