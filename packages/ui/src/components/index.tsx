@@ -112,8 +112,8 @@ export type SubwindowProps = {
   offset?: number | Partial<Vector3>;
   /** `pivot.z` is ignored by PICO. */
   rotation3D?: Rotation3D;
-  /** @default all viewpoints */
-  followViewpoints?: ViewPoint[];
+  /** @default ViewPoint.All */
+  followViewpoints?: readonly ViewPoint[];
   /** @default true */
   focusable?: boolean;
 };
@@ -145,8 +145,8 @@ export function Subwindow({ offset, ...props }: SubwindowProps) {
 
 export type ToolbarProps = {
   children?: ReactNode;
-  /** @default all viewpoints */
-  followViewpoints?: ViewPoint[];
+  /** @default ViewPoint.All */
+  followViewpoints?: readonly ViewPoint[];
   /** @default true */
   focusable?: boolean;
   /** Corner radius in dp. */
@@ -199,8 +199,8 @@ export type TabBarProps = {
   items: TabBarItem[];
   selectedKey?: string;
   onSelect?: (key: string) => void;
-  /** @default all viewpoints */
-  followViewpoints?: ViewPoint[];
+  /** @default ViewPoint.All */
+  followViewpoints?: readonly ViewPoint[];
   /** @default true */
   focusable?: boolean;
 };
