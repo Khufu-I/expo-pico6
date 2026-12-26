@@ -10,6 +10,7 @@ import {
   MaterialHighlight,
   NormalizedPoint3D,
   offset,
+  Resizability,
   Rotation3D,
   RotationAxis3D,
   rotate3D,
@@ -48,11 +49,12 @@ function StaticScreen() {
           <Text>{status}</Text>
           <SpatialModelView
             source={{ uri: MODEL }}
+            resizability={Resizability.FitInside}
             animation={{ repeat: -1 }}
             onSuccess={({ animations }) =>
               setStatus(`Loaded, clips: ${animations.join(", ") || "none"}`)
             }
-            onError={({ message }) => setStatus(`Failed: ${message}`)}
+            onError={(reason) => setStatus(`Failed: ${reason}`)}
             modifiers={[size(240, 240)]}
           />
         </Column>

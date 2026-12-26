@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -88,7 +90,7 @@ data class ErrorEvent(
 @OptimizedComposeProps
 data class SpatialModelViewProps(
   val source: ModelSourceRecord = ModelSourceRecord(),
-  val resizability: ResizabilityName = ResizabilityName.FIT_INSIDE,
+  val resizability: ResizabilityName = ResizabilityName.NONE,
   val animation: ModelAnimationRecord? = null,
   val modifiers: ModifierList = emptyList()
 ) : ComposeProps
@@ -127,10 +129,12 @@ fun FunctionalComposableScope.SpatialModelViewContent(
   }
 
   val modifier = modifierOf(props.modifiers)
+  // Movable, so children keep their state when the placeholder is replaced by the model view.
+  val children = remember { movableContentOf { Children(UIComposableScope()) } }
   val resolved = source
   if (resolved == null) {
     // Keeps the layout stable while a remote model downloads.
-    Box(modifier)
+    Box(modifier, contentAlignment = Alignment.Center) { children() }
     return
   }
 
@@ -153,6 +157,7 @@ fun FunctionalComposableScope.SpatialModelViewContent(
       Model(state.model)
       ModelAnimation(state.model, props.animation)
     }
+    children()
   }
 }
 
