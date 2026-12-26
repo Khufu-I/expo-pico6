@@ -56,7 +56,7 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 | `Subwindow`        | Panel beside the main window, 360 dp wide              |
 | `Toolbar`          | Floating bar at the bottom center, in one or two parts |
 | `SpatialPopup`     | Popup in front of the window, anchored to its parent   |
-| `TabBar`           | Floating navigation at the top center, at most 7 tabs  |
+| `TabBar`           | Floating navigation at the top center, at most 7 items |
 
 | Modifier              | Purpose                                                       |
 | --------------------- | ------------------------------------------------------------- |
@@ -66,6 +66,19 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 
 - Order matters: put `offset` before `backgroundMaterial`, or only the content moves forward, not its background.
 - `rotate3D` with a positive angle around `RotationAxis3D.Y` moves the right edge away, where the window can hide it. Use a negative angle (or `RotationAxis3D(0, -1, 0)`) to bring it forward.
+
+### Tab bar
+
+```tsx
+<TabBar>
+  <TabBar.Item
+    selected={tab === "home"}
+    onClick={() => setTab("home")}
+    mainContent="Home"
+    badge={3}
+  />
+</TabBar>;
+```
 
 ### Models
 
@@ -123,6 +136,8 @@ const [model, setModel] = useState<LoadedModel>();
 | `assetUri` accepts `file://`                                                      | `bitmap: ImageBitmap` overload                       | An `ImageBitmap` can't cross the native bridge                                                                                        |
 | `StereoImage` `onError`                                                           | none                                                 | Decoding can fail                                                                                                                     |
 | `Number.isNaN(dp)`                                                                | `dp.isUnspecified`                                   | `Dp` is a plain number, and `Dp.Unspecified` is `NaN`, which never equals itself                                                      |
+| `TabBar.Item`                                                                     | `TabBarScope.item`                                   | React components have capitalized names                                                                                               |
+| String or number as `TabBar.Item` content                                         | `Text`, `NumberBadge`                                | PICO's own components aren't wrapped. Elements are shown as they are                                                                  |
 | `Quat` has only its values and `identity`                                         | Also operators, interpolation and conversions        | Only needed to convert to and from `Rotation3D`                                                                                       |
 
 ## Layout
