@@ -1,3 +1,5 @@
+import { requireNativeModule } from "expo";
+
 export type RotationAxis3D = {
   readonly x: number;
   readonly y: number;
@@ -60,19 +62,87 @@ export const NormalizedPoint3D = Object.assign(makePoint, {
   BottomRightBack: makePoint(1, 1, 0),
 });
 
+/** Defined in `SpatialMath.kt`. Each function calls the PICO API it is named after. */
+type NativeMath = {
+  Quat(x: number, y: number, z: number, w: number): Quat;
+  "Quat.identity"(): Quat;
+  "Rotation3D.identity"(): Rotation3D;
+  "Rotation3D.fromQuaternion"(quat: Quat): Rotation3D;
+  "Rotation3D.toQuaternion"(rotation: Rotation3D): Quat;
+  "Rotation3D.rotateBy"(rotation: Rotation3D, other: Rotation3D): Rotation3D;
+  "Rotation3D.rotateByQuat"(rotation: Rotation3D, quat: Quat): Rotation3D;
+};
+
+export type Quat = {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+  readonly w: number;
+  readonly __brand: "Quat";
+};
+
+type Rotation3DMethods = {
+  /** The result's pivot is always `NormalizedPoint3D.Center`. */
+  rotateBy(quat: Quat): Rotation3D;
+  /** The result's pivot is always `NormalizedPoint3D.Center`. */
+  rotateBy(rotation: Rotation3D): Rotation3D;
+  toQuaternion(): Quat;
+};
+
 export type Rotation3D = {
   readonly degree: number;
   readonly axis: RotationAxis3D;
   readonly pivot: NormalizedPoint3D;
   readonly __brand: "Rotation3D";
-};
+} & Rotation3DMethods;
+
+const native = requireNativeModule<NativeMath>("ExpoPico6");
+
+/** Makes methods non-enumerable so that only the data crosses the native bridge. */
+const describeMethods = (methods: object): PropertyDescriptorMap =>
+  Object.fromEntries(
+    Object.entries(methods).map(([name, value]) => [name, { value }]),
+  );
+
+function makeQuat(): Quat;
+function makeQuat(x: number, y: number, z: number, w: number): Quat;
+function makeQuat(x = 0, y = 0, z = 0, w = 1): Quat {
+  return native.Quat(x, y, z, w);
+}
+
+export const Quat = Object.assign(makeQuat, {
+  identity: (): Quat => native["Quat.identity"](),
+});
+
+const rotationMethods = describeMethods({
+  rotateBy(other: Quat | Rotation3D) {
+    return toRotation(
+      "degree" in other
+        ? native["Rotation3D.rotateBy"](this, other)
+        : native["Rotation3D.rotateByQuat"](this, other),
+    );
+  },
+  toQuaternion() {
+    return native["Rotation3D.toQuaternion"](this);
+  },
+} satisfies Rotation3DMethods & ThisType<Rotation3D>);
 
 const makeRotation = (
   degree: number,
   axis: RotationAxis3D,
   pivot: NormalizedPoint3D = NormalizedPoint3D.Center,
-): Rotation3D => ({ degree, axis, pivot }) as Rotation3D;
+): Rotation3D =>
+  Object.defineProperties(
+    { degree, axis, pivot } as Rotation3D,
+    rotationMethods,
+  );
+
+/** Native results are plain data, so their methods have to be added back. */
+const toRotation = ({ degree, axis, pivot }: Rotation3D): Rotation3D =>
+  makeRotation(degree, axis, pivot);
 
 export const Rotation3D = Object.assign(makeRotation, {
-  identity: (): Rotation3D => makeRotation(0, RotationAxis3D.Z),
+  fromQuaternion: (quat: Quat): Rotation3D =>
+    toRotation(native["Rotation3D.fromQuaternion"](quat)),
+  identity: (): Rotation3D => toRotation(native["Rotation3D.identity"]()),
 });
