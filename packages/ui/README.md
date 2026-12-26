@@ -33,13 +33,13 @@ All options of [`@expo-pico6/runtime`](../runtime/README.md#plugin-options), plu
 ```tsx
 import { Column, Host, Text } from "@expo/ui/jetpack-compose";
 import { paddingAll } from "@expo/ui/jetpack-compose/modifiers";
-import { backgroundMaterial, zOffset } from "@expo-pico6/ui";
+import { backgroundMaterial, Material, zOffset } from "@expo-pico6/ui";
 
 <Host matchContents>
   <Column
     modifiers={[
       zOffset(24),
-      backgroundMaterial({ style: "Thick" }),
+      backgroundMaterial(true, Material.Thick),
       paddingAll(16),
     ]}
   >

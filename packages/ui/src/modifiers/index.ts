@@ -1,8 +1,10 @@
 import { resolvePivot, resolveRotation } from "../geometry";
-import type {
-  ModifierConfig,
-  NormalizedPoint3DInput,
-  Rotation3DInput,
+import {
+  Material,
+  MaterialHighlight,
+  type ModifierConfig,
+  type NormalizedPoint3DInput,
+  type Rotation3DInput,
 } from "../types";
 
 /** Above this depth a planar window starts clipping (about 40 mm at the default viewing distance). */
@@ -18,21 +20,16 @@ export function zOffset(z: number): ModifierConfig {
   return { $type: "zOffset", z };
 }
 
-export type BackgroundMaterialParams = {
-  /** @default true */
-  enable?: boolean;
-  /** Background materials only. Vibrant styles are for foreground content and are not accepted here. @default 'Regular' */
-  style?: "Thin" | "Regular" | "Thick" | "Thickest";
-  /** @default 'Automatic' */
-  highlight?: "Automatic" | "Hidden" | "Visible";
-};
-
 /** Frosted glass behind the content. */
 export const backgroundMaterial = (
-  params: BackgroundMaterialParams = {},
+  enable = true,
+  style: Material = Material.Regular,
+  highlight: MaterialHighlight = MaterialHighlight.Automatic,
 ): ModifierConfig => ({
   $type: "backgroundMaterial",
-  ...params,
+  enable,
+  style,
+  highlight,
 });
 
 /**

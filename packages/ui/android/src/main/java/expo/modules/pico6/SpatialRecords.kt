@@ -51,6 +51,7 @@ data class Scale3DRecord(
 }
 
 enum class MaterialStyle(val value: String) : Enumerable {
+  NONE("None"),
   THIN("Thin"),
   REGULAR("Regular"),
   THICK("Thick"),
@@ -70,6 +71,7 @@ data class BackgroundMaterialRecord(
   @Field val highlight: HighlightStyle = HighlightStyle.AUTOMATIC
 ) : Record {
   fun toMaterial() = when (style) {
+    MaterialStyle.NONE -> Material.None
     MaterialStyle.THIN -> Material.Thin
     MaterialStyle.REGULAR -> Material.Regular
     MaterialStyle.THICK -> Material.Thick
