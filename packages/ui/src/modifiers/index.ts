@@ -4,14 +4,18 @@ import { Material, MaterialHighlight, type ModifierConfig } from "../types";
 /** Above this depth a planar window starts clipping (about 40 mm at the default viewing distance). */
 export const Z_OFFSET_WARNING_DP = 60;
 
-/** Moves content along Z, in dp. Positive values come towards the viewer. */
-export function zOffset(z: number): ModifierConfig {
+/**
+ * Moves content along Z, in dp. Positive values come towards the viewer. For x and y, use `offset`
+ * from `@expo/ui`.
+ */
+export function offset(z: number): ModifierConfig {
   if (__DEV__ && Math.abs(z) > Z_OFFSET_WARNING_DP) {
     console.warn(
-      `[@expo-pico6/ui] zOffset(${z}) exceeds ${Z_OFFSET_WARNING_DP} dp and may be clipped by a planar window.`,
+      `[@expo-pico6/ui] offset(${z}) exceeds ${Z_OFFSET_WARNING_DP} dp and may be clipped by a planar window.`,
     );
   }
-  return { $type: "zOffset", z };
+  // @expo/ui already registers "offset" natively, for x and y.
+  return { $type: "offsetZ", z };
 }
 
 /** Frosted glass behind the content. */
@@ -29,7 +33,7 @@ export const backgroundMaterial = (
 /**
  * Rotates content in 3D. A positive angle around `RotationAxis3D.Y` moves the right edge away from
  * the viewer, so inside a window it can disappear behind the window's background. Use a negative
- * degree (or `RotationAxis3D(0, -1, 0)`), or put `zOffset` first, to keep it in front.
+ * degree (or `RotationAxis3D(0, -1, 0)`), or put `offset` first, to keep it in front.
  */
 export const rotate3D = (
   degree: number,

@@ -9,13 +9,13 @@ import {
   Material,
   MaterialHighlight,
   NormalizedPoint3D,
+  offset,
   Rotation3D,
   RotationAxis3D,
   rotate3D,
   SpatialModelView,
   Subwindow,
   TabBar,
-  zOffset,
 } from "@expo-pico6/ui";
 import { useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -39,7 +39,7 @@ function StaticScreen() {
       >
         <Column
           modifiers={[
-            zOffset(24),
+            offset(24),
             backgroundMaterial(true, Material.Thick, MaterialHighlight.Visible),
             paddingAll(16),
           ]}

@@ -15,7 +15,7 @@ import expo.modules.kotlin.records.recordFromMap
 import expo.modules.ui.ExpoUIView
 import expo.modules.ui.ModifierRegistry
 
-private val MODIFIERS = listOf("zOffset", "backgroundMaterial", "rotate3D", "scale3D")
+private val MODIFIERS = listOf("offsetZ", "backgroundMaterial", "rotate3D", "scale3D")
 
 class ExpoPico6Module : Module() {
   private val context
@@ -25,9 +25,9 @@ class ExpoPico6Module : Module() {
     Name("ExpoPico6")
 
     OnCreate {
-      ModifierRegistry.register("zOffset") { map, _, ctx, _ ->
+      ModifierRegistry.register("offsetZ") { map, _, ctx, _ ->
         val record = recordFromMap<ZOffsetRecord>(map, ctx)
-        // Named zOffset in JS because @expo/ui already owns "offset" for x and y.
+        // Exported as offset in JS. Registered as "offsetZ" because @expo/ui already registers "offset" for x and y.
         Modifier.offset(z = record.z.dp)
       }
       ModifierRegistry.register("backgroundMaterial") { map, _, ctx, _ ->

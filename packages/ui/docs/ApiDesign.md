@@ -8,7 +8,7 @@
 2. **Use function parameters for modifiers.** Mirror PICO's Kotlin modifier signatures with positional parameters instead of wrapping arguments in a custom options object.
 3. **Use named types instead of raw strings.** Whenever PICO defines an enum, sealed class, or class with companion constants, export a matching named type and value in TypeScript rather than accepting plain string literals. Enums and value classes use different patterns, see [Named Types Pattern](#named-types-pattern).
 4. **Cover the full enum surface.** Include every value defined by the pinned PICO SDK version (for example `Material.None`, not just the blurred styles).
-5. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it (for example `zOffset`, because `@expo/ui` already owns `offset` for `x` and `y`), and record it in [`README.md`](../README.md).
+5. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md).
 
 ## Named Types Pattern
 
