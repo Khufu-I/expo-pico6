@@ -2,8 +2,6 @@ import type { ModifierConfig } from "@expo/ui/jetpack-compose/modifiers";
 
 export type { ModifierConfig };
 
-export type Vector3 = { x: number; y: number; z: number };
-
 export type ViewPoint = string & { readonly __brand: "ViewPoint" };
 const viewPoints = {
   Front: "Front" as ViewPoint,
@@ -83,3 +81,13 @@ export const AnimationPlayConfig = (
     blendLayer,
     blendWeight,
   }) as AnimationPlayConfig;
+
+export type SubwindowPlacement = string & {
+  readonly __brand: "SubwindowPlacement";
+};
+export const SubwindowPlacement = {
+  /** Right in LTR layouts, left in RTL. PICO's docs say the opposite of what the SDK does. */
+  Default: "Default" as SubwindowPlacement,
+  Left: "Left" as SubwindowPlacement,
+  Right: "Right" as SubwindowPlacement,
+} as const;

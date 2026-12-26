@@ -1,7 +1,7 @@
 import { requireNativeModule, requireNativeView } from "expo";
 import { type ComponentType, type ReactNode, useState } from "react";
 
-import type { Rotation3D } from "../geometry";
+import type { DpOffset3D, Rotation3D } from "../geometry";
 import {
   LoadedModel,
   ModelLoadingState,
@@ -11,7 +11,7 @@ import type { Source } from "../source";
 import type {
   ModifierConfig,
   Resizability,
-  Vector3,
+  SubwindowPlacement,
   ViewPoint,
 } from "../types";
 
@@ -171,48 +171,22 @@ export function StereoImage({ onError, ...props }: StereoImageProps) {
 
 // region Subwindow
 
-/** Width PICO fixes for every `Subwindow`. The height always matches the main window. */
-export const SUBWINDOW_WIDTH_DP = 360 as const;
-const SUBWINDOW_DEFAULT_GAP_DP = 24;
-
 export type SubwindowProps = {
-  children?: ReactNode;
-  /** @default 'Default' (right in LTR layouts, left in RTL) */
-  placement?: "Default" | "Left" | "Right";
-  /**
-   * In dp. A number is the gap between the subwindow and the main window, on whichever side it is.
-   * Pass an object for a raw x, y, z offset; that needs an explicit `placement` to be predictable.
-   * @default 24
-   */
-  offset?: number | Partial<Vector3>;
   /** `pivot.z` is ignored by PICO. */
   rotation3D?: Rotation3D;
   /** @default ViewPoint.All */
   followViewpoints?: readonly ViewPoint[];
+  /** @default SubwindowPlacement.Default */
+  placement?: SubwindowPlacement;
+  /** Defaults to a gap of 24 dp away from the main window, on whichever side the subwindow is. */
+  offset?: DpOffset3D;
   /** @default true */
   focusable?: boolean;
+  children?: ReactNode;
 };
 
-type NativeSubwindowProps = Omit<SubwindowProps, "offset"> & {
-  gap?: number;
-  offset?: Vector3;
-};
-
-const NativeSubwindow = requireNativeView<NativeSubwindowProps>(
-  MODULE,
-  "Subwindow",
-);
-
-export function Subwindow({ offset, ...props }: SubwindowProps) {
-  const isGap = typeof offset === "number";
-  return (
-    <NativeSubwindow
-      {...props}
-      gap={isGap && offset !== SUBWINDOW_DEFAULT_GAP_DP ? offset : undefined}
-      offset={offset && !isGap ? { x: 0, y: 0, z: 0, ...offset } : undefined}
-    />
-  );
-}
+/** Panel at the left or right side of the window, 360 dp wide and as high as the window. */
+export const Subwindow = requireNativeView<SubwindowProps>(MODULE, "Subwindow");
 
 // endregion
 

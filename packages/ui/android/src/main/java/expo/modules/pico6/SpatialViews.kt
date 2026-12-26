@@ -16,9 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.pico.spatial.ui.design.Icon
 import com.pico.spatial.ui.design.NumberBadge
@@ -33,7 +31,6 @@ import com.pico.spatial.ui.foundation.content.ModelLoadingState
 import com.pico.spatial.ui.foundation.content.Source
 import com.pico.spatial.ui.foundation.content.SpatialModelScope
 import com.pico.spatial.ui.foundation.content.SpatialModelView
-import com.pico.spatial.ui.foundation.geometry.DpOffset3D
 import expo.modules.kotlin.records.Field
 import expo.modules.kotlin.records.Record
 import expo.modules.kotlin.types.OptimizedRecord
@@ -203,11 +200,10 @@ fun FunctionalComposableScope.StereoImageContent(props: StereoImageProps, onErro
 
 @OptimizedComposeProps
 data class SubwindowProps(
-  val placement: PlacementName = PlacementName.DEFAULT,
-  val gap: Float? = null,
-  val offset: Vector3Record? = null,
   val rotation3D: Rotate3DRecord? = null,
   val followViewpoints: List<ViewPointName>? = null,
+  val placement: PlacementName = PlacementName.DEFAULT,
+  val offset: Vector3Record? = null,
   val focusable: Boolean = true
 ) : ComposeProps
 
@@ -216,16 +212,9 @@ fun FunctionalComposableScope.SubwindowContent(props: SubwindowProps) {
   val rotation = props.rotation3D?.toRotation3D()
   val viewpoints = props.followViewpoints.toViewPoints()
   val placement = props.placement.toPico()
-  val offset = props.offset?.toDpOffset3D() ?: props.gap?.let { gap ->
-    // PICO's docs say Default is on the left in LTR, but its implementation resolves it to the right.
-    val isRight = when (props.placement) {
-      PlacementName.RIGHT -> true
-      PlacementName.LEFT -> false
-      PlacementName.DEFAULT -> LocalLayoutDirection.current == LayoutDirection.Ltr
-    }
-    DpOffset3D((if (isRight) gap else -gap).dp, 0.dp, 0.dp)
-  }
+  val offset = props.offset?.toDpOffset3D()
   if (offset == null) {
+    // PICO's default offset depends on the side, and isn't public.
     Subwindow(rotation, viewpoints, placement, focusable = props.focusable) {
       Children(UIComposableScope(boxScope = this))
     }

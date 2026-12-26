@@ -81,8 +81,6 @@ function StaticScreen() {
         </Row>
       </Column>
       <Subwindow
-        placement="Default"
-        offset={24}
         rotation3D={Rotation3D(-12, RotationAxis3D.Y, NormalizedPoint3D.Left)}
       >
         <Column modifiers={[paddingAll(24)]}>
