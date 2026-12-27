@@ -18,7 +18,7 @@
 For an `enum class`, use a **branded `as const` object** rather than a TypeScript `enum` or a plain string union:
 
 ```ts
-// src/types.ts
+// src/ui/platform/Material.ts
 export type Material = string & { readonly __brand: "Material" };
 export const Material = {
   None: "None" as Material,
@@ -41,7 +41,7 @@ Why this pattern:
 `NormalizedPoint3D` and `RotationAxis3D` are classes, not enums: `NormalizedPoint3D.Left` is a preset instance, and callers can also construct their own. Use a **branded object type with a callable factory**, and attach the companion constants to the factory:
 
 ```ts
-// src/geometry.ts
+// src/ui/foundation/geometry/NormalizedPoint3D.ts
 export type NormalizedPoint3D = {
   readonly x: number;
   readonly y: number;
@@ -63,7 +63,7 @@ Callers write `NormalizedPoint3D.Left` or `NormalizedPoint3D(0.25, 0.5, 0.5)`, j
 
 ### Member Functions
 
-Forward member and companion functions to a synchronous `Function` in [`SpatialMath.kt`](../android/src/main/java/expo/modules/pico6/SpatialMath.kt), named after the PICO API it calls:
+Forward member and companion functions to a synchronous `Function` in the matching Kotlin module (for example [`Rotation3DFunctions.kt`](../android/src/main/java/expo/modules/pico6/ui/foundation/geometry/Rotation3DFunctions.kt)), named after the PICO API it calls:
 
 ```kotlin
 Function("Rotation3D.rotateBy") { rotation: Rotate3DRecord, other: Rotate3DRecord ->
@@ -93,7 +93,7 @@ fun Modifier.backgroundMaterial(
 **`@expo-pico6/ui` (TypeScript)**
 
 ```ts
-// src/modifiers/index.ts
+// src/ui/foundation/material/backgroundMaterial.ts
 export const backgroundMaterial = (
   enable = true,
   style: Material = Material.Regular,
@@ -135,26 +135,25 @@ Lambda overloads, such as `scale3D { ... }` and `rotate3D { ... }`, aren't suppo
 
 ## Translating Kotlin-Only Features
 
-| Kotlin / Compose feature                                                      | TypeScript convention                                                                                                                       |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enum class` (`Material.Thick`)                                               | Branded `as const` object + type of the same name in `src/types.ts`                                                                         |
-| Class with companion constants (`NormalizedPoint3D.Left`, `RotationAxis3D.Y`) | Branded object type + callable factory with the constants attached, in `src/geometry.ts`                                                    |
-| `Dp` parameters (`24.dp`)                                                     | Plain `number` in dp (documented in JSDoc)                                                                                                  |
-| `Set<ViewPoint>`                                                              | `readonly ViewPoint[]` (serializes directly over the native bridge; Kotlin deduplicates into a `Set`)                                       |
-| Default parameters (`backgroundMaterial`)                                     | Single function with matching positional parameters and defaults                                                                            |
-| Overloads (`scale3D`)                                                         | One TypeScript overload signature per supported PICO overload                                                                               |
-| Lambda overloads (`scale3D { ... }`, `rotate3D { ... }`)                      | Not supported                                                                                                                               |
-| Operator overloads (e.g. `-RotationAxis3D.Y`)                                 | Use PICO-equivalent values (e.g. negative `degree` or explicit coordinates) rather than inventing enum names that do not exist in PICO docs |
-| Trailing `@Composable` content lambdas                                        | `children` for single-slot containers; keep prop names aligned with PICO's slot names for multi-slot components                             |
-| Content lambdas with a parameter (`content: (state) -> Unit`)                 | A function as `children`                                                                                                                    |
-| `sealed class` (`ModelLoadingState`)                                          | Union type + object of the same name with the subclasses, checked with `instanceof`                                                         |
-| Native objects (`LoadedModel`)                                                | Expo shared object, so only an id crosses the bridge. View events can't contain one: send an id and let JS fetch the object                 |
-| `@MainThread` methods (`AnimationPlaybackController`)                         | Queue calls on the main thread without blocking JS. Getters return promises                                                                 |
+| Kotlin / Compose feature                                                      | TypeScript convention                                                                                                                            |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `enum class` (`Material.Thick`)                                               | Branded `as const` object + type of the same name at its matching `com.pico.spatial.*` path (e.g. `src/ui/platform/Material.ts`)                 |
+| Class with companion constants (`NormalizedPoint3D.Left`, `RotationAxis3D.Y`) | Branded object type + callable factory with the constants attached at its matching path (e.g. `src/ui/foundation/geometry/NormalizedPoint3D.ts`) |
+| `Dp` parameters (`24.dp`)                                                     | Plain `number` in dp (documented in JSDoc)                                                                                                       |
+| `Set<ViewPoint>`                                                              | `readonly ViewPoint[]` (serializes directly over the native bridge; Kotlin deduplicates into a `Set`)                                            |
+| Default parameters (`backgroundMaterial`)                                     | Single function with matching positional parameters and defaults                                                                                 |
+| Overloads (`scale3D`)                                                         | One TypeScript overload signature per supported PICO overload                                                                                    |
+| Lambda overloads (`scale3D { ... }`, `rotate3D { ... }`)                      | Not supported                                                                                                                                    |
+| Operator overloads (e.g. `-RotationAxis3D.Y`)                                 | Use PICO-equivalent values (e.g. negative `degree` or explicit coordinates) rather than inventing enum names that do not exist in PICO docs      |
+| Trailing `@Composable` content lambdas                                        | `children` for single-slot containers; keep prop names aligned with PICO's slot names for multi-slot components                                  |
+| Content lambdas with a parameter (`content: (state) -> Unit`)                 | A function as `children`                                                                                                                         |
+| `sealed class` (`ModelLoadingState`)                                          | Union type + object of the same name with the subclasses, checked with `instanceof`                                                              |
+| Native objects (`LoadedModel`)                                                | Expo shared object, so only an id crosses the bridge. View events can't contain one: send an id and let JS fetch the object                      |
+| `@MainThread` methods (`AnimationPlaybackController`)                         | Queue calls on the main thread without blocking JS. Getters return promises                                                                      |
 
 ## Checklist for Adding or Updating an API
 
 1. Check the exact signature and enum values in the PICO Spatial SDK docs for the pinned `bomVersion`.
-2. Add or update enum types in `src/types.ts` or value classes in `src/geometry.ts`, and make sure `src/index.ts` re-exports them.
-3. Add or update the modifier in `src/modifiers/index.ts` or component in `src/components/index.tsx`.
-4. Add or update the Kotlin `Enumerable`, `@OptimizedRecord` / `@OptimizedComposeProps`, and `ExpoPico6Module` / `SpatialViews` binding.
-5. For member functions, add the native `Function` in `SpatialMath.kt` and the method that forwards to it in `src/geometry.ts`.
+2. Add or update the TypeScript file at the path mirroring `com.pico.spatial.*` (for example `src/ui/platform/Material.ts` or `src/ui/design/windows/Subwindow.tsx`), and re-export it from `src/index.ts`.
+3. Add or update the Kotlin `Enumerable`, `@OptimizedRecord` / `@OptimizedComposeProps`, composable or modifier helper at the matching package under `android/src/main/java/expo/modules/pico6/`, and wire its registration extension in `ExpoPico6Module.kt`.
+4. For member functions, add the native `Function` extension in the matching Kotlin package (for example `Rotation3DFunctions.kt`) and the method that forwards to it in the matching TypeScript file.
