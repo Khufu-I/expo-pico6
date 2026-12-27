@@ -9,6 +9,7 @@
     "declaration": true,
     "sourceMap": true,
     "skipLibCheck": true,
+    "rewriteRelativeImportExtensions": true,
     "types": ["react", "node"],
     "rootDir": "src",
     "outDir": "build"

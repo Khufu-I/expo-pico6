@@ -1,12 +1,52 @@
-export * from "./components";
-export * from "./geometry";
-export type {
-  AnimationPlaybackController,
-  AnimationResource,
-  LoadedModel,
-  SpatialAnimationPlayer,
-} from "./model";
-export { ModelLoadingState } from "./model";
-export * from "./modifiers";
-export * from "./source";
-export * from "./types";
+export type { ModifierConfig } from "@expo/ui/jetpack-compose/modifiers";
+export type { AnimationPlaybackController } from "./core/ecs/animation/AnimationPlaybackController.ts";
+export { AnimationPlayConfig } from "./core/ecs/animation/AnimationPlayConfig.ts";
+export { AnimationTransitionMode } from "./core/ecs/animation/AnimationTransitionMode.ts";
+export type { AnimationResource } from "./core/ecs/resource/AnimationResource.ts";
+export { Quat } from "./core/math/Quat.ts";
+export { DeviceCrop } from "./ui/design/stereoImage/DeviceCrop.ts";
+export {
+  StereoImage,
+  type StereoImageProps,
+} from "./ui/design/stereoImage/StereoImage.tsx";
+export { TextureLayout } from "./ui/design/stereoImage/TextureLayout.ts";
+export {
+  SpatialPopup,
+  type SpatialPopupProps,
+} from "./ui/design/windows/SpatialPopup.tsx";
+export {
+  Subwindow,
+  type SubwindowProps,
+} from "./ui/design/windows/Subwindow.tsx";
+export { SubwindowPlacement } from "./ui/design/windows/SubwindowPlacement.ts";
+export {
+  TabBar,
+  type TabBarItem,
+  type TabBarProps,
+} from "./ui/design/windows/TabBar.tsx";
+export { Toolbar, type ToolbarProps } from "./ui/design/windows/Toolbar.tsx";
+export type { LoadedModel } from "./ui/foundation/content/LoadedModel.ts";
+export { Model, type ModelProps } from "./ui/foundation/content/Model.tsx";
+export { ModelLoadingState } from "./ui/foundation/content/ModelLoadingState.ts";
+export { Resizability } from "./ui/foundation/content/Resizability.ts";
+export { Source } from "./ui/foundation/content/Source.ts";
+export type { SpatialAnimationPlayer } from "./ui/foundation/content/SpatialAnimationPlayer.ts";
+export {
+  SpatialModelView,
+  type SpatialModelViewProps,
+} from "./ui/foundation/content/SpatialModelView.tsx";
+export { rotate3D } from "./ui/foundation/effect3d/rotate3D.ts";
+export { scale3D } from "./ui/foundation/effect3d/scale3D.ts";
+export { DpOffset3D } from "./ui/foundation/geometry/DpOffset3D.ts";
+export { NormalizedPoint3D } from "./ui/foundation/geometry/NormalizedPoint3D.ts";
+export { Rect } from "./ui/foundation/geometry/Rect.ts";
+export { Rotation3D } from "./ui/foundation/geometry/Rotation3D.ts";
+export { RotationAxis3D } from "./ui/foundation/geometry/RotationAxis3D.ts";
+export {
+  offset,
+  Z_OFFSET_WARNING_DP,
+} from "./ui/foundation/layout/offset.ts";
+export { backgroundMaterial } from "./ui/foundation/material/backgroundMaterial.ts";
+export { Material } from "./ui/platform/Material.ts";
+export { MaterialHighlight } from "./ui/platform/MaterialHighlight.ts";
+export { ViewPoint } from "./ui/platform/ViewPoint.ts";

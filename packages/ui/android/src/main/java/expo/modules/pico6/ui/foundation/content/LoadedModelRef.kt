@@ -1,16 +1,11 @@
-package expo.modules.pico6
+package expo.modules.pico6.ui.foundation.content
 
-import com.pico.spatial.core.ecs.animation.AnimationPlayConfig
-import com.pico.spatial.core.ecs.animation.AnimationPlaybackController
-import com.pico.spatial.core.ecs.animation.AnimationTransitionMode
 import com.pico.spatial.core.ecs.resource.AnimationResource
 import com.pico.spatial.ui.foundation.content.LoadedModel
-import expo.modules.kotlin.records.Field
-import expo.modules.kotlin.records.Record
-import expo.modules.kotlin.sharedobjects.SharedObject
+import expo.modules.kotlin.modules.ModuleDefinitionBuilder
 import expo.modules.kotlin.sharedobjects.SharedRef
-import expo.modules.kotlin.types.Enumerable
-import expo.modules.kotlin.types.OptimizedRecord
+import expo.modules.pico6.core.ecs.animation.AnimationPlayConfigRecord
+import expo.modules.pico6.core.ecs.animation.AnimationPlaybackControllerRef
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineScope
@@ -58,19 +53,6 @@ class LoadedModelRef(model: LoadedModel) : SharedRef<LoadedModel>(model) {
   }
 }
 
-/** Returned to JS before the animation starts. Calls run on the main thread in order, so none get ahead of it. */
-class AnimationPlaybackControllerRef(private val mainQueue: CoroutineScope) : SharedObject() {
-  internal var controller: AnimationPlaybackController? = null
-
-  fun post(action: AnimationPlaybackController.() -> Unit) {
-    mainQueue.launch { withController(Unit, action) }
-  }
-
-  /** Needs the main thread. Returns [default] while nothing plays, or once the model is unloaded. */
-  fun <T> withController(default: T, block: AnimationPlaybackController.() -> T): T =
-    controller?.takeIf { it.valid }?.block() ?: default
-}
-
 /** Models that JS was told about, but didn't take yet: the payload of a view event can't contain shared objects. */
 class PendingModels {
   private val nextId = AtomicInteger()
@@ -85,28 +67,20 @@ class PendingModels {
   }
 }
 
-enum class TransitionModeName(val value: String) : Enumerable {
-  DEFAULT("DEFAULT"),
-  CROSSFADE("CROSSFADE"),
-  COMPOSE("COMPOSE"),
-  STOP_AND_CROSSFADE("STOP_AND_CROSSFADE"),
-  UNKNOWN("UNKNOWN");
+internal fun ModuleDefinitionBuilder.loadedModelClass(
+  pendingModels: PendingModels,
+  mainQueue: () -> CoroutineScope
+) {
+  Function("takeLoadedModel") { id: Int -> pendingModels.take(id) }
 
-  fun toPico() = when (this) {
-    DEFAULT -> AnimationTransitionMode.DEFAULT
-    CROSSFADE -> AnimationTransitionMode.CROSSFADE
-    COMPOSE -> AnimationTransitionMode.COMPOSE
-    STOP_AND_CROSSFADE -> AnimationTransitionMode.STOP_AND_CROSSFADE
-    UNKNOWN -> AnimationTransitionMode.UNKNOWN
+  Class<LoadedModelRef>("LoadedModel") {
+    Function("resizable") { model: LoadedModelRef, resizability: ResizabilityName ->
+      model.ref.resizable(resizability.toPico())
+      Unit
+    }
+    Function("playAnimation") {
+        model: LoadedModelRef, owner: LoadedModelRef, index: Int, repeats: List<Int>, config: AnimationPlayConfigRecord? ->
+      model.playAnimation(owner, index, repeats, config ?: AnimationPlayConfigRecord(), mainQueue())
+    }
   }
-}
-
-@OptimizedRecord
-data class AnimationPlayConfigRecord(
-  @Field val transitionDuration: Float = 0f,
-  @Field val transitionMode: TransitionModeName = TransitionModeName.DEFAULT,
-  @Field val blendLayer: Int = -1,
-  @Field val blendWeight: Float = 1f
-) : Record {
-  fun toPico() = AnimationPlayConfig(transitionDuration, transitionMode.toPico(), blendLayer, blendWeight)
 }
