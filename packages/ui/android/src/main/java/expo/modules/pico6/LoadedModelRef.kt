@@ -5,6 +5,9 @@ import com.pico.spatial.core.ecs.animation.AnimationPlaybackController
 import com.pico.spatial.core.ecs.animation.AnimationTransitionMode
 import com.pico.spatial.core.ecs.resource.AnimationResource
 import com.pico.spatial.ui.foundation.content.LoadedModel
+import expo.modules.kotlin.classcomponent.ClassComponentBuilder
+import expo.modules.kotlin.functions.Queues
+import expo.modules.kotlin.modules.ModuleDefinitionBuilder
 import expo.modules.kotlin.records.Field
 import expo.modules.kotlin.records.Record
 import expo.modules.kotlin.sharedobjects.SharedObject
@@ -109,4 +112,54 @@ data class AnimationPlayConfigRecord(
   @Field val blendWeight: Float = 1f
 ) : Record {
   fun toPico() = AnimationPlayConfig(transitionDuration, transitionMode.toPico(), blendLayer, blendWeight)
+}
+
+private fun ClassComponentBuilder<AnimationPlaybackControllerRef>.command(
+  name: String,
+  action: AnimationPlaybackController.() -> Unit
+) = Function(name) { ref: AnimationPlaybackControllerRef -> ref.post(action) }
+
+private inline fun <reified T> ClassComponentBuilder<AnimationPlaybackControllerRef>.getter(
+  name: String,
+  default: T,
+  noinline getter: AnimationPlaybackController.() -> T
+) = AsyncFunction(name) { ref: AnimationPlaybackControllerRef -> ref.withController(default, getter) }.runOnQueue(Queues.MAIN)
+
+internal fun ModuleDefinitionBuilder.loadedModelClass(
+  pendingModels: PendingModels,
+  mainQueue: () -> CoroutineScope
+) {
+  Function("takeLoadedModel") { id: Int -> pendingModels.take(id) }
+
+  Class<LoadedModelRef>("LoadedModel") {
+    Function("resizable") { model: LoadedModelRef, resizability: ResizabilityName ->
+      model.ref.resizable(resizability.toPico())
+      Unit
+    }
+    Function("playAnimation") {
+        model: LoadedModelRef, owner: LoadedModelRef, index: Int, repeats: List<Int>, config: AnimationPlayConfigRecord? ->
+      model.playAnimation(owner, index, repeats, config ?: AnimationPlayConfigRecord(), mainQueue())
+    }
+  }
+}
+
+internal fun ModuleDefinitionBuilder.animationPlaybackControllerClass(mainQueue: () -> CoroutineScope) {
+  Class<AnimationPlaybackControllerRef>("AnimationPlaybackController") {
+    // Required by Expo. `playAnimation` creates the ones that control something.
+    Constructor { AnimationPlaybackControllerRef(mainQueue()) }
+    command("pause") { pause() }
+    command("resume") { resume() }
+    command("stop") { stop() }
+    Function("setSpeed") { ref: AnimationPlaybackControllerRef, speed: Float -> ref.post { setSpeed(speed) } }
+    Function("setTime") { ref: AnimationPlaybackControllerRef, time: Float -> ref.post { setTime(time) } }
+    command("close") { close() }
+    getter("isValid", false) { valid }
+    getter("isPlaying", false) { isPlaying() }
+    getter("isComplete", false) { isComplete() }
+    getter("isPaused", false) { isPaused() }
+    getter("isStopped", false) { isStopped() }
+    getter("getSpeed", 0f) { getSpeed() }
+    getter("getDuration", 0f) { getDuration() }
+    getter("getTime", 0f) { getTime() }
+  }
 }

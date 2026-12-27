@@ -2,6 +2,7 @@ import { requireNativeModule, requireNativeView } from "expo";
 import { type ComponentType, type ReactNode, useState } from "react";
 
 import type { DeviceCrop, DpOffset3D, Rotation3D } from "../geometry";
+import { MODULE, type NativeEvent } from "../internal/native.ts";
 import {
   LoadedModel,
   ModelLoadingState,
@@ -15,10 +16,6 @@ import type {
   TextureLayout,
   ViewPoint,
 } from "../types";
-
-const MODULE = "ExpoPico6";
-
-type NativeEvent<T> = { nativeEvent: T };
 
 // region SpatialModelView
 

@@ -1,5 +1,7 @@
 import { requireNativeModule } from "expo";
 
+import { describeMethods, MODULE } from "./internal/native.ts";
+
 export type RotationAxis3D = {
   readonly x: number;
   readonly y: number;
@@ -96,13 +98,7 @@ export type Rotation3D = {
   readonly __brand: "Rotation3D";
 } & Rotation3DMethods;
 
-const native = requireNativeModule<NativeMath>("ExpoPico6");
-
-/** Makes methods non-enumerable so that only the data crosses the native bridge. */
-const describeMethods = (methods: object): PropertyDescriptorMap =>
-  Object.fromEntries(
-    Object.entries(methods).map(([name, value]) => [name, { value }]),
-  );
+const native = requireNativeModule<NativeMath>(MODULE);
 
 function makeQuat(): Quat;
 function makeQuat(x: number, y: number, z: number, w: number): Quat;

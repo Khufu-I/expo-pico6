@@ -31,12 +31,14 @@ import com.pico.spatial.ui.foundation.content.ModelLoadingState
 import com.pico.spatial.ui.foundation.content.Source
 import com.pico.spatial.ui.foundation.content.SpatialModelScope
 import com.pico.spatial.ui.foundation.content.SpatialModelView
+import expo.modules.kotlin.modules.ModuleDefinitionBuilder
 import expo.modules.kotlin.records.Field
 import expo.modules.kotlin.records.Record
 import expo.modules.kotlin.types.OptimizedRecord
 import expo.modules.kotlin.views.ComposeProps
 import expo.modules.kotlin.views.FunctionalComposableScope
 import expo.modules.kotlin.views.OptimizedComposeProps
+import expo.modules.ui.ExpoUIView
 import expo.modules.ui.ModifierList
 import expo.modules.ui.ModifierRegistry
 import expo.modules.ui.UIComposableScope
@@ -310,3 +312,53 @@ fun TabBarContent(props: TabBarProps, onSelect: (TabSelectedEvent) -> Unit) {
 }
 
 // endregion
+
+internal fun ModuleDefinitionBuilder.spatialModelView(pendingModels: PendingModels) {
+  ExpoUIView<SpatialModelViewProps>("SpatialModelView") {
+    val onLoad by Event<Unit>()
+    val onSuccess by Event<ModelLoadedEvent>()
+    val onError by Event<ErrorEvent>()
+    Content { props ->
+      SpatialModelViewContent(props, pendingModels, { onLoad(Unit) }, { onSuccess(it) }, { onError(it) })
+    }
+  }
+}
+
+internal fun ModuleDefinitionBuilder.modelView() {
+  ExpoUIView<ModelProps>("Model") {
+    Content { props -> ModelContent(props) }
+  }
+}
+
+internal fun ModuleDefinitionBuilder.stereoImageView() {
+  ExpoUIView<StereoImageProps>("StereoImage") {
+    val onError by Event<ErrorEvent>()
+    Content { props -> StereoImageContent(props) { onError(it) } }
+  }
+}
+
+internal fun ModuleDefinitionBuilder.subwindowView() {
+  ExpoUIView<SubwindowProps>("Subwindow") {
+    Content { props -> SubwindowContent(props) }
+  }
+}
+
+internal fun ModuleDefinitionBuilder.toolbarView() {
+  ExpoUIView<ToolbarProps>("Toolbar") {
+    Content { props -> ToolbarContent(props) }
+  }
+}
+
+internal fun ModuleDefinitionBuilder.spatialPopupView() {
+  ExpoUIView<SpatialPopupProps>("SpatialPopup") {
+    val onDismissRequest by Event<Unit>()
+    Content { props -> SpatialPopupContent(props) { onDismissRequest(Unit) } }
+  }
+}
+
+internal fun ModuleDefinitionBuilder.tabBarView() {
+  ExpoUIView<TabBarProps>("TabBar") {
+    val onSelect by Event<TabSelectedEvent>()
+    Content { props -> TabBarContent(props) { onSelect(it) } }
+  }
+}

@@ -1,22 +1,34 @@
 package expo.modules.pico6
 
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.dp
 import com.pico.spatial.ui.design.stereoImage.DeviceCrop
 import com.pico.spatial.ui.design.stereoImage.TextureLayout
 import com.pico.spatial.ui.design.windows.SubwindowPlacement
 import com.pico.spatial.ui.foundation.content.Resizability
+import com.pico.spatial.ui.foundation.effect3d.rotate3D
+import com.pico.spatial.ui.foundation.effect3d.scale3D
 import com.pico.spatial.ui.foundation.geometry.DpOffset3D
 import com.pico.spatial.ui.foundation.geometry.NormalizedPoint3D
 import com.pico.spatial.ui.foundation.geometry.Rotation3D
 import com.pico.spatial.ui.foundation.geometry.RotationAxis3D
+import com.pico.spatial.ui.foundation.layout.offset
+import com.pico.spatial.ui.foundation.material.backgroundMaterial
 import com.pico.spatial.ui.platform.Material
 import com.pico.spatial.ui.platform.MaterialHighlight
 import com.pico.spatial.ui.platform.ViewPoint
 import expo.modules.kotlin.records.Field
 import expo.modules.kotlin.records.Record
+import expo.modules.kotlin.records.recordFromMap
 import expo.modules.kotlin.types.Enumerable
 import expo.modules.kotlin.types.OptimizedRecord
+import expo.modules.ui.ModifierRegistry
+
+internal const val OFFSET_Z_MODIFIER = "offsetZ"
+internal const val BACKGROUND_MATERIAL_MODIFIER = "backgroundMaterial"
+internal const val ROTATE_3D_MODIFIER = "rotate3D"
+internal const val SCALE_3D_MODIFIER = "scale3D"
 
 /** The TypeScript wrappers normalize named axes and pivots to plain coordinates. */
 @OptimizedRecord
@@ -31,6 +43,14 @@ data class ZOffsetRecord(
   @Field val z: Float = 0f
 ) : Record
 
+internal fun registerOffsetModifier() {
+  ModifierRegistry.register(OFFSET_Z_MODIFIER) { map, _, ctx, _ ->
+    val record = recordFromMap<ZOffsetRecord>(map, ctx)
+    // Exported as offset in JS. Registered as "offsetZ" because @expo/ui already registers "offset" for x and y.
+    Modifier.offset(z = record.z.dp)
+  }
+}
+
 @OptimizedRecord
 data class Rotate3DRecord(
   @Field val degree: Float = 0f,
@@ -40,6 +60,13 @@ data class Rotate3DRecord(
   fun axis() = RotationAxis3D(axis.x, axis.y, axis.z)
   fun pivot() = pivot?.let { NormalizedPoint3D(it.x, it.y, it.z) } ?: NormalizedPoint3D.Center
   fun toRotation3D() = Rotation3D(degree, axis(), pivot())
+}
+
+internal fun registerRotate3DModifier() {
+  ModifierRegistry.register(ROTATE_3D_MODIFIER) { map, _, ctx, _ ->
+    val record = recordFromMap<Rotate3DRecord>(map, ctx)
+    Modifier.rotate3D(degree = record.degree, axis = record.axis(), pivot = record.pivot())
+  }
 }
 
 @OptimizedRecord
@@ -52,18 +79,39 @@ data class Scale3DRecord(
   fun pivot() = pivot?.let { NormalizedPoint3D(it.x, it.y, it.z) } ?: NormalizedPoint3D.Center
 }
 
+internal fun registerScale3DModifier() {
+  ModifierRegistry.register(SCALE_3D_MODIFIER) { map, _, ctx, _ ->
+    val record = recordFromMap<Scale3DRecord>(map, ctx)
+    Modifier.scale3D(record.scaleX, record.scaleY, record.scaleZ, record.pivot())
+  }
+}
+
 enum class MaterialStyle(val value: String) : Enumerable {
   NONE("None"),
   THIN("Thin"),
   REGULAR("Regular"),
   THICK("Thick"),
-  THICKEST("Thickest")
+  THICKEST("Thickest");
+
+  fun toPico() = when (this) {
+    NONE -> Material.None
+    THIN -> Material.Thin
+    REGULAR -> Material.Regular
+    THICK -> Material.Thick
+    THICKEST -> Material.Thickest
+  }
 }
 
 enum class HighlightStyle(val value: String) : Enumerable {
   AUTOMATIC("Automatic"),
   HIDDEN("Hidden"),
-  VISIBLE("Visible")
+  VISIBLE("Visible");
+
+  fun toPico() = when (this) {
+    AUTOMATIC -> MaterialHighlight.Automatic
+    HIDDEN -> MaterialHighlight.Hidden
+    VISIBLE -> MaterialHighlight.Visible
+  }
 }
 
 @OptimizedRecord
@@ -71,19 +119,16 @@ data class BackgroundMaterialRecord(
   @Field val enable: Boolean = true,
   @Field val style: MaterialStyle = MaterialStyle.REGULAR,
   @Field val highlight: HighlightStyle = HighlightStyle.AUTOMATIC
-) : Record {
-  fun toMaterial() = when (style) {
-    MaterialStyle.NONE -> Material.None
-    MaterialStyle.THIN -> Material.Thin
-    MaterialStyle.REGULAR -> Material.Regular
-    MaterialStyle.THICK -> Material.Thick
-    MaterialStyle.THICKEST -> Material.Thickest
-  }
+) : Record
 
-  fun toHighlight() = when (highlight) {
-    HighlightStyle.AUTOMATIC -> MaterialHighlight.Automatic
-    HighlightStyle.HIDDEN -> MaterialHighlight.Hidden
-    HighlightStyle.VISIBLE -> MaterialHighlight.Visible
+internal fun registerBackgroundMaterialModifier() {
+  ModifierRegistry.register(BACKGROUND_MATERIAL_MODIFIER) { map, _, ctx, _ ->
+    val record = recordFromMap<BackgroundMaterialRecord>(map, ctx)
+    Modifier.backgroundMaterial(
+      enable = record.enable,
+      style = record.style.toPico(),
+      highlight = record.highlight.toPico()
+    )
   }
 }
 
