@@ -25,11 +25,14 @@ private fun Rotation3D.toRecord() = Rotate3DRecord(
   pivot = Vector3Record(pivot.x, pivot.y, pivot.z)
 )
 
-/** Forwards to PICO's math classes. `src/geometry.ts` calls these functions by name. */
-internal fun ModuleDefinitionBuilder.spatialMathFunctions() {
+/** Forwards to PICO's [Quat]. */
+internal fun ModuleDefinitionBuilder.quatFunctions() {
   Function("Quat") { x: Float, y: Float, z: Float, w: Float -> Quat(x, y, z, w).toRecord() }
   Function("Quat.identity") { -> Quat.identity().toRecord() }
+}
 
+/** Forwards to PICO's [Rotation3D]. */
+internal fun ModuleDefinitionBuilder.rotation3DFunctions() {
   Function("Rotation3D.identity") { -> Rotation3D.identity().toRecord() }
   Function("Rotation3D.fromQuaternion") { quat: QuatRecord ->
     Rotation3D.fromQuaternion(quat.toPico()).toRecord()
