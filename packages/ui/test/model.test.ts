@@ -1,17 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-
+import type { AnimationPlaybackController } from "../src/core/ecs/animation/AnimationPlaybackController.ts";
+import { AnimationPlayConfig } from "../src/core/ecs/animation/AnimationPlayConfig.ts";
+import { AnimationTransitionMode } from "../src/core/ecs/animation/AnimationTransitionMode.ts";
 import {
-  type AnimationPlaybackController,
   LoadedModel,
-  ModelLoadingState,
   type NativeLoadedModel,
-} from "../src/model.ts";
-import {
-  AnimationPlayConfig,
-  AnimationTransitionMode,
-  Resizability,
-} from "../src/types.ts";
+} from "../src/ui/foundation/content/LoadedModel.ts";
+import { ModelLoadingState } from "../src/ui/foundation/content/ModelLoadingState.ts";
+import { Resizability } from "../src/ui/foundation/content/Resizability.ts";
 
 function fakeNative() {
   const calls: unknown[][] = [];
