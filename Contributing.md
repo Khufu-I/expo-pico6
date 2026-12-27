@@ -41,6 +41,7 @@ Before opening or updating a pull request, run:
 - `npm run build`
 - `npm run typecheck` (needs the build, as packages use each other's types)
 - `npm test`
+- `npm run api:check`, if you changed `packages/ui`. It compares the API with PICO's sources, see [API check](./scripts/api-check/README.md)
 
 ## Device Checks
 

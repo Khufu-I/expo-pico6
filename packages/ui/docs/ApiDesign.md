@@ -4,12 +4,14 @@
 
 ## Principles
 
-1. **Match PICO names, order, and defaults.** Function names, component names, parameter names, parameter order, and default values should match the PICO Spatial SDK version pinned in [`android/build.gradle`](../android/build.gradle).
+1. **Match PICO names, order, and defaults.** Function names, component names, parameter names, parameter order, and default values should match the PICO Spatial SDK version pinned in [`android/build.gradle`](../android/build.gradle). `npm run api:check` verifies this against PICO's sources.
 2. **Use function parameters for modifiers.** Mirror PICO's Kotlin modifier signatures with positional parameters instead of wrapping arguments in a custom options object.
 3. **Use named types instead of raw strings.** Whenever PICO defines an enum, sealed class, or class with companion constants, export a matching named type and value in TypeScript rather than accepting plain string literals. Enums and value classes use different patterns, see [Named Types Pattern](#named-types-pattern).
 4. **Cover the full enum surface.** Include every value defined by the pinned PICO SDK version (for example `Material.None`, not just the blurred styles).
 5. **Forward to Kotlin.** TypeScript only holds values and calls the PICO API. Anything PICO computes, such as `Rotation3D.rotateBy`, is a call into the native module, so results always match the SDK. See [Member Functions](#member-functions).
-6. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md).
+6. **Map every parameter.** A wrapper with some parameters left out breaks code copied from the PICO docs. If one can't be supported, that is a deviation.
+7. **Take values from the SDK.** Look up theme defaults and presets, such as `ButtonDefaults.Max`, in Kotlin instead of copying their numbers, so they stay right when PICO changes them.
+8. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md) and, with the reason, in [`differences.ts`](../../../scripts/api-check/differences.ts).
 
 ## Named Types Pattern
 
@@ -158,3 +160,4 @@ Lambda overloads, such as `scale3D { ... }` and `rotate3D { ... }`, aren't suppo
 3. Add or update the modifier in `src/modifiers/index.ts` or component in `src/components/index.tsx`.
 4. Add or update the Kotlin `Enumerable`, `@OptimizedRecord` / `@OptimizedComposeProps`, and `ExpoPico6Module` / `SpatialViews` binding.
 5. For member functions, add the native `Function` in `SpatialMath.kt` and the method that forwards to it in `src/geometry.ts`.
+6. Run `npm run api:check`. Fix what it reports, and only list a difference when principle 8 allows it.

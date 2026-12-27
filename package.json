@@ -12,8 +12,9 @@
     "postinstall": "npm run patch",
     "prepare": "npm run build",
     "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p scripts/api-check",
+    "test": "npm run test --workspaces --if-present && node --test scripts/api-check/test/*.test.ts",
+    "api:check": "node scripts/api-check/check.ts",
     "format": "biome format --write",
     "lint": "biome check",
     "example": "npm run android --workspace apps/example"
