@@ -1,6 +1,7 @@
 package expo.modules.pico6.ui.foundation.content
 
 import androidx.compose.runtime.Composable
+import com.pico.spatial.ui.foundation.content.Model
 import expo.modules.kotlin.modules.ModuleDefinitionBuilder
 import expo.modules.kotlin.views.ComposeProps
 import expo.modules.kotlin.views.FunctionalComposableScope
