@@ -34,7 +34,7 @@ data class ModelLoadedEvent(
 
 @OptimizedComposeProps
 data class SpatialModelViewProps(
-  val source: ModelSourceRecord = ModelSourceRecord(),
+  val source: SourceRecord = SourceRecord(),
   val resizability: ResizabilityName = ResizabilityName.NONE,
   /** Shows the model without JS, instead of the children. */
   val showsModel: Boolean = false,
