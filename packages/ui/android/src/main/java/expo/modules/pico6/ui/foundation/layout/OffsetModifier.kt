@@ -12,9 +12,7 @@ import expo.modules.ui.ModifierRegistry
 internal const val OFFSET_Z_MODIFIER = "offsetZ"
 
 @OptimizedRecord
-data class ZOffsetRecord(
-  @Field val z: Float = 0f
-) : Record
+data class ZOffsetRecord(@Field val z: Float = 0f) : Record
 
 internal fun registerOffsetModifier() {
   ModifierRegistry.register(OFFSET_Z_MODIFIER) { map, _, ctx, _ ->

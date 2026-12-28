@@ -17,7 +17,9 @@ data class Rotate3DRecord(
   @Field val pivot: Vector3Record? = null
 ) : Record {
   fun axis() = RotationAxis3D(axis.x, axis.y, axis.z)
+
   fun pivot() = pivot?.let { NormalizedPoint3D(it.x, it.y, it.z) } ?: NormalizedPoint3D.Center
+
   fun toRotation3D() = Rotation3D(degree, axis(), pivot())
 }
 

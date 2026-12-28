@@ -18,7 +18,10 @@ data class SpatialPopupProps(
 ) : ComposeProps
 
 @Composable
-fun FunctionalComposableScope.SpatialPopupContent(props: SpatialPopupProps, onDismissRequest: () -> Unit) {
+fun FunctionalComposableScope.SpatialPopupContent(
+  props: SpatialPopupProps,
+  onDismissRequest: () -> Unit
+) {
   SpatialPopup(
     onDismissRequest = onDismissRequest,
     modifier = modifierOf(props.modifiers),

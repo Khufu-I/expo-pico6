@@ -13,6 +13,4 @@ internal fun FunctionalComposableScope.modifierOf(modifiers: ModifierList) =
   ModifierRegistry.applyModifiers(modifiers, appContext, composableScope, globalEventDispatcher)
 
 @OptimizedRecord
-data class ErrorEvent(
-  @Field val message: String = ""
-) : Record
+data class ErrorEvent(@Field val message: String = "") : Record

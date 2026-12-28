@@ -68,7 +68,8 @@ fun FunctionalComposableScope.SpatialModelViewContent(
       return@SpatialModelView
     }
 
-    val model = remember(state) { (state as? ModelLoadingState.Success)?.let { LoadedModelRef(it.model) } }
+    val model =
+      remember(state) { (state as? ModelLoadingState.Success)?.let { LoadedModelRef(it.model) } }
     DisposableEffect(model) {
       onDispose {
         model?.onUnload()
@@ -81,12 +82,16 @@ fun FunctionalComposableScope.SpatialModelViewContent(
           val animations = it.loadAnimationNames()
           currentOnSuccess(ModelLoadedEvent(pendingModels.add(it), animations))
         }
+
         is ModelLoadingState.Error -> currentOnError(ErrorEvent(state.reason))
+
         is ModelLoadingState.Loading -> currentOnLoad()
       }
     }
     val content = remember(this, model) { ModelViewContent(this, model) }
-    CompositionLocalProvider(LocalModelViewContent provides content) { Children(UIComposableScope()) }
+    CompositionLocalProvider(LocalModelViewContent provides content) {
+      Children(UIComposableScope())
+    }
   }
 }
 
@@ -96,7 +101,13 @@ internal fun ModuleDefinitionBuilder.spatialModelView(pendingModels: PendingMode
     val onSuccess by Event<ModelLoadedEvent>()
     val onError by Event<ErrorEvent>()
     Content { props ->
-      SpatialModelViewContent(props, pendingModels, { onLoad(Unit) }, { onSuccess(it) }, { onError(it) })
+      SpatialModelViewContent(
+        props,
+        pendingModels,
+        { onLoad(Unit) },
+        { onSuccess(it) },
+        { onError(it) }
+      )
     }
   }
 }

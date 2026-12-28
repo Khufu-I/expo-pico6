@@ -30,5 +30,6 @@ data class AnimationPlayConfigRecord(
   @Field val blendLayer: Int = -1,
   @Field val blendWeight: Float = 1f
 ) : Record {
-  fun toPico() = AnimationPlayConfig(transitionDuration, transitionMode.toPico(), blendLayer, blendWeight)
+  fun toPico() =
+    AnimationPlayConfig(transitionDuration, transitionMode.toPico(), blendLayer, blendWeight)
 }

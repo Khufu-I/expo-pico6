@@ -6,9 +6,10 @@ import expo.modules.kotlin.records.Record
 import expo.modules.kotlin.types.OptimizedRecord
 
 @OptimizedRecord
-data class ModelSourceRecord(
-  @Field val uri: String = ""
-) : Record {
-  fun toPico() =
-    if (uri.startsWith("asset://")) Source.assets(uri.removePrefix("asset://")) else Source.file(uri.removePrefix("file://"))
+data class ModelSourceRecord(@Field val uri: String = "") : Record {
+  fun toPico() = if (uri.startsWith("asset://")) {
+    Source.assets(uri.removePrefix("asset://"))
+  } else {
+    Source.file(uri.removePrefix("file://"))
+  }
 }

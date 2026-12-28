@@ -43,7 +43,11 @@ class LoadedModelRef(model: LoadedModel) : SharedRef<LoadedModel>(model) {
     mainQueue.launch {
       val clip = owner.clips.getOrNull(index)
       if (isUnloaded || clip?.valid != true) return@launch
-      result.controller = ref.animationPlayer.playAnimation(repeats.fold(clip, AnimationResource::repeat), config.toPico())
+      result.controller =
+        ref.animationPlayer.playAnimation(
+          repeats.fold(clip, AnimationResource::repeat),
+          config.toPico()
+        )
     }
   }
 
@@ -79,7 +83,12 @@ internal fun ModuleDefinitionBuilder.loadedModelClass(
       Unit
     }
     Function("playAnimation") {
-        model: LoadedModelRef, owner: LoadedModelRef, index: Int, repeats: List<Int>, config: AnimationPlayConfigRecord? ->
+        model: LoadedModelRef,
+        owner: LoadedModelRef,
+        index: Int,
+        repeats: List<Int>,
+        config: AnimationPlayConfigRecord?
+      ->
       model.playAnimation(owner, index, repeats, config ?: AnimationPlayConfigRecord(), mainQueue())
     }
   }

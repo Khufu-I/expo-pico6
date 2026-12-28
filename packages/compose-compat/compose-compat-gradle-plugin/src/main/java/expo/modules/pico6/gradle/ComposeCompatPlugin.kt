@@ -17,7 +17,7 @@ class ComposeCompatPlugin : Plugin<Project> {
       components.onVariants { variant ->
         variant.instrumentation.transformClassesWith(
           ComposeCompatVisitorFactory::class.java,
-          InstrumentationScope.ALL,
+          InstrumentationScope.ALL
         ) {}
         // Every rewrite leaves the stack as the original call did, so existing frames stay valid.
         variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COPY_FRAMES)
