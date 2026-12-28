@@ -16,8 +16,10 @@ Each package depends on the one below it. No package is published yet.
 ## Development
 
 ```sh
-npm install      # needs Node 22.18 or later; also applies the patches and builds the packages
-npm run example  # prebuilds if needed, then runs on a headset or emulator
+# Applies the patches and builds the packages
+npm install      
+# Builds if needed then runs on a headset or emulator
+npm run example  
 ```
 
 `npm run build`, `npm run typecheck` and `npm test` run in every package.
