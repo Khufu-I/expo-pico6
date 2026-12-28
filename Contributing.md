@@ -23,7 +23,7 @@ For changes in `packages/ui`, also follow its [Contributing guide](./packages/ui
 
 ## Coding Style
 
-Run `npm run format` to format TypeScript, JSON and Markdown with [Biome](https://biomejs.dev), and `npm run lint` to check the formatting, lint rules and import order.
+Run `npm run format` to format the code, and `npm run lint` to check the formatting, lint rules and import order. [Biome](https://biomejs.dev) covers TypeScript, JSON and Markdown, and [ktlint](https://ktlint.github.io) covers Kotlin, configured in `.editorconfig`. ktlint needs Java on your `PATH`. To run only one of them, add `:ts` or `:kotlin` to the command, such as `npm run lint:ts`.
 
 ### Kotlin
 
