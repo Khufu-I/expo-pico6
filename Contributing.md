@@ -15,6 +15,8 @@ These practices are described in more detail in [What makes a good git commit](h
 
 If a change spans multiple commits, open a pull request stack rather than a single pull request with all commits. Create one pull request per commit, with the first targeting `main` and each subsequent pull request targeting the branch of the one before it. After opening a pull request, verify that all pull request checks pass. If any check fails, analyze the root cause and fix it.
 
+For changes in `packages/ui`, also follow its [Contributing guide](./packages/ui/Contributing.md), which requires PICO Spatial SDK and `@expo-pico6/ui` code examples in the pull request description when the public API changes.
+
 ## Repository Layout
 
 [Architecture](./docs/Architecture.md) explains which package a change belongs in. Update a package's `README.md` in the same pull request as its behaviour, including why any new patch or override exists and when it can be removed.
