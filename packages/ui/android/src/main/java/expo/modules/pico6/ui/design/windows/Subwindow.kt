@@ -18,7 +18,7 @@ import expo.modules.ui.UIComposableScope
 data class SubwindowProps(
   val rotation3D: Rotate3DRecord? = null,
   val followViewpoints: List<ViewPointName>? = null,
-  val placement: PlacementName = PlacementName.DEFAULT,
+  val placement: SubwindowPlacementName = SubwindowPlacementName.DEFAULT,
   val offset: Vector3Record? = null,
   val focusable: Boolean = true
 ) : ComposeProps
