@@ -30,17 +30,25 @@ private inline fun <reified T> ClassComponentBuilder<AnimationPlaybackController
   name: String,
   default: T,
   noinline getter: AnimationPlaybackController.() -> T
-) = AsyncFunction(name) { ref: AnimationPlaybackControllerRef -> ref.withController(default, getter) }.runOnQueue(Queues.MAIN)
+) = AsyncFunction(name) { ref: AnimationPlaybackControllerRef ->
+  ref.withController(default, getter)
+}.runOnQueue(Queues.MAIN)
 
-internal fun ModuleDefinitionBuilder.animationPlaybackControllerClass(mainQueue: () -> CoroutineScope) {
+internal fun ModuleDefinitionBuilder.animationPlaybackControllerClass(
+  mainQueue: () -> CoroutineScope
+) {
   Class<AnimationPlaybackControllerRef>("AnimationPlaybackController") {
     // Required by Expo. `playAnimation` creates the ones that control something.
     Constructor { AnimationPlaybackControllerRef(mainQueue()) }
     command("pause") { pause() }
     command("resume") { resume() }
     command("stop") { stop() }
-    Function("setSpeed") { ref: AnimationPlaybackControllerRef, speed: Float -> ref.post { setSpeed(speed) } }
-    Function("setTime") { ref: AnimationPlaybackControllerRef, time: Float -> ref.post { setTime(time) } }
+    Function("setSpeed") { ref: AnimationPlaybackControllerRef, speed: Float ->
+      ref.post { setSpeed(speed) }
+    }
+    Function("setTime") { ref: AnimationPlaybackControllerRef, time: Float ->
+      ref.post { setTime(time) }
+    }
     command("close") { close() }
     getter("isValid", false) { valid }
     getter("isPlaying", false) { isPlaying() }

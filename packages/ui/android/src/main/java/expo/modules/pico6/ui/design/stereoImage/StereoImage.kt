@@ -26,8 +26,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private fun filePath(uri: String): String =
-  if (uri.startsWith("file:")) requireNotNull(Uri.parse(uri).path) { "Invalid file URI: $uri" } else uri
+private fun filePath(uri: String): String = if (uri.startsWith("file:")) {
+  requireNotNull(Uri.parse(uri).path) {
+    "Invalid file URI: $uri"
+  }
+} else {
+  uri
+}
 
 @OptimizedComposeProps
 data class StereoImageProps(
@@ -38,7 +43,10 @@ data class StereoImageProps(
 ) : ComposeProps
 
 @Composable
-fun FunctionalComposableScope.StereoImageContent(props: StereoImageProps, onError: (ErrorEvent) -> Unit) {
+fun FunctionalComposableScope.StereoImageContent(
+  props: StereoImageProps,
+  onError: (ErrorEvent) -> Unit
+) {
   val uri = props.assetUri
   val modifier = modifierOf(props.modifiers)
   val layout = props.textureLayout.toPico()
@@ -56,7 +64,8 @@ fun FunctionalComposableScope.StereoImageContent(props: StereoImageProps, onErro
     if (uri.isEmpty()) return@LaunchedEffect
     try {
       bitmap = withContext(Dispatchers.IO) {
-        BitmapFactory.decodeFile(filePath(uri))?.asImageBitmap() ?: throw IOException("Could not decode $uri")
+        BitmapFactory.decodeFile(filePath(uri))?.asImageBitmap()
+          ?: throw IOException("Could not decode $uri")
       }
     } catch (e: CancellationException) {
       throw e

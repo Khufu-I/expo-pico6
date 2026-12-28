@@ -24,11 +24,15 @@ private val SYNTHETIC_KEY_CODES = mapOf(
   "getNumPadMoveHome" to -1000000005L,
   "getNumPadMoveEnd" to -1000000006L,
   "getNumPadPageUp" to -1000000007L,
-  "getNumPadPageDown" to -1000000008L,
+  "getNumPadPageDown" to -1000000008L
 )
 
-abstract class ComposeCompatVisitorFactory : AsmClassVisitorFactory<InstrumentationParameters.None> {
-  override fun createClassVisitor(classContext: ClassContext, nextClassVisitor: ClassVisitor): ClassVisitor {
+abstract class ComposeCompatVisitorFactory :
+  AsmClassVisitorFactory<InstrumentationParameters.None> {
+  override fun createClassVisitor(
+    classContext: ClassContext,
+    nextClassVisitor: ClassVisitor
+  ): ClassVisitor {
     val api = instrumentationContext.apiVersion.get()
     return object : ClassVisitor(api, nextClassVisitor) {
       override fun visitMethod(
@@ -36,7 +40,7 @@ abstract class ComposeCompatVisitorFactory : AsmClassVisitorFactory<Instrumentat
         name: String,
         descriptor: String,
         signature: String?,
-        exceptions: Array<out String>?,
+        exceptions: Array<out String>?
       ): MethodVisitor =
         CallRewriter(api, super.visitMethod(access, name, descriptor, signature, exceptions))
     }
@@ -52,19 +56,22 @@ private class CallRewriter(api: Int, next: MethodVisitor?) : MethodVisitor(api, 
     owner: String,
     name: String,
     descriptor: String,
-    isInterface: Boolean,
+    isInterface: Boolean
   ) {
     var newOwner = owner
     var newName = name
     var newDescriptor = descriptor
     when (owner) {
       "androidx/compose/ui/graphics/GraphicsLayerModifierKt" ->
-        if (name.startsWith("graphicsLayer-") && name.endsWith("\$default") && LAYER_OUTSETS in descriptor) {
+        if (name.startsWith("graphicsLayer-") && name.endsWith("\$default") &&
+          LAYER_OUTSETS in descriptor
+        ) {
           // (..., colorFilter, outsets, mask, null): the fork has no outsets parameter.
           dropArgumentsBeforeMask(1)
           newDescriptor = descriptor.replace(LAYER_OUTSETS, "")
           newName = "graphicsLayer-_6ThJ44\$default"
         }
+
       "androidx/compose/ui/window/PopupProperties" ->
         if (name == "<init>" && descriptor == "(ZZZZZ$MARKER") {
           dropArgumentsBeforeMask(1)
@@ -74,17 +81,20 @@ private class CallRewriter(api: Int, next: MethodVisitor?) : MethodVisitor(api, 
           dropArgumentsBeforeMask(2)
           newDescriptor = "(IZZZZZ$MARKER"
         }
+
       "androidx/compose/foundation/text/input/TextObfuscationMode\$Companion" ->
         // The fork cannot follow the system's "show passwords" setting; this is Android's default.
         if (name.startsWith("getSystem-")) {
           newName = name.replace("getSystem-", "getRevealLastTyped-")
         }
+
       "androidx/compose/ui/input/key/Key\$Companion" ->
         SYNTHETIC_KEY_CODES[name.substringBefore('-')]?.let { code ->
           super.visitInsn(Opcodes.POP)
           super.visitLdcInsn(code shl 32)
           return
         }
+
       "androidx/compose/ui/platform/CompositionLocalsKt" ->
         if (name == "getLocalLocale") {
           newOwner = COMPAT

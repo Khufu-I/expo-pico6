@@ -27,9 +27,7 @@ data class TabBarItemRecord(
 ) : Record
 
 @OptimizedRecord
-data class TabSelectedEvent(
-  @Field val key: String = ""
-) : Record
+data class TabSelectedEvent(@Field val key: String = "") : Record
 
 @OptimizedComposeProps
 data class TabBarProps(
@@ -51,7 +49,11 @@ fun TabBarContent(props: TabBarProps, onSelect: (TabSelectedEvent) -> Unit) {
         selected = tab.key == props.selectedKey,
         onClick = { onSelect(TabSelectedEvent(tab.key)) },
         mainContent = {
-          if (icon != null) Icon(painterResource(icon), contentDescription = tab.title) else Text(tab.title)
+          if (icon != null) {
+            Icon(painterResource(icon), contentDescription = tab.title)
+          } else {
+            Text(tab.title)
+          }
         },
         badge = tab.badge?.let { count -> { NumberBadge(number = count) } },
         supportContent = if (icon != null) ({ Text(tab.title) }) else null

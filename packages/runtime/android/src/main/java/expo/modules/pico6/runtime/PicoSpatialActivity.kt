@@ -114,7 +114,9 @@ abstract class PicoSpatialActivity :
   ) {
     @Suppress("DEPRECATION")
     super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    if (permissionListener?.onRequestPermissionsResult(requestCode, permissions, grantResults) == true) {
+    if (permissionListener?.onRequestPermissionsResult(requestCode, permissions, grantResults) ==
+      true
+    ) {
       permissionListener = null
     }
   }
