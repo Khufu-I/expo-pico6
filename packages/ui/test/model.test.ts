@@ -1,5 +1,4 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect, test } from "@jest/globals";
 import type { AnimationPlaybackController } from "../src/core/ecs/animation/AnimationPlaybackController.ts";
 import { AnimationPlayConfig } from "../src/core/ecs/animation/AnimationPlayConfig.ts";
 import { AnimationTransitionMode } from "../src/core/ecs/animation/AnimationTransitionMode.ts";
@@ -27,13 +26,12 @@ test("playAnimation sends the clip by index, without changing the original", () 
   const { native, controller, calls } = fakeNative();
   const player = new LoadedModel(native, ["Survey", "Walk"]).animationPlayer;
   const walk = player.getAnimationResources()[1];
-  assert.ok(walk);
   const config = AnimationPlayConfig(0.3);
 
-  assert.equal(walk.repeat(-1).getName(), "Walk");
-  assert.equal(player.playAnimation(walk.repeat(-1), config), controller);
+  expect(walk.repeat(-1).getName()).toBe("Walk");
+  expect(player.playAnimation(walk.repeat(-1), config)).toBe(controller);
   player.playAnimation(walk);
-  assert.deepEqual(calls, [
+  expect(calls).toStrictEqual([
     ["playAnimation", native, 1, [-1], config],
     ["playAnimation", native, 1, [], undefined],
   ]);
@@ -45,16 +43,15 @@ test("a clip of another model keeps its owner", () => {
   const [clip] = new LoadedModel(fox.native, [
     "Run",
   ]).animationPlayer.getAnimationResources();
-  assert.ok(clip);
   new LoadedModel(wolf.native, []).animationPlayer.playAnimation(clip);
-  assert.equal(wolf.calls[0]?.[1], fox.native);
+  expect(wolf.calls[0]?.[1]).toBe(fox.native);
 });
 
 test("resizable returns the same model", () => {
   const { native, calls } = fakeNative();
   const model = new LoadedModel(native, []);
-  assert.equal(model.resizable(Resizability.FitInside), model);
-  assert.deepEqual(calls, [["resizable", "FitInside"]]);
+  expect(model.resizable(Resizability.FitInside)).toBe(model);
+  expect(calls).toStrictEqual([["resizable", "FitInside"]]);
 });
 
 test("ModelLoadingState narrows with instanceof", () => {
@@ -64,13 +61,13 @@ test("ModelLoadingState narrows with instanceof", () => {
     return state.type;
   };
   const model = new LoadedModel(fakeNative().native, []);
-  assert.equal(describe(new ModelLoadingState.Success(model)), model);
-  assert.equal(describe(new ModelLoadingState.Error("404")), "404");
-  assert.equal(describe(ModelLoadingState.Loading), "Loading");
+  expect(describe(new ModelLoadingState.Success(model))).toBe(model);
+  expect(describe(new ModelLoadingState.Error("404"))).toBe("404");
+  expect(describe(ModelLoadingState.Loading)).toBe("Loading");
 });
 
 test("AnimationPlayConfig has PICO's defaults", () => {
-  assert.deepEqual(AnimationPlayConfig(), {
+  expect(AnimationPlayConfig()).toStrictEqual({
     transitionDuration: 0,
     transitionMode: AnimationTransitionMode.DEFAULT,
     blendLayer: -1,

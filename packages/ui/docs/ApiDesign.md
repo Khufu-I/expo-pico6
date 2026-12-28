@@ -33,7 +33,7 @@ Why this pattern:
 
 - **Matches PICO docs 1:1:** Callers write `Material.Thick`, just like Kotlin.
 - **Rejects raw strings:** TypeScript rejects `"Thick"` and rejects passing a value from a different branded type (such as `MaterialHighlight.Hidden` where `Material` is expected).
-- **Compatible with the toolchain:** `as` assertions are erasable syntax, so they work with Node's native TypeScript runner (`node --test`), `tsc --declaration`, and Biome. TypeScript `enum` does not work with Node's type stripping.
+- **Compatible with the toolchain:** `as` assertions are erasable syntax, so they work with type stripping, `tsc --declaration`, and Biome. TypeScript `enum` does not work with type stripping.
 - **Zero bridge overhead:** At runtime `Material.Thick === "Thick"`, so values serialize directly over the Expo native bridge without conversion.
 
 ### Value Classes

@@ -26,7 +26,7 @@ The base packages change for different reasons: `compose-compat` follows Compose
 | `patches/`                      | Patches for other packages, applied with `patch-package --patch-dir` |
 | `src/`                          | TypeScript API (`ui` only)                                           |
 | `compose-compat-gradle-plugin/` | Build-time bytecode rewrite (`compose-compat` only)                  |
-| `test/`                         | Node tests                                                           |
+| `test/`                         | Tests, run with Jest in `ui` and Node elsewhere                      |
 
 Each patch exists once, in the package that needs it. A package's config plugin checks its own patches and applies the plugin of the package below it.
 
