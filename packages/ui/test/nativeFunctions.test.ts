@@ -1,0 +1,32 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { expect, test } from "@jest/globals";
+
+const root = join(__dirname, "..");
+const kotlin = "android/src/main/java/expo/modules/pico6";
+
+async function findNames(path: string, pattern: RegExp) {
+  const source = await readFile(join(root, path), "utf8");
+  const names = Array.from(
+    source.matchAll(pattern),
+    ([, dotted, quoted]) => dotted ?? quoted,
+  );
+  return [...new Set(names)].sort();
+}
+
+// The names are strings, so neither compiler can catch a mismatch.
+test.each([
+  ["src/core/math/Quat.ts", `${kotlin}/core/math/QuatFunctions.kt`],
+  [
+    "src/ui/foundation/geometry/Rotation3D.ts",
+    `${kotlin}/ui/foundation/geometry/Rotation3DFunctions.kt`,
+  ],
+])("%s calls exactly the functions Kotlin defines", async (ts, kt) => {
+  const called = await findNames(
+    ts,
+    /(?<!\/)\bnative(?:\.(\w+)|\["([^"]+)"\])/g,
+  );
+  const defined = await findNames(kt, /\bFunction\("([^"]+)"\)/g);
+  expect(defined).not.toHaveLength(0);
+  expect(called).toStrictEqual(defined);
+});
