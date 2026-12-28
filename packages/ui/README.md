@@ -129,4 +129,5 @@ const [model, setModel] = useState<LoadedModel>();
 - `src/`: TypeScript API
 - `android/`: the `ExpoPico6` native module
 - `plugin/`: config plugin for spatial assets
+- [`Contributing.md`](./Contributing.md): guide for changing this package, including pull request descriptions
 - [`docs/ApiDesign.md`](./docs/ApiDesign.md): guide for wrapping PICO Spatial SDK APIs in this package
