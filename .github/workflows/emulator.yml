@@ -8,7 +8,7 @@ permissions:
 jobs:
   emulator:
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 20
     env:
       APP_ID: com.example.pico6
       PICO_HOME: ${{ github.workspace }}/.pico
@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 26
           cache: npm
+      - uses: gradle/actions/setup-gradle@v6
       # Also applies the patches and builds the packages
       - run: npm ci
       - run: npm run prebuild --workspace apps/example
@@ -26,12 +27,26 @@ jobs:
       - name: Build the APK
         run: ./gradlew :app:assembleRelease
         working-directory: apps/example/android
-      - name: Start the emulator
+      - uses: actions/cache/restore@v6
+        id: emulator-cache
+        with:
+          path: .pico
+          key: pico-emulator-latest
+          restore-keys: pico-emulator-
+      # Downloads the emulator only when the cached one isn't the latest
+      - name: Install the emulator
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "sources;android-35"
-          npm install --global @picoxr/pico-cli@1.0.1
-          pico-cli emulator install --version 6.3 --yes
-          pico-cli emulator start --version 6.3 --yes
+          npm install --global @picoxr/pico-cli@latest
+          pico-cli emulator install --yes
+      # Saved here, as the job's end is only reached when the app runs
+      - uses: actions/cache/save@v6
+        if: steps.emulator-cache.outputs.cache-matched-key != format('pico-emulator-{0}', hashFiles('.pico/*/emulator/source.properties'))
+        with:
+          path: .pico
+          key: pico-emulator-${{ hashFiles('.pico/*/emulator/source.properties') }}
+      - name: Start the emulator
+        run: pico-cli emulator start --yes
       - name: Run the app
         run: |
           pico-cli app install apps/example/android/app/build/outputs/apk/release/app-release.apk
