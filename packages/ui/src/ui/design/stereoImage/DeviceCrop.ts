@@ -1,9 +1,10 @@
 import type { Rect } from "../../foundation/geometry/Rect.ts";
+import type { Dp } from "../../unit/Dp.ts";
 
 export type DeviceCrop = {
   readonly cornerBounds: Rect;
   readonly clipBounds: Rect;
-  readonly radius: number;
+  readonly radius: Dp;
   readonly __brand: "DeviceCrop";
 };
 
@@ -14,5 +15,5 @@ export type DeviceCrop = {
 export const DeviceCrop = (
   cornerBounds: Rect,
   clipBounds: Rect,
-  radius: number,
+  radius: Dp,
 ): DeviceCrop => ({ cornerBounds, clipBounds, radius }) as DeviceCrop;
