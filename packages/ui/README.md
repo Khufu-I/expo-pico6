@@ -122,6 +122,7 @@ const [model, setModel] = useState<LoadedModel>();
 | `AnimationResource` only has `getName` and `repeat`                               | `group`, `sequence`, `generate`, `toGlobal`, `close` | Not wrapped                                                                                                                           |
 | `assetUri` accepts `file://`                                                      | `bitmap: ImageBitmap` overload                       | An `ImageBitmap` can't cross the native bridge                                                                                        |
 | `StereoImage` `onError`                                                           | none                                                 | Decoding can fail                                                                                                                     |
+| `Number.isNaN(dp)`                                                                | `dp.isUnspecified`                                   | `Dp` is a plain number, and `Dp.Unspecified` is `NaN`, which never equals itself                                                      |
 | `Quat` has only its values and `identity`                                         | Also operators, interpolation and conversions        | Only needed to convert to and from `Rotation3D`                                                                                       |
 
 ## Layout
