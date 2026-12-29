@@ -1,6 +1,9 @@
 import { expect, test } from "@jest/globals";
 
 import { TextureLayout } from "../src/ui/design/stereoImage/TextureLayout.ts";
+import { HorizontalPlacement } from "../src/ui/design/windows/popup/HorizontalPlacement.ts";
+import { VerticalPlacement } from "../src/ui/design/windows/popup/VerticalPlacement.ts";
+import { rememberSpatialPopupPositionProvider } from "../src/ui/design/windows/rememberSpatialPopupPositionProvider.ts";
 import { Source } from "../src/ui/foundation/content/Source.ts";
 import { ViewPoint } from "../src/ui/platform/ViewPoint.ts";
 
@@ -16,5 +19,21 @@ test("Source builds the URIs the native module expects", () => {
   });
   expect(Source.file("/data/user/0/app/files/my fox #1?.glb")).toStrictEqual({
     uri: "file:///data/user/0/app/files/my fox #1?.glb",
+  });
+});
+
+test("popup position provider defaults to above the start of the anchor", () => {
+  expect(rememberSpatialPopupPositionProvider()).toStrictEqual({
+    horizontalPlacement: { placement: "AlignStart", offset: 0 },
+    verticalPlacement: { placement: "Above", offset: 8 },
+  });
+  expect(
+    rememberSpatialPopupPositionProvider(
+      HorizontalPlacement.toEndOf(4),
+      VerticalPlacement.center(),
+    ),
+  ).toStrictEqual({
+    horizontalPlacement: { placement: "ToEndOf", offset: 4 },
+    verticalPlacement: { placement: "Center", offset: 0 },
   });
 });

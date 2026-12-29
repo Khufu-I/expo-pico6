@@ -10,8 +10,15 @@ export {
   type StereoImageProps,
 } from "./ui/design/stereoImage/StereoImage.tsx";
 export { TextureLayout } from "./ui/design/stereoImage/TextureLayout.ts";
+export { HorizontalPlacement } from "./ui/design/windows/popup/HorizontalPlacement.ts";
+export { VerticalPlacement } from "./ui/design/windows/popup/VerticalPlacement.ts";
+export {
+  type PopupPositionProvider,
+  rememberSpatialPopupPositionProvider,
+} from "./ui/design/windows/rememberSpatialPopupPositionProvider.ts";
 export {
   SpatialPopup,
+  type SpatialPopupProperties,
   type SpatialPopupProps,
 } from "./ui/design/windows/SpatialPopup.tsx";
 export {
@@ -47,3 +54,4 @@ export { backgroundMaterial } from "./ui/foundation/material/backgroundMaterial.
 export { Material } from "./ui/platform/Material.ts";
 export { MaterialHighlight } from "./ui/platform/MaterialHighlight.ts";
 export { ViewPoint } from "./ui/platform/ViewPoint.ts";
+export { Dp } from "./ui/unit/Dp.ts";
