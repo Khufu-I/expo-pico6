@@ -6,8 +6,6 @@ import expo.modules.kotlin.records.Field
 import expo.modules.kotlin.records.Record
 import expo.modules.kotlin.types.Enumerable
 import expo.modules.kotlin.types.OptimizedRecord
-import expo.modules.pico6.ui.unit.DpValue
-import expo.modules.pico6.ui.unit.toDp
 
 enum class HorizontalPlacementName(val value: String) : Enumerable {
   TO_START_OF("ToStartOf"),
@@ -20,16 +18,13 @@ enum class HorizontalPlacementName(val value: String) : Enumerable {
 @OptimizedRecord
 data class HorizontalPlacementRecord(
   @Field val placement: HorizontalPlacementName = HorizontalPlacementName.ALIGN_START,
-  @Field val offset: DpValue? = null
+  @Field val offset: Float = 0f
 ) : Record {
-  fun toPico(): HorizontalPlacement {
-    val offset = offset?.toDp() ?: 0.dp
-    return when (placement) {
-      HorizontalPlacementName.TO_START_OF -> HorizontalPlacement.toStartOf(offset)
-      HorizontalPlacementName.ALIGN_START -> HorizontalPlacement.alignStart(offset)
-      HorizontalPlacementName.CENTER -> HorizontalPlacement.center(offset)
-      HorizontalPlacementName.ALIGN_END -> HorizontalPlacement.alignEnd(offset)
-      HorizontalPlacementName.TO_END_OF -> HorizontalPlacement.toEndOf(offset)
-    }
+  fun toPico() = when (placement) {
+    HorizontalPlacementName.TO_START_OF -> HorizontalPlacement.toStartOf(offset.dp)
+    HorizontalPlacementName.ALIGN_START -> HorizontalPlacement.alignStart(offset.dp)
+    HorizontalPlacementName.CENTER -> HorizontalPlacement.center(offset.dp)
+    HorizontalPlacementName.ALIGN_END -> HorizontalPlacement.alignEnd(offset.dp)
+    HorizontalPlacementName.TO_END_OF -> HorizontalPlacement.toEndOf(offset.dp)
   }
 }

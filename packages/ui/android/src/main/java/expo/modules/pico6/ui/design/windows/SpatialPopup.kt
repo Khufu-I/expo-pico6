@@ -1,6 +1,7 @@
 package expo.modules.pico6.ui.design.windows
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import com.pico.spatial.ui.design.tokens.LocalTokensBearer
 import com.pico.spatial.ui.design.windows.SpatialPopup
@@ -9,8 +10,6 @@ import expo.modules.kotlin.views.ComposeProps
 import expo.modules.kotlin.views.FunctionalComposableScope
 import expo.modules.kotlin.views.OptimizedComposeProps
 import expo.modules.pico6.ui.modifierOf
-import expo.modules.pico6.ui.unit.DpValue
-import expo.modules.pico6.ui.unit.toDp
 import expo.modules.ui.ExpoUIView
 import expo.modules.ui.ModifierList
 import expo.modules.ui.UIComposableScope
@@ -20,9 +19,9 @@ import expo.modules.ui.menu.ExpoPopupProperties
 data class SpatialPopupProps(
   val modifiers: ModifierList = emptyList(),
   val popupPositionProvider: PopupPositionProviderRecord? = null,
-  val cornerRadius: DpValue? = null,
-  val defaultMinWidth: DpValue? = null,
-  val defaultMinHeight: DpValue? = null,
+  val cornerRadius: Float? = null,
+  val defaultMinWidth: Float? = null,
+  val defaultMinHeight: Float? = null,
   val disableMaterialBackground: Boolean = false,
   val properties: ExpoPopupProperties? = null
 ) : ComposeProps
@@ -42,9 +41,9 @@ fun FunctionalComposableScope.SpatialPopupContent(
     onDismissRequest = onDismissRequest,
     modifier = modifierOf(props.modifiers),
     popupPositionProvider = props.popupPositionProvider.toPico(),
-    cornerRadius = props.cornerRadius?.toDp() ?: dimension.RadiusExtraLarge,
-    defaultMinWidth = props.defaultMinWidth?.toDp() ?: dimension.WidthMedium,
-    defaultMinHeight = props.defaultMinHeight?.toDp() ?: dimension.HeightMin,
+    cornerRadius = props.cornerRadius?.dp ?: dimension.RadiusExtraLarge,
+    defaultMinWidth = props.defaultMinWidth?.dp ?: dimension.WidthMedium,
+    defaultMinHeight = props.defaultMinHeight?.dp ?: dimension.HeightMin,
     disableMaterialBackground = props.disableMaterialBackground,
     properties = PopupProperties(
       focusable = properties.focusable,

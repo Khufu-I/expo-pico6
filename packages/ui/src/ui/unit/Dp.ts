@@ -1,9 +1,10 @@
-type Unspecified = "Unspecified" & { readonly __brand: "Dp" };
-
 /** A size in dp, or `Dp.Unspecified`. */
-export type Dp = number | Unspecified;
+export type Dp = number;
 
 export const Dp = {
-  /** No value, as opposed to omitting the prop, which uses its default. */
-  Unspecified: "Unspecified" as Unspecified,
+  /**
+   * No value, as opposed to omitting the prop, which uses its default. `NaN`, as in Compose, so
+   * check for it with `Number.isNaN`.
+   */
+  Unspecified: Number.NaN,
 } as const;

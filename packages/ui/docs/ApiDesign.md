@@ -9,7 +9,8 @@
 3. **Use named types instead of raw strings.** Whenever PICO defines an enum, sealed class, or class with companion constants, export a matching named type and value in TypeScript rather than accepting plain string literals. Enums and value classes use different patterns, see [Named Types Pattern](#named-types-pattern).
 4. **Cover the full enum surface.** Include every value defined by the pinned PICO SDK version (for example `Material.None`, not just the blurred styles).
 5. **Forward to Kotlin.** TypeScript only holds values and calls the PICO API. Anything PICO computes, such as `Rotation3D.rotateBy`, is a call into the native module, so results always match the SDK. See [Member Functions](#member-functions).
-6. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md).
+6. **Keep values cheap to send.** Send each value in the simplest form Kotlin can use directly, usually a single number, string or boolean. See [Bridge Values](#bridge-values).
+7. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md).
 
 ## Named Types Pattern
 
@@ -76,6 +77,30 @@ Function("Rotation3D.rotateBy") { rotation: Rotate3DRecord, other: Rotate3DRecor
 - Native results are plain data. Add the methods back before returning them.
 - Forward constructors that check their values, such as `Quat`. Others, such as `Rotation3D`, only store values and stay in TypeScript.
 
+### Bridge Values
+
+Props and modifiers cross the native bridge on every update, so convert as little as possible on the way. Pick the first option that fits:
+
+1. **One primitive.** A number becomes `Float` or `Int`, and an enum its string.
+2. **A primitive with a special value.** When PICO or Compose already reserves a value for a special case, send that value instead of adding a second type.
+3. **A flat record** of primitives, such as `NormalizedPoint3D`.
+4. **A union**, which is `Either` in Kotlin, only when the forms really differ, such as one number for all sides or a record with each side. `Either` tries each type in turn and creates extra objects for every value.
+
+`Dp` uses the second option. `Dp.Unspecified` is `NaN` in Compose, so it is `NaN` in TypeScript too, and Kotlin needs no conversion code:
+
+```ts
+// Avoid: needs `Either`, an enum and a conversion function in Kotlin
+export type Dp = number | "Unspecified";
+
+// Prefer: `Float` and `.dp` in Kotlin
+export type Dp = number;
+export const Dp = { Unspecified: Number.NaN } as const;
+```
+
+- Take the special value from the SDK instead of inventing one. A made-up value such as `-1` can also be a valid input.
+- Check that the value reaches Kotlin unchanged. `NaN` does in props and modifiers, but `JSON.stringify` turns it into `null`.
+- In Kotlin records, use the default value itself, such as `val radius: Float = 0f`. Make a field nullable only when leaving it out means something else, such as a default that PICO computes.
+
 ## Modifier Pattern
 
 Compare the PICO Spatial SDK signature with its `@expo-pico6/ui` counterpart:
@@ -139,7 +164,7 @@ Lambda overloads, such as `scale3D { ... }` and `rotate3D { ... }`, aren't suppo
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `enum class` (`Material.Thick`)                                               | Branded `as const` object + type of the same name at its matching `com.pico.spatial.*` path (e.g. `src/ui/platform/Material.ts`)                 |
 | Class with companion constants (`NormalizedPoint3D.Left`, `RotationAxis3D.Y`) | Branded object type + callable factory with the constants attached at its matching path (e.g. `src/ui/foundation/geometry/NormalizedPoint3D.ts`) |
-| `Dp` parameters (`24.dp`)                                                     | `Dp`: a plain `number` in dp (documented in JSDoc), or `Dp.Unspecified`. `DpValue` in Kotlin                                                     |
+| `Dp` parameters (`24.dp`)                                                     | `Dp`: a plain `number` in dp (documented in JSDoc), or `Dp.Unspecified`, which is `NaN`. `Float` in Kotlin                                       |
 | `Set<ViewPoint>`                                                              | `readonly ViewPoint[]` (serializes directly over the native bridge; Kotlin deduplicates into a `Set`)                                            |
 | Default parameters (`backgroundMaterial`)                                     | Single function with matching positional parameters and defaults                                                                                 |
 | Overloads (`scale3D`)                                                         | One TypeScript overload signature per supported PICO overload                                                                                    |
