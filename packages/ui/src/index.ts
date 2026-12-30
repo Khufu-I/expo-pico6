@@ -10,6 +10,12 @@ export { ShadowClippingPlaneType } from "./core/ecs/light/ShadowClippingPlaneTyp
 export { ShadowFaceCullingMode } from "./core/ecs/light/ShadowFaceCullingMode.ts";
 export { ShadowProjectionType } from "./core/ecs/light/ShadowProjectionType.ts";
 export type { AnimationResource } from "./core/ecs/resource/AnimationResource.ts";
+export { CypressMediaPlayerErrorCode } from "./core/ecs/video/CypressMediaPlayerErrorCode.ts";
+export { DisplayMode } from "./core/ecs/video/DisplayMode.ts";
+export { TextureUsageFlag } from "./core/ecs/video/TextureUsageFlag.ts";
+export { VideoBlurConfig } from "./core/ecs/video/VideoBlurConfig.ts";
+export { VideoDimensionMode } from "./core/ecs/video/VideoDimensionMode.ts";
+export { VideoTextureSampleMode } from "./core/ecs/video/VideoTextureSampleMode.ts";
 export { Quat } from "./core/math/Quat.ts";
 export { SpatialBuild } from "./core/platform/SpatialBuild.ts";
 export { Size } from "./core/unit/Size.ts";

@@ -431,7 +431,7 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 | Feature / API                                                                                                                       | Status          | Difficulty | Human Review   | Notes                                                                                           |
 | ----------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | -------------- | ----------------------------------------------------------------------------------------------- |
-| `DisplayMode`, `VideoDimensionMode`, `VideoTextureSampleMode`, `TextureUsageFlag`, `VideoBlurConfig`, `CypressMediaPlayerErrorCode` | **Outstanding** | Low        | —              | Enums and config records for spatial/stereo video.                                              |
+| `DisplayMode`, `VideoDimensionMode`, `VideoTextureSampleMode`, `TextureUsageFlag`, `VideoBlurConfig`, `CypressMediaPlayerErrorCode` | **Implemented** | Low        | —              | [`src/core/ecs/video/`](../packages/ui/src/core/ecs/video/).                                    |
 | `CypressMediaPlayer`, `CypressMediaPlayerCallback`                                                                                  | **Outstanding** | High       | ⚠️ HR-8, HR-11 | Native media player for `VideoPlayerComponent` / `VideoMaterial` (DRM/stereo/surface playback). |
 
 ### `com.pico.spatial.core.unit`
