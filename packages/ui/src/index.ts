@@ -53,6 +53,7 @@ export {
   type TabBarItemProps,
   type TabBarProps,
 } from "./ui/design/windows/TabBar.tsx";
+export { TabBarDefaults } from "./ui/design/windows/TabBarDefaults.ts";
 export { Toolbar, type ToolbarProps } from "./ui/design/windows/Toolbar.tsx";
 export {
   ToolbarDefaults,
