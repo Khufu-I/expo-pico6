@@ -304,9 +304,9 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.core.platform`
 
-| Feature / API  | Status          | Difficulty | Human Review | Notes                                                                               |
-| -------------- | --------------- | ---------- | ------------ | ----------------------------------------------------------------------------------- |
-| `SpatialBuild` | **Outstanding** | Low        | —            | `SpatialBuild.isSpatialPlatform(): Boolean` runtime check; trivial sync `Function`. |
+| Feature / API  | Status          | Difficulty | Human Review | Notes                                                                                    |
+| -------------- | --------------- | ---------- | ------------ | ---------------------------------------------------------------------------------------- |
+| `SpatialBuild` | **Implemented** | Low        | —            | [`src/core/platform/SpatialBuild.ts`](../packages/ui/src/core/platform/SpatialBuild.ts). |
 
 ### `com.pico.spatial.core.annotation`, `com.pico.spatial.foundation.annotation`, `com.pico.spatial.core.json.annotations`, `com.pico.spatial.core.json.api`
 
@@ -563,6 +563,5 @@ These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/
 4. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `SpatialPopupDefaults`, `TabBarDefaults` (**Low**)
    - `ViewPoint.orientation` (**Low**)
-   - `SpatialBuild.isSpatialPlatform()` (`com.pico.spatial.core.platform`) (**Low**)
    - `MotionTokens`, `SpringEasingArgs` (`com.pico.spatial.ui.design.tokens`) (**Low**)
    - `LengthUnit`, `convertFromMeters`, `convertToMeters`, `Centimeter2Meter` (`com.pico.spatial.ui.platform`) (**Low**)

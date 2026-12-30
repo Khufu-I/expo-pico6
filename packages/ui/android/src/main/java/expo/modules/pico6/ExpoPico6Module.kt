@@ -4,6 +4,7 @@ import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.pico6.core.ecs.animation.animationPlaybackControllerClass
 import expo.modules.pico6.core.math.quatFunctions
+import expo.modules.pico6.core.platform.spatialBuildFunctions
 import expo.modules.pico6.core.unit.sizeFunctions
 import expo.modules.pico6.ui.design.stereoImage.stereoImageView
 import expo.modules.pico6.ui.design.windows.spatialPopupView
@@ -53,6 +54,7 @@ class ExpoPico6Module : Module() {
     animationPlaybackControllerClass { appContext.mainQueue }
 
     quatFunctions()
+    spatialBuildFunctions()
     sizeFunctions()
     rotation3DFunctions()
 
