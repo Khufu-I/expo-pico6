@@ -29,5 +29,5 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run prebuild --workspace apps/example
-      - run: ./gradlew :app:compileDebugKotlin
+      - run: ./gradlew :app:compileDebugKotlin --build-cache
         working-directory: apps/example/android
