@@ -46,6 +46,8 @@ export {
   SpatialModelView,
   type SpatialModelViewProps,
 } from "./ui/foundation/content/SpatialModelView.tsx";
+export { SpatialFlingParams } from "./ui/foundation/customscoll/SpatialFlingParams.ts";
+export { SpatialSpringParams } from "./ui/foundation/customscoll/SpatialSpringParams.ts";
 export { rotate3D } from "./ui/foundation/effect3d/rotate3D.ts";
 export { scale3D } from "./ui/foundation/effect3d/scale3D.ts";
 export { DpOffset3D } from "./ui/foundation/geometry/DpOffset3D.ts";

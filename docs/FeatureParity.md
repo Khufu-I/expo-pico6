@@ -134,10 +134,10 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.customscoll`
 
-| Feature / API                                            | Status          | Difficulty | Human Review | Notes                                                                             |
-| -------------------------------------------------------- | --------------- | ---------- | ------------ | --------------------------------------------------------------------------------- |
-| `SpatialFlingParams`, `SpatialSpringParams`              | **Outstanding** | Low        | —            | Plain value/config records.                                                       |
-| `SpatialScrollBehavior`, `rememberSpatialScrollBehavior` | **Outstanding** | Medium     | ⚠️ HR-3      | Stateful Compose scroll behavior; needs integration with `@expo/ui` scroll views. |
+| Feature / API                                            | Status          | Difficulty | Human Review | Notes                                                                              |
+| -------------------------------------------------------- | --------------- | ---------- | ------------ | ---------------------------------------------------------------------------------- |
+| `SpatialFlingParams`, `SpatialSpringParams`              | **Implemented** | Low        | —            | [`src/ui/foundation/customscoll/`](../packages/ui/src/ui/foundation/customscoll/). |
+| `SpatialScrollBehavior`, `rememberSpatialScrollBehavior` | **Outstanding** | Medium     | ⚠️ HR-3      | Stateful Compose scroll behavior; needs integration with `@expo/ui` scroll views.  |
 
 ### `com.pico.spatial.ui.foundation.dsl`
 
