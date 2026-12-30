@@ -4,7 +4,7 @@ Design proposal for the [Expo example app](../README.md) on PICO OS 6. The image
 
 ![Animated fox in the main window, with navigation on the left, properties on the right and a floating toolbar below](example-app/overview.png)
 
-Open directly into **Clip playback** with the fox running. A developer can pause mid-stride, turn the model to inspect its pose, then switch to **Model sizing** to see how the same asset fits a fixed viewport. The browser stays in place throughout.
+Open directly into **Clip playback** with the fox running. A developer can pause mid-stride, turn the model to inspect its pose, then switch to **Model sizing** to see how the same asset fits a fixed viewport. The navigation stays in place throughout.
 
 ## Browse without leaving the preview
 
