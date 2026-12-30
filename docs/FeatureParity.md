@@ -82,19 +82,19 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.platform.ability`
 
-| Feature / API         | Status          | Difficulty | Human Review  | Notes                                                 |
-| --------------------- | --------------- | ---------- | ------------- | ----------------------------------------------------- |
-| `UpperLimbRenderMode` | **Outstanding** | Low        | —             | Enum; only useful once Stage/Immersion is supported.  |
-| `StageParamsUpdater`  | **Outstanding** | High       | ⚠️ HR-1, HR-2 | Updates runtime Stage parameters (`Stage` container). |
+| Feature / API         | Status          | Difficulty | Human Review  | Notes                                                                                                                 |
+| --------------------- | --------------- | ---------- | ------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `UpperLimbRenderMode` | **Implemented** | Low        | —             | [`src/ui/platform/ability/`](../packages/ui/src/ui/platform/ability/). Only useful once Stage/Immersion is supported. |
+| `StageParamsUpdater`  | **Outstanding** | High       | ⚠️ HR-1, HR-2 | Updates runtime Stage parameters (`Stage` container).                                                                 |
 
 ### `com.pico.spatial.ui.platform.containers`
 
-| Feature / API                                                                                                                                                              | Status          | Difficulty | Human Review  | Notes                                                                                |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | ------------------------------------------------------------------------------------ |
-| `ColorScale`, `OpenStageResult`, `StageStyle`, `SurroundingsEffect`                                                                                                        | **Outstanding** | Low        | —             | Enums/value types used by Stage/Container APIs.                                      |
-| `SpatialNavigator`, `LocalSpatialNavigator`, `openWindowContainer`, `closeWindowContainer`, `minimizeWindowContainer`, `restoreWindowContainer`, `openStage`, `closeStage` | **Outstanding** | High       | ⚠️ HR-1, HR-2 | Opening/closing additional windows or stages requires multi-surface runtime support. |
-| `WindowContainerParamsUpdater`, `LocalWindowContainerParamsUpdater`                                                                                                        | **Outstanding** | Medium     | ⚠️ HR-1, HR-2 | Dynamically updates current window size/bounds/resize constraints.                   |
-| `SpatialContainerStateManager`, `SpatialContainerScope`, `WindowContainerScope`, `StageScope`, `UpperLimbRenderModeChangeListener`                                         | **Outstanding** | High       | ⚠️ HR-1, HR-2 | Container lifecycle/state scopes tied to `MainApplication` container declarations.   |
+| Feature / API                                                                                                                                                              | Status          | Difficulty | Human Review  | Notes                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | ---------------------------------------------------------------------------------------------------------- |
+| `ColorScale`, `OpenStageResult`, `StageStyle`, `SurroundingsEffect`                                                                                                        | **Implemented** | Low        | —             | [`src/ui/platform/containers/`](../packages/ui/src/ui/platform/containers/). Used by Stage/Container APIs. |
+| `SpatialNavigator`, `LocalSpatialNavigator`, `openWindowContainer`, `closeWindowContainer`, `minimizeWindowContainer`, `restoreWindowContainer`, `openStage`, `closeStage` | **Outstanding** | High       | ⚠️ HR-1, HR-2 | Opening/closing additional windows or stages requires multi-surface runtime support.                       |
+| `WindowContainerParamsUpdater`, `LocalWindowContainerParamsUpdater`                                                                                                        | **Outstanding** | Medium     | ⚠️ HR-1, HR-2 | Dynamically updates current window size/bounds/resize constraints.                                         |
+| `SpatialContainerStateManager`, `SpatialContainerScope`, `WindowContainerScope`, `StageScope`, `UpperLimbRenderModeChangeListener`                                         | **Outstanding** | High       | ⚠️ HR-1, HR-2 | Container lifecycle/state scopes tied to `MainApplication` container declarations.                         |
 
 ### `com.pico.spatial.ui.platform.resize`
 

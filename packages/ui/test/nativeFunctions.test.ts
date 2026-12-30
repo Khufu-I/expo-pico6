@@ -31,6 +31,10 @@ test.each([
     `${kotlin}/ui/foundation/geometry/Rotation3DFunctions.kt`,
   ],
   [
+    "src/ui/platform/containers/ColorScale.ts",
+    `${kotlin}/ui/platform/containers/ColorScaleFunctions.kt`,
+  ],
+  [
     "src/ui/platform/lengthConversions.ts",
     `${kotlin}/ui/platform/LengthConversionFunctions.kt`,
   ],
