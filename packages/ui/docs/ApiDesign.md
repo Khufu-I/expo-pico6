@@ -11,6 +11,7 @@
 5. **Forward to Kotlin.** TypeScript only holds values and calls the PICO API. Anything PICO computes, such as `Rotation3D.rotateBy`, is a call into the native module, so results always match the SDK. See [Member Functions](#member-functions).
 6. **Keep values cheap to send.** Send each value in the simplest form Kotlin can use directly, usually a single number, string or boolean. See [Bridge Values](#bridge-values).
 7. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md).
+8. **Skip experimental APIs.** Don't wrap PICO Spatial SDK APIs or values that are marked experimental, such as those requiring `@OptIn(ExperimentalSpatialUIApi::class)`. They can change or disappear between SDK versions. Wrap them once PICO makes them stable.
 
 ## Named Types Pattern
 
@@ -178,7 +179,7 @@ Lambda overloads, such as `scale3D { ... }` and `rotate3D { ... }`, aren't suppo
 
 ## Checklist for Adding or Updating an API
 
-1. Check the exact signature and enum values in the PICO Spatial SDK docs for the pinned `bomVersion`.
+1. Check the exact signature and enum values in the PICO Spatial SDK docs for the pinned `bomVersion`, and that the API is not experimental.
 2. Add or update the TypeScript file at the path mirroring `com.pico.spatial.*` (for example `src/ui/platform/Material.ts` or `src/ui/design/windows/Subwindow.tsx`), and re-export it from `src/index.ts`.
 3. Add or update the Kotlin `Enumerable`, `@OptimizedRecord` / `@OptimizedComposeProps`, composable or modifier helper at the matching package under `android/src/main/java/expo/modules/pico6/`, and wire its registration extension in `ExpoPico6Module.kt`.
 4. For member functions, add the native `Function` extension in the matching Kotlin package (for example `Rotation3DFunctions.kt`) and the method that forwards to it in the matching TypeScript file.
