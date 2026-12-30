@@ -23,7 +23,7 @@ data class Rotate3DRecord(
   fun toRotation3D() = Rotation3D(degree, axis(), pivot())
 }
 
-private fun Rotation3D.toRecord() = Rotate3DRecord(
+internal fun Rotation3D.toRecord() = Rotate3DRecord(
   degree = degree,
   axis = Vector3Record(axis.x, axis.y, axis.z),
   pivot = Vector3Record(pivot.x, pivot.y, pivot.z)

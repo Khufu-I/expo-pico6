@@ -20,14 +20,14 @@ import expo.modules.kotlin.views.ComposeProps
 import expo.modules.kotlin.views.ExpoComposeView
 import expo.modules.kotlin.views.OptimizedComposeProps
 import expo.modules.pico6.ui.SlotContent
-import expo.modules.pico6.ui.platform.ViewPointName
+import expo.modules.pico6.ui.platform.ViewPointRecord
 import expo.modules.pico6.ui.platform.toViewPoints
 import expo.modules.ui.ModifierList
 import expo.modules.ui.ModifierRegistry
 
 @OptimizedComposeProps
 data class TabBarProps(
-  val followViewpoints: MutableState<List<ViewPointName>?> = mutableStateOf(null),
+  val followViewpoints: MutableState<List<ViewPointRecord>?> = mutableStateOf(null),
   val focusable: MutableState<Boolean> = mutableStateOf(true),
   val extraContentHeight: MutableState<Float?> = mutableStateOf(null)
 ) : ComposeProps

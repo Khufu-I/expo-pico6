@@ -23,6 +23,10 @@ test.each([
   ],
   ["src/core/unit/Size.ts", `${kotlin}/core/unit/SizeFunctions.kt`],
   [
+    "src/ui/platform/ViewPoint.ts",
+    `${kotlin}/ui/foundation/content/ViewPointFunctions.kt`,
+  ],
+  [
     "src/ui/foundation/geometry/Rotation3D.ts",
     `${kotlin}/ui/foundation/geometry/Rotation3DFunctions.kt`,
   ],
