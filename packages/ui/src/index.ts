@@ -1,4 +1,8 @@
 export type { ModifierConfig } from "@expo/ui/jetpack-compose/modifiers";
+export { SpaceState } from "./core/container/SpaceState.ts";
+export type { SpatialContainerState } from "./core/container/SpatialContainerState.ts";
+export { SpatialContainerStateEvent } from "./core/container/SpatialContainerStateEvent.ts";
+export { SpatialContainerType } from "./core/container/SpatialContainerType.ts";
 export type { AnimationPlaybackController } from "./core/ecs/animation/AnimationPlaybackController.ts";
 export { AnimationPlayConfig } from "./core/ecs/animation/AnimationPlayConfig.ts";
 export { AnimationTransitionMode } from "./core/ecs/animation/AnimationTransitionMode.ts";
