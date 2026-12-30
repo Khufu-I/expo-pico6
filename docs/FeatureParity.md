@@ -100,7 +100,7 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 | Feature / API                                                                                | Status          | Difficulty | Human Review | Notes                                                                |
 | -------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------ | -------------------------------------------------------------------- |
-| `CaptionBarType`, `ContainerResizeRestriction`, `ContainerResizeType`, `VolumeBasePanelType` | **Outstanding** | Low        | —            | Enums/config types; some also map to manifest metadata in `runtime`. |
+| `CaptionBarType`, `ContainerResizeRestriction`, `ContainerResizeType`, `VolumeBasePanelType` | **Implemented** | Low        | —            | [`src/ui/platform/resize/`](../packages/ui/src/ui/platform/resize/). |
 | `ExpandableView`, `ExpandableViewState`, `rememberExpandableViewState`                       | **Outstanding** | Medium     | ⚠️ HR-3      | Stateful Compose container for expandable spatial panels.            |
 | `WindowContainerConstraintsScope`, `SpatialContainerUtils`                                   | **Outstanding** | Medium     | ⚠️ HR-2      | Window sizing constraints and utility helpers.                       |
 

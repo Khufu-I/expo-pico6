@@ -68,6 +68,10 @@ export { WindowSizeBehaviors } from "./ui/foundation/window/WindowSizeBehaviors.
 export { HandController } from "./ui/platform/HandController.ts";
 export { Material } from "./ui/platform/Material.ts";
 export { MaterialHighlight } from "./ui/platform/MaterialHighlight.ts";
+export { CaptionBarType } from "./ui/platform/resize/CaptionBarType.ts";
+export { ContainerResizeRestriction } from "./ui/platform/resize/ContainerResizeRestriction.ts";
+export { ContainerResizeType } from "./ui/platform/resize/ContainerResizeType.ts";
+export { VolumeBasePanelType } from "./ui/platform/resize/VolumeBasePanelType.ts";
 export { ScaledType } from "./ui/platform/ScaledType.ts";
 export { SpatialSoundEffect } from "./ui/platform/SpatialSoundEffect.ts";
 export { ViewPoint } from "./ui/platform/ViewPoint.ts";
