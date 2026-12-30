@@ -31,6 +31,10 @@ test.each([
     `${kotlin}/ui/foundation/content/ViewPointFunctions.kt`,
   ],
   [
+    "src/ui/design/tokens/MotionTokens.ts",
+    `${kotlin}/ui/design/tokens/MotionTokensFunctions.kt`,
+  ],
+  [
     "src/ui/foundation/geometry/Rotation3D.ts",
     `${kotlin}/ui/foundation/geometry/Rotation3DFunctions.kt`,
   ],

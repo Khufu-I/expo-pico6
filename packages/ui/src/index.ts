@@ -1,6 +1,7 @@
 export type { ModifierConfig } from "@expo/ui/jetpack-compose/modifiers";
 export { CubicBezierEasing } from "./animation/core/CubicBezierEasing.ts";
 export { Easing } from "./animation/core/Easing.ts";
+export type { SpringSpec } from "./animation/core/SpringSpec.ts";
 export { SpaceState } from "./core/container/SpaceState.ts";
 export type { SpatialContainerState } from "./core/container/SpatialContainerState.ts";
 export { SpatialContainerStateEvent } from "./core/container/SpatialContainerStateEvent.ts";
@@ -29,6 +30,8 @@ export {
   type StereoImageProps,
 } from "./ui/design/stereoImage/StereoImage.tsx";
 export { TextureLayout } from "./ui/design/stereoImage/TextureLayout.ts";
+export { MotionTokens } from "./ui/design/tokens/MotionTokens.ts";
+export { SpringEasingArgs } from "./ui/design/tokens/SpringEasingArgs.ts";
 export { HorizontalPlacement } from "./ui/design/windows/popup/HorizontalPlacement.ts";
 export { VerticalPlacement } from "./ui/design/windows/popup/VerticalPlacement.ts";
 export {
