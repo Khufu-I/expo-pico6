@@ -388,9 +388,9 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.core.ecs.light`
 
-| Feature / API                                                              | Status          | Difficulty | Human Review | Notes                                     |
-| -------------------------------------------------------------------------- | --------------- | ---------- | ------------ | ----------------------------------------- |
-| `ShadowClippingPlaneType`, `ShadowFaceCullingMode`, `ShadowProjectionType` | **Outstanding** | Low        | —            | Enums used by lighting/shadow components. |
+| Feature / API                                                              | Status          | Difficulty | Human Review | Notes                                                        |
+| -------------------------------------------------------------------------- | --------------- | ---------- | ------------ | ------------------------------------------------------------ |
+| `ShadowClippingPlaneType`, `ShadowFaceCullingMode`, `ShadowProjectionType` | **Implemented** | Low        | —            | [`src/core/ecs/light/`](../packages/ui/src/core/ecs/light/). |
 
 ### `com.pico.spatial.core.ecs.particle`
 
