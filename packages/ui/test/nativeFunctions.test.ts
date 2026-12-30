@@ -23,6 +23,10 @@ test.each([
   ],
   ["src/core/unit/Size.ts", `${kotlin}/core/unit/SizeFunctions.kt`],
   [
+    "src/ui/design/calendar/formatWithSkeleton.ts",
+    `${kotlin}/ui/design/calendar/CalendarFunctions.kt`,
+  ],
+  [
     "src/ui/platform/ViewPoint.ts",
     `${kotlin}/ui/foundation/content/ViewPointFunctions.kt`,
   ],

@@ -20,6 +20,7 @@ export { Quat } from "./core/math/Quat.ts";
 export { SpatialBuild } from "./core/platform/SpatialBuild.ts";
 export { Size } from "./core/unit/Size.ts";
 export { type ClosedFloatingPointRange, rangeTo } from "./ranges/rangeTo.ts";
+export { formatWithSkeleton } from "./ui/design/calendar/formatWithSkeleton.ts";
 export { DeviceCrop } from "./ui/design/stereoImage/DeviceCrop.ts";
 export {
   StereoImage,

@@ -239,9 +239,9 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.design.calendar`
 
-| Feature / API        | Status          | Difficulty | Human Review | Notes                                                                   |
-| -------------------- | --------------- | ---------- | ------------ | ----------------------------------------------------------------------- |
-| `formatWithSkeleton` | **Outstanding** | Low        | —            | Simple formatting helper; JS `Intl.DateTimeFormat` may already suffice. |
+| Feature / API        | Status          | Difficulty | Human Review | Notes                                                                |
+| -------------------- | --------------- | ---------- | ------------ | -------------------------------------------------------------------- |
+| `formatWithSkeleton` | **Implemented** | Low        | —            | [`src/ui/design/calendar/`](../packages/ui/src/ui/design/calendar/). |
 
 ### `com.pico.spatial.ui.design.menu`
 
