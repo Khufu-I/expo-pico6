@@ -76,6 +76,14 @@ export { AugmentContentAlignment } from "./ui/foundation/window/AugmentContentAl
 export { WindowSizeBehaviors } from "./ui/foundation/window/WindowSizeBehaviors.ts";
 export { HandController } from "./ui/platform/HandController.ts";
 export { HandControllerHapticType } from "./ui/platform/HandControllerHapticType.ts";
+export { LengthUnit } from "./ui/platform/LengthUnit.ts";
+export {
+  Centimeter2Meter,
+  centimeters2Meters,
+  convertFromMeters,
+  convertToMeters,
+  meters2Centimeters,
+} from "./ui/platform/lengthConversions.ts";
 export { Material } from "./ui/platform/Material.ts";
 export { MaterialHighlight } from "./ui/platform/MaterialHighlight.ts";
 export { CaptionBarType } from "./ui/platform/resize/CaptionBarType.ts";

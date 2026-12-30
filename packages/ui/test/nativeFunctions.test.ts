@@ -26,6 +26,10 @@ test.each([
     "src/ui/foundation/geometry/Rotation3D.ts",
     `${kotlin}/ui/foundation/geometry/Rotation3DFunctions.kt`,
   ],
+  [
+    "src/ui/platform/lengthConversions.ts",
+    `${kotlin}/ui/platform/LengthConversionFunctions.kt`,
+  ],
 ])("%s calls exactly the functions Kotlin defines", async (ts, kt) => {
   const called = await findNames(
     ts,

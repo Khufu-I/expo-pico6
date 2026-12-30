@@ -156,6 +156,7 @@ const [model, setModel] = useState<LoadedModel>();
 | `{ ...offset, z: 1 }`                                                             | `offset.copy(z = 1)`                                 | Values are plain objects, which spread already copies                                                                                 |
 | `TabBar.Item`                                                                     | `TabBarScope.item`                                   | React components have capitalized names                                                                                               |
 | String or number as `TabBar.Item` content                                         | `Text`, `NumberBadge`                                | PICO's own components aren't wrapped. Elements are shown as they are                                                                  |
+| `convertToMeters(value, LengthUnit.Centimeters)`                                  | `value.convertToMeters(LengthUnit.Centimeters)`      | Extending `Number.prototype` would affect the whole app. The other conversions work the same way                                      |
 | `Quat` has only its values and `identity`                                         | Also operators, interpolation and conversions        | Only needed to convert to and from `Rotation3D`                                                                                       |
 
 ## Layout
