@@ -218,7 +218,7 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 | Feature / API                                    | Status          | Difficulty | Human Review  | Notes                                                                        |
 | ------------------------------------------------ | --------------- | ---------- | ------------- | ---------------------------------------------------------------------------- |
-| `AugmentContentAlignment`, `WindowSizeBehaviors` | **Outstanding** | Low        | —             | Value types / enums.                                                         |
+| `AugmentContentAlignment`, `WindowSizeBehaviors` | **Implemented** | Low        | —             | [`src/ui/foundation/window/`](../packages/ui/src/ui/foundation/window/).     |
 | `Augment`, `WindowParamsModifier`                | **Outstanding** | High       | ⚠️ HR-2, HR-4 | Window-attached ornament/augment composable and window-level param modifier. |
 
 ---
