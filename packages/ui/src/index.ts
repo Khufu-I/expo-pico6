@@ -3,6 +3,12 @@ export type { AnimationPlaybackController } from "./core/ecs/animation/Animation
 export { AnimationPlayConfig } from "./core/ecs/animation/AnimationPlayConfig.ts";
 export { AnimationTransitionMode } from "./core/ecs/animation/AnimationTransitionMode.ts";
 export type { AnimationResource } from "./core/ecs/resource/AnimationResource.ts";
+export { CypressMediaPlayerErrorCode } from "./core/ecs/video/CypressMediaPlayerErrorCode.ts";
+export { DisplayMode } from "./core/ecs/video/DisplayMode.ts";
+export { TextureUsageFlag } from "./core/ecs/video/TextureUsageFlag.ts";
+export { VideoBlurConfig } from "./core/ecs/video/VideoBlurConfig.ts";
+export { VideoDimensionMode } from "./core/ecs/video/VideoDimensionMode.ts";
+export { VideoTextureSampleMode } from "./core/ecs/video/VideoTextureSampleMode.ts";
 export { Quat } from "./core/math/Quat.ts";
 export { DeviceCrop } from "./ui/design/stereoImage/DeviceCrop.ts";
 export {
