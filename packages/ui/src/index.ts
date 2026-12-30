@@ -62,6 +62,8 @@ export { Rotation3D } from "./ui/foundation/geometry/Rotation3D.ts";
 export { RotationAxis3D } from "./ui/foundation/geometry/RotationAxis3D.ts";
 export { offset } from "./ui/foundation/layout/offset.ts";
 export { backgroundMaterial } from "./ui/foundation/material/backgroundMaterial.ts";
+export { AugmentContentAlignment } from "./ui/foundation/window/AugmentContentAlignment.ts";
+export { WindowSizeBehaviors } from "./ui/foundation/window/WindowSizeBehaviors.ts";
 export { HandController } from "./ui/platform/HandController.ts";
 export { Material } from "./ui/platform/Material.ts";
 export { MaterialHighlight } from "./ui/platform/MaterialHighlight.ts";
