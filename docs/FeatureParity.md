@@ -44,19 +44,20 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 | **HR-10** | **Streaming Sensors, `Flow`, & Package Split**  | `sense` and `tracking` expose Kotlin `Flow`s and 90Hz pose data (HMD, 26 hand joints × 2, eye gaze, body joints, controllers, spatial meshes) plus Android runtime permissions. Decide on event/hook/polling bridge rules (throttling or TypedArray/JSI) and whether `core`, `sense`, `tracking`, and `ml` belong in `@expo-pico6/ui` or separate `@expo-pico6/*` workspace packages. |
 | **HR-11** | **Binary Buffers, Media Surfaces, & SpatialML** | `RawMeshBufferWriter`, `SurfaceRenderTexture`, `CypressMediaPlayer`, and `SpatialML` (`securemr`/`readback` `Tensor`s and `PipelineArithmeticScope` DSL) require zero-copy `ArrayBuffer`/`TypedArray` transfer, Android `Surface` interop, and graph-builder conventions.                                                                                                             |
 
-## Module Overview (BOM `6.3.4`)
+## Module Overview (BOM `6.3.4` — latest)
 
-| Spatial SDK Artifact                     | In `build.gradle`?    | Packages | Implemented / Partial        | Target `expo-pico6` Package(s)   |
-| ---------------------------------------- | --------------------- | -------- | ---------------------------- | -------------------------------- |
-| `com.pico.spatial.ui:platform`           | Yes (`runtime`, `ui`) | 6        | 4 / 0 (of 6 pkgs: 2 touched) | `ui`, `runtime`                  |
-| `com.pico.spatial.ui:foundation`         | Yes (`runtime`, `ui`) | 15       | 15 / 3                       | `ui`, `runtime`                  |
-| `com.pico.spatial.ui:design`             | Yes (`runtime`, `ui`) | 9        | 11 / 2                       | `ui`                             |
-| `com.pico.spatial.foundation:foundation` | Transitive            | 6        | 0 / 1 (`Quat`)               | `ui` (or new `core` pkg — HR-10) |
-| `com.pico.spatial.core:core`             | Yes (`ui`)            | 17       | 2 / 2 (animation)            | `ui` (or new `core` pkg — HR-10) |
-| `com.pico.spatial.sense:sense`           | No                    | 5        | 0 / 0                        | TBD (`HR-10`)                    |
-| `com.pico.spatial.tracking:tracking`     | No                    | 7        | 0 / 0                        | TBD (`HR-10`)                    |
-| `com.pico.spatial.ml:securemr`           | No                    | 1        | 0 / 0                        | TBD (`HR-10`)                    |
-| `com.pico.spatial.ml:readback`           | No                    | 1        | 0 / 0                        | TBD (`HR-10`)                    |
+| Spatial SDK Artifact                     | In `build.gradle`?    | Packages | Symbols | Implemented / Partial | Target `expo-pico6` Package(s)   |
+| ---------------------------------------- | --------------------- | -------- | ------- | --------------------- | -------------------------------- |
+| `com.pico.spatial.ui:platform`           | Yes (`runtime`, `ui`) | 6        | 79      | 4 / 0                 | `ui`, `runtime`                  |
+| `com.pico.spatial.ui:foundation`         | Yes (`runtime`, `ui`) | 15       | 128     | 15 / 4                | `ui`, `runtime`                  |
+| `com.pico.spatial.ui:design`             | Yes (`runtime`, `ui`) | 9        | 193     | 13 / 2                | `ui`                             |
+| `com.pico.spatial.foundation:foundation` | Transitive            | 6        | 22      | 0 / 1                 | `ui` (or new `core` pkg — HR-10) |
+| `com.pico.spatial.core:core`             | Yes (`ui`)            | 17       | 243     | 2 / 2                 | `ui` (or new `core` pkg — HR-10) |
+| `com.pico.spatial.sense:sense`           | No                    | 5        | 16      | 0 / 0                 | TBD (`HR-10`)                    |
+| `com.pico.spatial.tracking:tracking`     | No                    | 7        | 39      | 0 / 0                 | TBD (`HR-10`)                    |
+| `com.pico.spatial.ml:securemr`           | No                    | 1        | 17      | 0 / 0                 | TBD (`HR-10`)                    |
+| `com.pico.spatial.ml:readback`           | No                    | 1        | 5       | 0 / 0                 | TBD (`HR-10`)                    |
+| **Total**                                | —                     | **67**   | **742** | **34 / 9**            | —                                |
 
 ---
 
@@ -69,7 +70,8 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 | `Material`                                                                                                                                                                                                                                   | **Implemented** | Low        | —             | [`src/ui/platform/Material.ts`](../packages/ui/src/ui/platform/Material.ts)                                          |
 | `MaterialHighlight`                                                                                                                                                                                                                          | **Implemented** | Low        | —             | [`src/ui/platform/MaterialHighlight.ts`](../packages/ui/src/ui/platform/MaterialHighlight.ts)                        |
 | `ViewPoint`                                                                                                                                                                                                                                  | **Implemented** | Low        | —             | [`src/ui/platform/ViewPoint.ts`](../packages/ui/src/ui/platform/ViewPoint.ts)                                        |
-| `LengthUnit`, `ScaledType`, `HandController`, `HandControllerHapticType`, `SpatialSoundEffect`                                                                                                                                               | **Outstanding** | Low        | —             | Enums / simple types; follow branded `as const` pattern.                                                             |
+| `LengthUnit`, `ScaledType`, `HandController`, `SpatialSoundEffect`                                                                                                                                                                           | **Outstanding** | Low        | —             | Branded `as const` enums.                                                                                            |
+| `HandControllerHapticType`                                                                                                                                                                                                                   | **Outstanding** | Low        | —             | Value class `(level, frequency, duration)` with companion presets and `coerceToValidRange()`.                        |
 | Unit conversions (`Centimeter2Meter`, `convertFromMeters`, `convertToMeters`, `centimeters2Meters`, `meters2Centimeters`)                                                                                                                    | **Outstanding** | Low        | —             | Pure constants/functions; `meters`/`centimeters`/`metersToDp`/`centimetersToDp` depend on `PhysicalLengthConverter`. |
 | `PhysicalLengthConverter`, `LocalPhysicalLengthConverter`, `ProvidePhysicalLengthConverter`, `toMeters`, `toCentimeters`                                                                                                                     | **Outstanding** | Medium     | ⚠️ HR-1       | Requires `CompositionLocal` / density-aware hook convention.                                                         |
 | Haptics (`ControllerHapticConfiguration`, `SpatialHandControllerHaptic`, `LocalHandControllerHaptic`, `LocalControllerHapticConfiguration`, `toHandController`)                                                                              | **Outstanding** | Medium     | ⚠️ HR-1       | Imperative haptic playback via CompositionLocal.                                                                     |
@@ -120,15 +122,14 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.content`
 
-| Feature / API                                                                                                                                 | Status          | Difficulty | Human Review  | Notes                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | ------------------------------------------------------------------------------------------------------------- |
-| `SpatialModelView`, `Model`, `LoadedModel`, `ModelLoadingState`, `Resizability`, `SpatialAnimationPlayer`                                     | **Implemented** | —          | —             | Exported in [`packages/ui/src/ui/foundation/content/`](../packages/ui/src/ui/foundation/content/).            |
-| `Source`                                                                                                                                      | **Partial**     | Medium     | —             | `Source.assets` / `Source.uri` implemented; `Source.bundle` omitted because `AssetBundle` is not wrapped yet. |
-| `ViewPoint.orientation`                                                                                                                       | **Outstanding** | Low        | —             | Extension property returning `Rotation3D`; can forward via native `Function`.                                 |
-| `SpatialModelScope`                                                                                                                           | **Partial**     | Low        | —             | Implicitly handled inside `SpatialModelView`; check if any additional scope methods exist to expose.          |
-| `SpatialView`, `SpatialViewAttachments`, `AttachmentPanelBuilder`, `AttachmentPanelStyle`, `attachmentPanelComponent`, `content`, `panelSize` | **Outstanding** | Very High  | ⚠️ HR-8       | Hosts an arbitrary ECS 3D scene (`initial`/`update`) with embedded Compose/RN `AttachmentPanel`s.             |
-| `Entity.loadFrom`, `PhysicallyBasedMaterial.setBaseColor`, `Color.toColor4`                                                                   | **Outstanding** | Medium     | ⚠️ HR-6, HR-8 | Depends on `Entity`/`PhysicallyBasedMaterial` (`core.ecs`) and Compose `Color` mapping.                       |
-| `SpatialAccessibilityActionsScope`, `setAccessibilityActions`, `clearAccessibilityActions`                                                    | **Outstanding** | Medium     | ⚠️ HR-8       | `@MainThread` accessibility actions on ECS `Entity` instances.                                                |
+| Feature / API                                                                                                                                 | Status          | Difficulty | Human Review  | Notes                                                                                                                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SpatialModelView`, `Model`, `SpatialModelScope`, `LoadedModel`, `ModelLoadingState`, `Resizability`, `SpatialAnimationPlayer`                | **Implemented** | —          | —             | Exported in [`packages/ui/src/ui/foundation/content/`](../packages/ui/src/ui/foundation/content/). `SpatialModelScope` only defines `Model`, handled implicitly. |
+| `Source`                                                                                                                                      | **Partial**     | Medium     | —             | `Source.assets` / `Source.uri` implemented; `Source.bundle` omitted because `AssetBundle` is not wrapped yet.                                                    |
+| `ViewPoint.orientation`                                                                                                                       | **Outstanding** | Low        | —             | Extension property returning `Rotation3D`; can forward via native `Function`.                                                                                    |
+| `SpatialView`, `SpatialViewAttachments`, `AttachmentPanelBuilder`, `AttachmentPanelStyle`, `attachmentPanelComponent`, `content`, `panelSize` | **Outstanding** | Very High  | ⚠️ HR-8       | Hosts an arbitrary ECS 3D scene (`initial`/`update`) with embedded Compose/RN `AttachmentPanel`s.                                                                |
+| `Entity.loadFrom`, `PhysicallyBasedMaterial.setBaseColor`, `Color.toColor4`                                                                   | **Outstanding** | Medium     | ⚠️ HR-6, HR-8 | Depends on `Entity`/`PhysicallyBasedMaterial` (`core.ecs`) and Compose `Color` mapping.                                                                          |
+| `SpatialAccessibilityActionsScope`, `setAccessibilityActions`, `clearAccessibilityActions`                                                    | **Outstanding** | Medium     | ⚠️ HR-8       | `@MainThread` accessibility actions on ECS `Entity` instances.                                                                                                   |
 
 ### `com.pico.spatial.ui.foundation.customscoll`
 
@@ -147,11 +148,11 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.effect3d`
 
-| Feature / API                                   | Status          | Difficulty | Human Review | Notes                                                                                                                                              |
-| ----------------------------------------------- | --------------- | ---------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rotate3D` (value overload)                     | **Implemented** | —          | —            | [`src/ui/foundation/effect3d/rotate3D.ts`](../packages/ui/src/ui/foundation/effect3d/rotate3D.ts). Check if `Rotation3D` overload should be added. |
-| `scale3D` (uniform & per-axis value overloads)  | **Implemented** | —          | —            | [`src/ui/foundation/effect3d/scale3D.ts`](../packages/ui/src/ui/foundation/effect3d/scale3D.ts).                                                   |
-| `rotate3D { ... }`, `scale3D { ... }` (lambdas) | **N/A**         | —          | —            | Explicitly unsupported in `ApiDesign.md` (modifiers cross the bridge as plain data).                                                               |
+| Feature / API                                   | Status          | Difficulty | Human Review | Notes                                                                                              |
+| ----------------------------------------------- | --------------- | ---------- | ------------ | -------------------------------------------------------------------------------------------------- |
+| `rotate3D` (value overload)                     | **Implemented** | —          | —            | [`src/ui/foundation/effect3d/rotate3D.ts`](../packages/ui/src/ui/foundation/effect3d/rotate3D.ts). |
+| `scale3D` (uniform & per-axis value overloads)  | **Implemented** | —          | —            | [`src/ui/foundation/effect3d/scale3D.ts`](../packages/ui/src/ui/foundation/effect3d/scale3D.ts).   |
+| `rotate3D { ... }`, `scale3D { ... }` (lambdas) | **N/A**         | —          | —            | Explicitly unsupported in `ApiDesign.md` (modifiers cross the bridge as plain data).               |
 
 ### `com.pico.spatial.ui.foundation.geometry`
 
@@ -171,9 +172,9 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.haptic`
 
-| Feature / API                       | Status          | Difficulty | Human Review | Notes                                                                |
-| ----------------------------------- | --------------- | ---------- | ------------ | -------------------------------------------------------------------- |
-| `Modifier.controllerHapticFeedback` | **Outstanding** | Low        | —            | Plain-data modifier once `HandControllerHapticType` enum is wrapped. |
+| Feature / API                       | Status          | Difficulty | Human Review | Notes                                                                                                                                                |
+| ----------------------------------- | --------------- | ---------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Modifier.controllerHapticFeedback` | **Outstanding** | Low        | —            | `type: HandControllerHapticType?` is plain data; optional `interactionSource: InteractionSource?` would need `HR-3`/`HR-6` or a documented omission. |
 
 ### `com.pico.spatial.ui.foundation.hover`
 
@@ -185,13 +186,13 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.layout`
 
-| Feature / API                                                                          | Status          | Difficulty | Human Review | Notes                                                                                                                |
-| -------------------------------------------------------------------------------------- | --------------- | ---------- | ------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `offset`                                                                               | **Partial**     | Low        | —            | Currently wraps `offset(z: Dp)` as `$type: "offsetZ"`. Missing `offset(x, y, z)` and `offset(DpOffset3D)` overloads. |
-| `DepthAlignment`, `IntSize3D`                                                          | **Outstanding** | Low        | —            | Value types / companion constants.                                                                                   |
-| `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`      | **Outstanding** | Low        | —            | Plain-data modifiers (`ModifierRegistry`), directly supported by `ApiDesign.md`.                                     |
-| `Box3D`, `Box3DScope`                                                                  | **Outstanding** | Medium     | —            | 3D layout container composable (`requireNativeView`) + `Box3DScope` child modifiers.                                 |
-| `layout3D`, `zOffset { ... }`, `LayoutCoordinates.depth`, `LayoutCoordinates.sizeIn3D` | **Outstanding** | High       | ⚠️ HR-4      | Lambda-based measure/offset modifiers and Compose `LayoutCoordinates` reads cannot cross bridge directly.            |
+| Feature / API                                                                          | Status          | Difficulty | Human Review | Notes                                                                                                                                         |
+| -------------------------------------------------------------------------------------- | --------------- | ---------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `offset`                                                                               | **Implemented** | —          | —            | [`src/ui/foundation/layout/offset.ts`](../packages/ui/src/ui/foundation/layout/offset.ts). SDK `6.3.4` only defines `Modifier.offset(z: Dp)`. |
+| `DepthAlignment`, `IntSize3D`                                                          | **Outstanding** | Low        | —            | Value types / companion constants.                                                                                                            |
+| `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`      | **Outstanding** | Low        | —            | Plain-data modifiers (`ModifierRegistry`), directly supported by `ApiDesign.md` (`padding3D` has 1-, 3-, and 6-arg `Dp` overloads).           |
+| `Box3D`, `Box3DScope`                                                                  | **Outstanding** | Medium     | —            | 3D layout container composable (`requireNativeView`); `Box3DScope` adds `matchParentSize()` and `align(Alignment)`.                           |
+| `layout3D`, `zOffset { ... }`, `LayoutCoordinates.depth`, `LayoutCoordinates.sizeIn3D` | **Outstanding** | High       | ⚠️ HR-4      | Lambda-based measure/offset modifiers and Compose `LayoutCoordinates` reads cannot cross bridge directly.                                     |
 
 ### `com.pico.spatial.ui.foundation.material`
 
@@ -207,10 +208,10 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.vibrant`
 
-| Feature / API                                                                                                                | Status          | Difficulty | Human Review  | Notes                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | ---------------------------------------------------------------------------- |
-| `Vibrant`, `vibrantEffect`                                                                                                   | **Outstanding** | Low        | ⚠️ HR-6       | Modifier + value type; check whether `vibrantEffect` takes plain primitives. |
-| `withVibrant`, `obtainVibrant`, `containsVibrant`, `takeOrElse`, `animateColorVibrantAsState`, `observeCurrentVibrantEffect` | **Outstanding** | Medium     | ⚠️ HR-1, HR-6 | Extensions on Compose `Color` and reactive `@Composable` state helpers.      |
+| Feature / API                                                                                                                | Status          | Difficulty | Human Review  | Notes                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | -------------------------------------------------------------------------------- |
+| `Vibrant`, `vibrantEffect`                                                                                                   | **Outstanding** | Low        | —             | `Vibrant` is a 9-value enum and `Modifier.vibrantEffect(Vibrant)` is plain data. |
+| `withVibrant`, `obtainVibrant`, `containsVibrant`, `takeOrElse`, `animateColorVibrantAsState`, `observeCurrentVibrantEffect` | **Outstanding** | Medium     | ⚠️ HR-1, HR-6 | Extensions on Compose `Color` and reactive `@Composable` state helpers.          |
 
 ### `com.pico.spatial.ui.foundation.window`
 
@@ -252,9 +253,10 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.design.stereoImage`
 
-| Feature / API                                | Status          | Difficulty | Human Review | Notes                                                                                                                                                                          |
-| -------------------------------------------- | --------------- | ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `StereoImage`, `DeviceCrop`, `TextureLayout` | **Implemented** | —          | —            | [`packages/ui/src/ui/design/stereoImage/`](../packages/ui/src/ui/design/stereoImage/). Documented diff: `assetUri` accepts `file://` instead of `ImageBitmap`, plus `onError`. |
+| Feature / API                 | Status          | Difficulty | Human Review | Notes                                                                                                                                                                                                                    |
+| ----------------------------- | --------------- | ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `DeviceCrop`, `TextureLayout` | **Implemented** | —          | —            | [`packages/ui/src/ui/design/stereoImage/`](../packages/ui/src/ui/design/stereoImage/).                                                                                                                                   |
+| `StereoImage`                 | **Partial**     | —          | —            | [`src/ui/design/stereoImage/StereoImage.tsx`](../packages/ui/src/ui/design/stereoImage/StereoImage.tsx). `assetUri` overloads implemented (with `file://` + `onError`); `ImageBitmap` overloads omitted per `README.md`. |
 
 ### `com.pico.spatial.ui.design.text`
 
@@ -301,11 +303,11 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.core.platform`
 
-| Feature / API  | Status          | Difficulty | Human Review | Notes                                               |
-| -------------- | --------------- | ---------- | ------------ | --------------------------------------------------- |
-| `SpatialBuild` | **Outstanding** | Low        | —            | Static SDK/OS build constants; trivial sync export. |
+| Feature / API  | Status          | Difficulty | Human Review | Notes                                                                               |
+| -------------- | --------------- | ---------- | ------------ | ----------------------------------------------------------------------------------- |
+| `SpatialBuild` | **Outstanding** | Low        | —            | `SpatialBuild.isSpatialPlatform(): Boolean` runtime check; trivial sync `Function`. |
 
-### `com.pico.spatial.core.annotation`, `com.pico.spatial.foundation.annotation`, `com.pico.spatial.core.json.*`
+### `com.pico.spatial.core.annotation`, `com.pico.spatial.foundation.annotation`, `com.pico.spatial.core.json.annotations`, `com.pico.spatial.core.json.api`
 
 | Feature / API                                                                         | Status  | Difficulty | Human Review | Notes                                                             |
 | ------------------------------------------------------------------------------------- | ------- | ---------- | ------------ | ----------------------------------------------------------------- |
@@ -549,17 +551,17 @@ These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/
 
 1. **3D Layout Modifiers & Container (`com.pico.spatial.ui.foundation.layout`)**
    - `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`, `DepthAlignment`, `IntSize3D` (**Low**)
-   - `offset(x, y, z)` and `offset(DpOffset3D)` overloads on `offset` (**Low**)
    - `Box3D` and `Box3DScope` (**Medium**)
 2. **3D Geometry Value Types (`com.pico.spatial.ui.foundation.geometry`)**
    - `AxisRanges`, `IntOffset3D`, `Scale3D` (**Low**)
 3. **Standalone Plain-Data Modifiers (`ui:foundation`)**
-   - `Modifier.controllerHapticFeedback` + `HandControllerHapticType` (`ui.foundation.haptic` / `ui.platform`) (**Low**)
+   - `Modifier.vibrantEffect` + `Vibrant` (`ui.foundation.vibrant`) (**Low**)
+   - `Modifier.controllerHapticFeedback` (without `interactionSource`) + `HandControllerHapticType` (`ui.foundation.haptic` / `ui.platform`) (**Low**)
    - `Modifier.disableSpatialHoverEffect` (`ui.foundation.hover`) (**Low**)
    - `Modifier.enableSpatialHittestProvider` (`ui.foundation.spatialhittest`) (**Low**)
 4. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `SpatialPopupDefaults`, `TabBarDefaults` (**Low**)
    - `ViewPoint.orientation` (**Low**)
-   - `SpatialBuild` (`com.pico.spatial.core.platform`) (**Low**)
+   - `SpatialBuild.isSpatialPlatform()` (`com.pico.spatial.core.platform`) (**Low**)
    - `MotionTokens`, `SpringEasingArgs` (`com.pico.spatial.ui.design.tokens`) (**Low**)
    - `LengthUnit`, `convertFromMeters`, `convertToMeters`, `Centimeter2Meter` (`com.pico.spatial.ui.platform`) (**Low**)
