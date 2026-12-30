@@ -8,6 +8,7 @@ import expo.modules.pico6.core.platform.spatialBuildFunctions
 import expo.modules.pico6.core.unit.sizeFunctions
 import expo.modules.pico6.ui.design.calendar.calendarFunctions
 import expo.modules.pico6.ui.design.stereoImage.stereoImageView
+import expo.modules.pico6.ui.design.tokens.motionTokensFunctions
 import expo.modules.pico6.ui.design.windows.spatialPopupView
 import expo.modules.pico6.ui.design.windows.subwindowView
 import expo.modules.pico6.ui.design.windows.tabBarView
@@ -89,6 +90,7 @@ class ExpoPico6Module : Module() {
     spatialBuildFunctions()
     sizeFunctions()
     colorScaleFunctions()
+    motionTokensFunctions()
     cubicBezierFunctions()
     rotation3DFunctions()
     offset3DFunctions()

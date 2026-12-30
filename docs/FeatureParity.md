@@ -264,9 +264,9 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.design.tokens`
 
-| Feature / API                                  | Status          | Difficulty | Human Review | Notes                                                             |
-| ---------------------------------------------- | --------------- | ---------- | ------------ | ----------------------------------------------------------------- |
-| `MotionTokens`, `SpringEasingArgs`, `toSpring` | **Outstanding** | Low        | —            | Motion token constants; useful once animations/hover are wrapped. |
+| Feature / API                                  | Status          | Difficulty | Human Review | Notes                                                            |
+| ---------------------------------------------- | --------------- | ---------- | ------------ | ---------------------------------------------------------------- |
+| `MotionTokens`, `SpringEasingArgs`, `toSpring` | **Implemented** | Low        | —            | [`src/ui/design/tokens/`](../packages/ui/src/ui/design/tokens/). |
 
 ### `com.pico.spatial.ui.design.windows`
 
@@ -552,4 +552,3 @@ These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/
    - `Box3D` and `Box3DScope` (**Medium**)
 2. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `TabBarDefaults` (**Low**)
-   - `MotionTokens`, `SpringEasingArgs` (`com.pico.spatial.ui.design.tokens`) (**Low**)
