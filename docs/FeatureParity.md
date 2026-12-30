@@ -437,9 +437,9 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.core.unit`
 
-| Feature / API | Status          | Difficulty | Human Review | Notes                       |
-| ------------- | --------------- | ---------- | ------------ | --------------------------- |
-| `Size`        | **Outstanding** | Low        | —            | Simple 3D size value class. |
+| Feature / API | Status          | Difficulty | Human Review | Notes                                                            |
+| ------------- | --------------- | ---------- | ------------ | ---------------------------------------------------------------- |
+| `Size`        | **Implemented** | Low        | —            | [`src/core/unit/Size.ts`](../packages/ui/src/core/unit/Size.ts). |
 
 ---
 
