@@ -38,6 +38,7 @@ import expo.modules.pico6.ui.foundation.material.BACKGROUND_MATERIAL_MODIFIER
 import expo.modules.pico6.ui.foundation.material.registerBackgroundMaterialModifier
 import expo.modules.pico6.ui.foundation.vibrant.VIBRANT_EFFECT_MODIFIER
 import expo.modules.pico6.ui.foundation.vibrant.registerVibrantEffectModifier
+import expo.modules.pico6.ui.geometry.offset3DFunctions
 import expo.modules.pico6.ui.platform.containers.colorScaleFunctions
 import expo.modules.pico6.ui.platform.lengthConversionFunctions
 import expo.modules.ui.ModifierRegistry
@@ -88,6 +89,7 @@ class ExpoPico6Module : Module() {
     sizeFunctions()
     colorScaleFunctions()
     rotation3DFunctions()
+    offset3DFunctions()
     lengthConversionFunctions()
 
     spatialModelView(pendingModels)
