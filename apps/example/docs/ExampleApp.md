@@ -14,7 +14,7 @@ Replace the collection tabs and card grid with a persistent [SideNavigation](htt
 
 Search across titles, categories, hints and API names. Typing `DeviceCrop` should narrow the list to Stereo images while the current preview keeps running. Preserve the query and scroll position when opening a result. Offer **Clear search** when nothing matches.
 
-Start with the [registered samples](../src/gallery/registry.ts). Each row describes the intended experience, including proposed extensions.
+Each row describes the intended experience, including proposed extensions.
 
 | Collection  | Sample               | Try in the preview                                   | Adjust in Properties                      |
 | ----------- | -------------------- | ---------------------------------------------------- | ----------------------------------------- |
