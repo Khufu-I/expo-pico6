@@ -8,6 +8,7 @@ export { AnimationPlayConfig } from "./core/ecs/animation/AnimationPlayConfig.ts
 export { AnimationTransitionMode } from "./core/ecs/animation/AnimationTransitionMode.ts";
 export type { AnimationResource } from "./core/ecs/resource/AnimationResource.ts";
 export { Quat } from "./core/math/Quat.ts";
+export { Size } from "./core/unit/Size.ts";
 export { DeviceCrop } from "./ui/design/stereoImage/DeviceCrop.ts";
 export {
   StereoImage,

@@ -17,6 +17,7 @@ async function findNames(path: string, pattern: RegExp) {
 // The names are strings, so neither compiler can catch a mismatch.
 test.each([
   ["src/core/math/Quat.ts", `${kotlin}/core/math/QuatFunctions.kt`],
+  ["src/core/unit/Size.ts", `${kotlin}/core/unit/SizeFunctions.kt`],
   [
     "src/ui/foundation/geometry/Rotation3D.ts",
     `${kotlin}/ui/foundation/geometry/Rotation3DFunctions.kt`,
