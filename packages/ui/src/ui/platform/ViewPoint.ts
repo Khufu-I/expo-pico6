@@ -1,10 +1,38 @@
-export type ViewPoint = string & { readonly __brand: "ViewPoint" };
+import { requireNativeModule } from "expo";
+
+import { MODULE } from "../../internal/native.ts";
+import {
+  type Rotation3D,
+  toRotation,
+} from "../foundation/geometry/Rotation3D.ts";
+
+type NativeViewPoint = {
+  "ViewPoint.orientation"(viewPoint: ViewPoint): Rotation3D;
+};
+
+export type ViewPoint = {
+  readonly name: string;
+  /** Kotlin's `viewPoint.orientation`: the rotation that turns a volume towards the viewer. */
+  readonly orientation: Rotation3D;
+  readonly __brand: "ViewPoint";
+};
+
+const native = requireNativeModule<NativeViewPoint>(MODULE);
+
+const makeViewPoint = (name: string): ViewPoint =>
+  Object.freeze(
+    Object.defineProperty({ name } as ViewPoint, "orientation", {
+      get() {
+        return toRotation(native["ViewPoint.orientation"](this));
+      },
+    }),
+  );
 
 const viewPoints = {
-  Front: "Front" as ViewPoint,
-  Right: "Right" as ViewPoint,
-  Back: "Back" as ViewPoint,
-  Left: "Left" as ViewPoint,
+  Front: makeViewPoint("Front"),
+  Right: makeViewPoint("Right"),
+  Back: makeViewPoint("Back"),
+  Left: makeViewPoint("Left"),
 } as const;
 
 export const ViewPoint = {

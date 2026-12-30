@@ -1,4 +1,4 @@
-import { expect, test } from "@jest/globals";
+import { expect, jest, test } from "@jest/globals";
 
 import { TextureLayout } from "../src/ui/design/stereoImage/TextureLayout.ts";
 import { HorizontalPlacement } from "../src/ui/design/windows/popup/HorizontalPlacement.ts";
@@ -8,10 +8,23 @@ import { ToolbarDefaults } from "../src/ui/design/windows/ToolbarDefaults.ts";
 import { Source } from "../src/ui/foundation/content/Source.ts";
 import { ViewPoint } from "../src/ui/platform/ViewPoint.ts";
 
+jest.mock("expo", () => ({ requireNativeModule: () => ({}) }));
+
 test("enum values serialize as their PICO names", () => {
   expect(TextureLayout.None).toBe("None");
-  expect(ViewPoint.FrontOnly).toStrictEqual(["Front"]);
-  expect(ViewPoint.All).toStrictEqual(["Front", "Right", "Back", "Left"]);
+  expect(ViewPoint.FrontOnly).toStrictEqual([ViewPoint.Front]);
+  expect(ViewPoint.All).toStrictEqual([
+    ViewPoint.Front,
+    ViewPoint.Right,
+    ViewPoint.Back,
+    ViewPoint.Left,
+  ]);
+  expect(ViewPoint.All.map((vp) => vp.name)).toStrictEqual([
+    "Front",
+    "Right",
+    "Back",
+    "Left",
+  ]);
 });
 
 test("Source builds the URIs the native module expects", () => {

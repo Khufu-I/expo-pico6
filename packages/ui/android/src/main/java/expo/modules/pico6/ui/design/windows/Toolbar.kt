@@ -9,7 +9,7 @@ import expo.modules.kotlin.views.ComposeProps
 import expo.modules.kotlin.views.FunctionalComposableScope
 import expo.modules.kotlin.views.OptimizedComposeProps
 import expo.modules.pico6.ui.SlotContent
-import expo.modules.pico6.ui.platform.ViewPointName
+import expo.modules.pico6.ui.platform.ViewPointRecord
 import expo.modules.pico6.ui.platform.toViewPoints
 import expo.modules.ui.ExpoUIView
 import expo.modules.ui.UIComposableScope
@@ -18,7 +18,7 @@ import expo.modules.ui.isSlotView
 @OptimizedComposeProps
 data class ToolbarProps(
   val cornerSize: Float = 32f,
-  val followViewpoints: List<ViewPointName>? = null,
+  val followViewpoints: List<ViewPointRecord>? = null,
   val focusable: Boolean = true,
   val contentConfiguration: ToolbarSegmentConfigurationRecord? = null,
   val supportingConfiguration: ToolbarSegmentConfigurationRecord? = null,

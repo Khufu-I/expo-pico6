@@ -15,6 +15,7 @@ import expo.modules.pico6.ui.foundation.content.PendingModels
 import expo.modules.pico6.ui.foundation.content.loadedModelClass
 import expo.modules.pico6.ui.foundation.content.modelView
 import expo.modules.pico6.ui.foundation.content.spatialModelView
+import expo.modules.pico6.ui.foundation.content.viewPointFunctions
 import expo.modules.pico6.ui.foundation.effect3d.ROTATE_3D_MODIFIER
 import expo.modules.pico6.ui.foundation.effect3d.SCALE_3D_MODIFIER
 import expo.modules.pico6.ui.foundation.effect3d.registerRotate3DModifier
@@ -78,6 +79,7 @@ class ExpoPico6Module : Module() {
     loadedModelClass(pendingModels) { appContext.mainQueue }
     animationPlaybackControllerClass { appContext.mainQueue }
 
+    viewPointFunctions()
     quatFunctions()
     spatialBuildFunctions()
     sizeFunctions()

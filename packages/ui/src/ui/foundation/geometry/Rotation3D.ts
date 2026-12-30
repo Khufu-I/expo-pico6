@@ -54,7 +54,7 @@ const makeRotation = (
   );
 
 /** Native results are plain data, so their methods have to be added back. */
-const toRotation = ({ degree, axis, pivot }: Rotation3D): Rotation3D =>
+export const toRotation = ({ degree, axis, pivot }: Rotation3D): Rotation3D =>
   makeRotation(degree, axis, pivot);
 
 export const Rotation3D = Object.assign(makeRotation, {

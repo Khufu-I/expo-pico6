@@ -9,7 +9,7 @@ import expo.modules.kotlin.views.OptimizedComposeProps
 import expo.modules.pico6.ui.foundation.geometry.Rotate3DRecord
 import expo.modules.pico6.ui.foundation.geometry.Vector3Record
 import expo.modules.pico6.ui.foundation.geometry.toDpOffset3D
-import expo.modules.pico6.ui.platform.ViewPointName
+import expo.modules.pico6.ui.platform.ViewPointRecord
 import expo.modules.pico6.ui.platform.toViewPoints
 import expo.modules.ui.ExpoUIView
 import expo.modules.ui.UIComposableScope
@@ -17,7 +17,7 @@ import expo.modules.ui.UIComposableScope
 @OptimizedComposeProps
 data class SubwindowProps(
   val rotation3D: Rotate3DRecord? = null,
-  val followViewpoints: List<ViewPointName>? = null,
+  val followViewpoints: List<ViewPointRecord>? = null,
   val placement: SubwindowPlacementName = SubwindowPlacementName.DEFAULT,
   val offset: Vector3Record? = null,
   val focusable: Boolean = true
