@@ -7,7 +7,7 @@
 1. **Match PICO names, order, and defaults.** Function names, component names, parameter names, parameter order, and default values should match the PICO Spatial SDK version pinned in [`android/build.gradle`](../android/build.gradle).
 2. **Use function parameters for modifiers.** Mirror PICO's Kotlin modifier signatures with positional parameters instead of wrapping arguments in a custom options object.
 3. **Use named types instead of raw strings.** Whenever PICO defines an enum, sealed class, or class with companion constants, export a matching named type and value in TypeScript rather than accepting plain string literals. Enums and value classes use different patterns, see [Named Types Pattern](#named-types-pattern).
-4. **Cover the full enum surface.** Include every value defined by the pinned PICO SDK version (for example `Material.None`, not just the blurred styles).
+4. **Cover the full enum surface.** Include every non-experimental value defined by the pinned PICO SDK version (for example `Material.None`, not just the blurred styles).
 5. **Forward to Kotlin.** TypeScript only holds values and calls the PICO API. Anything PICO computes, such as `Rotation3D.rotateBy`, is a call into the native module, so results always match the SDK. See [Member Functions](#member-functions).
 6. **Keep values cheap to send.** Send each value in the simplest form Kotlin can use directly, usually a single number, string or boolean. See [Bridge Values](#bridge-values).
 7. **Document every intentional deviation.** Only diverge where Expo or `@expo/ui` forces it, and record it in [`README.md`](../README.md).
