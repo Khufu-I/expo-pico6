@@ -34,6 +34,7 @@ test.each([
     "src/ui/foundation/geometry/Rotation3D.ts",
     `${kotlin}/ui/foundation/geometry/Rotation3DFunctions.kt`,
   ],
+  ["src/ui/geometry/Offset3D.ts", `${kotlin}/ui/geometry/Offset3DFunctions.kt`],
   [
     "src/ui/platform/containers/ColorScale.ts",
     `${kotlin}/ui/platform/containers/ColorScaleFunctions.kt`,
