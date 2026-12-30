@@ -61,6 +61,11 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 | Modifier              | Purpose                                                       |
 | --------------------- | ------------------------------------------------------------- |
 | `offset`              | Moves content along Z, in dp. Positive is towards the viewer. |
+| `depth`, `depthIn`    | Sets or limits the depth, within what the parent allows       |
+| `requiredDepth`       | Sets the depth, whatever the parent allows                    |
+| `requiredDepthIn`     | Limits the depth, whatever the parent allows                  |
+| `padding3D`           | Padding on all sides, including back and front                |
+| `alignDepth`          | Aligns content along Z within a deeper parent                 |
 | `backgroundMaterial`  | Frosted glass behind the content                              |
 | `vibrantEffect`       | Blends the content with what is behind it                     |
 | `rotate3D`, `scale3D` | 3D transforms around a pivot                                  |

@@ -24,8 +24,14 @@ import expo.modules.pico6.ui.foundation.haptic.CONTROLLER_HAPTIC_FEEDBACK_MODIFI
 import expo.modules.pico6.ui.foundation.haptic.registerControllerHapticFeedbackModifier
 import expo.modules.pico6.ui.foundation.hover.DISABLE_SPATIAL_HOVER_EFFECT_MODIFIER
 import expo.modules.pico6.ui.foundation.hover.registerDisableSpatialHoverEffectModifier
+import expo.modules.pico6.ui.foundation.layout.ALIGN_DEPTH_MODIFIER
+import expo.modules.pico6.ui.foundation.layout.DEPTH_MODIFIERS
 import expo.modules.pico6.ui.foundation.layout.OFFSET_Z_MODIFIER
+import expo.modules.pico6.ui.foundation.layout.PADDING_3D_MODIFIER
+import expo.modules.pico6.ui.foundation.layout.registerAlignDepthModifier
+import expo.modules.pico6.ui.foundation.layout.registerDepthModifiers
 import expo.modules.pico6.ui.foundation.layout.registerOffsetModifier
+import expo.modules.pico6.ui.foundation.layout.registerPadding3DModifier
 import expo.modules.pico6.ui.foundation.material.BACKGROUND_MATERIAL_MODIFIER
 import expo.modules.pico6.ui.foundation.material.registerBackgroundMaterialModifier
 import expo.modules.pico6.ui.foundation.vibrant.VIBRANT_EFFECT_MODIFIER
@@ -35,6 +41,9 @@ import expo.modules.ui.ModifierRegistry
 
 private val MODIFIERS = listOf(
   OFFSET_Z_MODIFIER,
+  *DEPTH_MODIFIERS.toTypedArray(),
+  PADDING_3D_MODIFIER,
+  ALIGN_DEPTH_MODIFIER,
   BACKGROUND_MATERIAL_MODIFIER,
   VIBRANT_EFFECT_MODIFIER,
   CONTROLLER_HAPTIC_FEEDBACK_MODIFIER,
@@ -51,6 +60,9 @@ class ExpoPico6Module : Module() {
 
     OnCreate {
       registerOffsetModifier()
+      registerDepthModifiers()
+      registerPadding3DModifier()
+      registerAlignDepthModifier()
       registerBackgroundMaterialModifier()
       registerVibrantEffectModifier()
       registerControllerHapticFeedbackModifier()
