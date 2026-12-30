@@ -173,9 +173,9 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.haptic`
 
-| Feature / API                       | Status          | Difficulty | Human Review | Notes                                                                                                                                                |
-| ----------------------------------- | --------------- | ---------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Modifier.controllerHapticFeedback` | **Outstanding** | Low        | —            | `type: HandControllerHapticType?` is plain data; optional `interactionSource: InteractionSource?` would need `HR-3`/`HR-6` or a documented omission. |
+| Feature / API                       | Status      | Difficulty | Human Review | Notes                                                                                                                                                                                               |
+| ----------------------------------- | ----------- | ---------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Modifier.controllerHapticFeedback` | **Partial** | Low        | ⚠️ HR-3      | [`src/ui/foundation/haptic/`](../packages/ui/src/ui/foundation/haptic/). Missing: `interactionSource`, which can't cross the bridge. Follow up: decide whether to support it with a `SharedObject`. |
 
 ### `com.pico.spatial.ui.foundation.hover`
 
@@ -550,7 +550,6 @@ These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/
    - `Box3D` and `Box3DScope` (**Medium**)
 2. **Standalone Plain-Data Modifiers (`ui:foundation`)**
    - `Modifier.vibrantEffect` + `Vibrant` (`ui.foundation.vibrant`) (**Low**)
-   - `Modifier.controllerHapticFeedback` (without `interactionSource`) (`ui.foundation.haptic`) (**Low**)
 3. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `SpatialPopupDefaults`, `TabBarDefaults` (**Low**)
    - `ViewPoint.orientation` (**Low**)
