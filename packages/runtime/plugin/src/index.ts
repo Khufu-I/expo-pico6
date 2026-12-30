@@ -23,6 +23,8 @@ export type RuntimePluginProps = {
   defaultWindowSize?: `${number}x${number}`;
   /** Render the system frosted-glass background behind the window. */
   materialBackground?: boolean;
+  /** Allow the experimental APIs of PICO Spatial SDK, which throw otherwise. */
+  experimentalApi?: boolean;
   /** ABIs to build. PICO headsets are arm64; add x86_64 for an x86 emulator. */
   architectures?: string[];
 };
@@ -100,8 +102,29 @@ const withSpatialManifest: ConfigPlugin<RuntimePluginProps> = (config, props) =>
         $: { "android:name": name, "android:value": value },
       })),
     ];
+    setExperimentalApi(c.modResults, props.experimentalApi ?? false);
     return c;
   });
+
+const EXPERIMENTAL_API = "pico.spatial.use_experimental_api";
+
+export function setExperimentalApi(
+  manifest: AndroidConfig.Manifest.AndroidManifest,
+  enabled: boolean,
+): void {
+  const app = AndroidConfig.Manifest.getMainApplicationOrThrow(manifest);
+  if (enabled)
+    AndroidConfig.Manifest.addMetaDataItemToMainApplication(
+      app,
+      EXPERIMENTAL_API,
+      "1",
+    );
+  else
+    AndroidConfig.Manifest.removeMetaDataItemFromMainApplication(
+      app,
+      EXPERIMENTAL_API,
+    );
+}
 
 export function addLaunchToMainApplication(src: string): string {
   if (src.includes("launch(::mainApp)")) return src;
