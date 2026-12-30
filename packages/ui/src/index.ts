@@ -10,6 +10,7 @@ export type { AnimationResource } from "./core/ecs/resource/AnimationResource.ts
 export { Quat } from "./core/math/Quat.ts";
 export { SpatialBuild } from "./core/platform/SpatialBuild.ts";
 export { Size } from "./core/unit/Size.ts";
+export { type ClosedFloatingPointRange, rangeTo } from "./ranges/rangeTo.ts";
 export { DeviceCrop } from "./ui/design/stereoImage/DeviceCrop.ts";
 export {
   StereoImage,
@@ -56,12 +57,16 @@ export { SpatialFlingParams } from "./ui/foundation/customscoll/SpatialFlingPara
 export { SpatialSpringParams } from "./ui/foundation/customscoll/SpatialSpringParams.ts";
 export { rotate3D } from "./ui/foundation/effect3d/rotate3D.ts";
 export { scale3D } from "./ui/foundation/effect3d/scale3D.ts";
+export { AxisRanges } from "./ui/foundation/geometry/AxisRanges.ts";
 export { DpOffset3D } from "./ui/foundation/geometry/DpOffset3D.ts";
+export { IntOffset3D } from "./ui/foundation/geometry/IntOffset3D.ts";
 export { NormalizedPoint3D } from "./ui/foundation/geometry/NormalizedPoint3D.ts";
 export { Rect } from "./ui/foundation/geometry/Rect.ts";
 export { Rotation3D } from "./ui/foundation/geometry/Rotation3D.ts";
 export { RotationAxis3D } from "./ui/foundation/geometry/RotationAxis3D.ts";
+export { Scale3D } from "./ui/foundation/geometry/Scale3D.ts";
 export { disableSpatialHoverEffect } from "./ui/foundation/hover/disableSpatialHoverEffect.ts";
+export { IntSize3D } from "./ui/foundation/layout/IntSize3D.ts";
 export { offset } from "./ui/foundation/layout/offset.ts";
 export { backgroundMaterial } from "./ui/foundation/material/backgroundMaterial.ts";
 export { AugmentContentAlignment } from "./ui/foundation/window/AugmentContentAlignment.ts";

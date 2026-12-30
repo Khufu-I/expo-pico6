@@ -160,7 +160,7 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 | Feature / API                                                                | Status          | Difficulty | Human Review | Notes                                                                                                |
 | ---------------------------------------------------------------------------- | --------------- | ---------- | ------------ | ---------------------------------------------------------------------------------------------------- |
 | `DpOffset3D`, `NormalizedPoint3D`, `Rotation3D`, `RotationAxis3D` (+ `Rect`) | **Implemented** | —          | —            | Exported in [`packages/ui/src/ui/foundation/geometry/`](../packages/ui/src/ui/foundation/geometry/). |
-| `AxisRanges`, `IntOffset3D`, `Scale3D`                                       | **Outstanding** | Low        | —            | Value classes matching existing `NormalizedPoint3D` / `DpOffset3D` pattern.                          |
+| `AxisRanges`, `IntOffset3D`, `Scale3D`                                       | **Implemented** | Low        | —            | [`src/ui/foundation/geometry/`](../packages/ui/src/ui/foundation/geometry/).                         |
 | `toIntOffset3D`, `toOffset3D`, `toRotationAxis3D`, `toVector3`               | **Outstanding** | Low        | ⚠️ HR-7      | `toIntOffset3D`/`toOffset3D` need density; `toVector3`/`toRotationAxis3D` depend on `Vector3`.       |
 
 ### `com.pico.spatial.ui.foundation.gesture` & `com.pico.spatial.ui.foundation.gesture.data`
@@ -190,7 +190,8 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 | Feature / API                                                                          | Status          | Difficulty | Human Review | Notes                                                                                                                                         |
 | -------------------------------------------------------------------------------------- | --------------- | ---------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `offset`                                                                               | **Implemented** | —          | —            | [`src/ui/foundation/layout/offset.ts`](../packages/ui/src/ui/foundation/layout/offset.ts). SDK `6.3.4` only defines `Modifier.offset(z: Dp)`. |
-| `DepthAlignment`, `IntSize3D`                                                          | **Outstanding** | Low        | —            | Value types / companion constants.                                                                                                            |
+| `IntSize3D`                                                                            | **Implemented** | Low        | —            | [`src/ui/foundation/layout/IntSize3D.ts`](../packages/ui/src/ui/foundation/layout/IntSize3D.ts).                                              |
+| `DepthAlignment`                                                                       | **Outstanding** | Low        | —            | Value types / companion constants.                                                                                                            |
 | `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`      | **Outstanding** | Low        | —            | Plain-data modifiers (`ModifierRegistry`), directly supported by `ApiDesign.md` (`padding3D` has 1-, 3-, and 6-arg `Dp` overloads).           |
 | `Box3D`, `Box3DScope`                                                                  | **Outstanding** | Medium     | —            | 3D layout container composable (`requireNativeView`); `Box3DScope` adds `matchParentSize()` and `align(Alignment)`.                           |
 | `layout3D`, `zOffset { ... }`, `LayoutCoordinates.depth`, `LayoutCoordinates.sizeIn3D` | **Outstanding** | High       | ⚠️ HR-4      | Lambda-based measure/offset modifiers and Compose `LayoutCoordinates` reads cannot cross bridge directly.                                     |
@@ -551,15 +552,13 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/ui/docs/ApiDesign.md) as written today and can be implemented immediately without waiting on human review:
 
 1. **3D Layout Modifiers & Container (`com.pico.spatial.ui.foundation.layout`)**
-   - `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`, `DepthAlignment`, `IntSize3D` (**Low**)
+   - `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`, `DepthAlignment` (**Low**)
    - `Box3D` and `Box3DScope` (**Medium**)
-2. **3D Geometry Value Types (`com.pico.spatial.ui.foundation.geometry`)**
-   - `AxisRanges`, `IntOffset3D`, `Scale3D` (**Low**)
-3. **Standalone Plain-Data Modifiers (`ui:foundation`)**
+2. **Standalone Plain-Data Modifiers (`ui:foundation`)**
    - `Modifier.vibrantEffect` + `Vibrant` (`ui.foundation.vibrant`) (**Low**)
    - `Modifier.controllerHapticFeedback` (without `interactionSource`) + `HandControllerHapticType` (`ui.foundation.haptic` / `ui.platform`) (**Low**)
    - `Modifier.enableSpatialHittestProvider` (`ui.foundation.spatialhittest`) (**Low**)
-4. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
+3. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `SpatialPopupDefaults`, `TabBarDefaults` (**Low**)
    - `ViewPoint.orientation` (**Low**)
    - `MotionTokens`, `SpringEasingArgs` (`com.pico.spatial.ui.design.tokens`) (**Low**)
