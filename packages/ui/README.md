@@ -62,6 +62,7 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 | --------------------- | ------------------------------------------------------------- |
 | `offset`              | Moves content along Z, in dp. Positive is towards the viewer. |
 | `backgroundMaterial`  | Frosted glass behind the content                              |
+| `vibrantEffect`       | Blends the content with what is behind it                     |
 | `rotate3D`, `scale3D` | 3D transforms around a pivot                                  |
 
 - Order matters: put `offset` before `backgroundMaterial`, or only the content moves forward, not its background.

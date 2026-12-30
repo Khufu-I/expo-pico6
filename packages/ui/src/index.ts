@@ -70,6 +70,8 @@ export { disableSpatialHoverEffect } from "./ui/foundation/hover/disableSpatialH
 export { IntSize3D } from "./ui/foundation/layout/IntSize3D.ts";
 export { offset } from "./ui/foundation/layout/offset.ts";
 export { backgroundMaterial } from "./ui/foundation/material/backgroundMaterial.ts";
+export { Vibrant } from "./ui/foundation/vibrant/Vibrant.ts";
+export { vibrantEffect } from "./ui/foundation/vibrant/vibrantEffect.ts";
 export { AugmentContentAlignment } from "./ui/foundation/window/AugmentContentAlignment.ts";
 export { WindowSizeBehaviors } from "./ui/foundation/window/WindowSizeBehaviors.ts";
 export { HandController } from "./ui/platform/HandController.ts";
