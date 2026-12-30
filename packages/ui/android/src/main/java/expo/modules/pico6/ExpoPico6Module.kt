@@ -20,6 +20,8 @@ import expo.modules.pico6.ui.foundation.effect3d.SCALE_3D_MODIFIER
 import expo.modules.pico6.ui.foundation.effect3d.registerRotate3DModifier
 import expo.modules.pico6.ui.foundation.effect3d.registerScale3DModifier
 import expo.modules.pico6.ui.foundation.geometry.rotation3DFunctions
+import expo.modules.pico6.ui.foundation.hover.DISABLE_SPATIAL_HOVER_EFFECT_MODIFIER
+import expo.modules.pico6.ui.foundation.hover.registerDisableSpatialHoverEffectModifier
 import expo.modules.pico6.ui.foundation.layout.OFFSET_Z_MODIFIER
 import expo.modules.pico6.ui.foundation.layout.registerOffsetModifier
 import expo.modules.pico6.ui.foundation.material.BACKGROUND_MATERIAL_MODIFIER
@@ -30,6 +32,7 @@ private val MODIFIERS = listOf(
   OFFSET_Z_MODIFIER,
   BACKGROUND_MATERIAL_MODIFIER,
   ROTATE_3D_MODIFIER,
+  DISABLE_SPATIAL_HOVER_EFFECT_MODIFIER,
   SCALE_3D_MODIFIER
 )
 
@@ -43,6 +46,7 @@ class ExpoPico6Module : Module() {
       registerOffsetModifier()
       registerBackgroundMaterialModifier()
       registerRotate3DModifier()
+      registerDisableSpatialHoverEffectModifier()
       registerScale3DModifier()
     }
 

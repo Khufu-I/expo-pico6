@@ -61,6 +61,7 @@ export { NormalizedPoint3D } from "./ui/foundation/geometry/NormalizedPoint3D.ts
 export { Rect } from "./ui/foundation/geometry/Rect.ts";
 export { Rotation3D } from "./ui/foundation/geometry/Rotation3D.ts";
 export { RotationAxis3D } from "./ui/foundation/geometry/RotationAxis3D.ts";
+export { disableSpatialHoverEffect } from "./ui/foundation/hover/disableSpatialHoverEffect.ts";
 export { offset } from "./ui/foundation/layout/offset.ts";
 export { backgroundMaterial } from "./ui/foundation/material/backgroundMaterial.ts";
 export { AugmentContentAlignment } from "./ui/foundation/window/AugmentContentAlignment.ts";

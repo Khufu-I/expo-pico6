@@ -181,7 +181,7 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 | Feature / API                                                                                                                                                                       | Status          | Difficulty | Human Review  | Notes                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | ----------------------------------------------------------------------------------------- |
-| `disableSpatialHoverEffect`                                                                                                                                                         | **Outstanding** | Low        | —             | Simple boolean/flag modifier (`ModifierRegistry`).                                        |
+| `disableSpatialHoverEffect`                                                                                                                                                         | **Implemented** | Low        | —             | [`src/ui/foundation/hover/`](../packages/ui/src/ui/foundation/hover/).                    |
 | `CubicBezier`, `LinearEasing`, `spring`, `tween`, `toCubicBezier`, `SpatialHoverAnimation`                                                                                          | **Outstanding** | Low        | —             | Plain animation spec value types.                                                         |
 | `spatialHoverEffect`, `spatialHoverEffectGroup`, `SpatialHoverEffectScope`, `SpatialHoverEffectRootScope`, `SpatialHoverEffectGroup`, `SpatialHoverEffectContext`, `RectangleShape` | **Outstanding** | High       | ⚠️ HR-4, HR-6 | DSL-based hover effect modifiers with animation specs and Compose `Shape`/`Color` inputs. |
 
@@ -558,7 +558,6 @@ These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/
 3. **Standalone Plain-Data Modifiers (`ui:foundation`)**
    - `Modifier.vibrantEffect` + `Vibrant` (`ui.foundation.vibrant`) (**Low**)
    - `Modifier.controllerHapticFeedback` (without `interactionSource`) + `HandControllerHapticType` (`ui.foundation.haptic` / `ui.platform`) (**Low**)
-   - `Modifier.disableSpatialHoverEffect` (`ui.foundation.hover`) (**Low**)
    - `Modifier.enableSpatialHittestProvider` (`ui.foundation.spatialhittest`) (**Low**)
 4. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `SpatialPopupDefaults`, `TabBarDefaults` (**Low**)
