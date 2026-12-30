@@ -28,11 +28,14 @@ import expo.modules.pico6.ui.foundation.layout.OFFSET_Z_MODIFIER
 import expo.modules.pico6.ui.foundation.layout.registerOffsetModifier
 import expo.modules.pico6.ui.foundation.material.BACKGROUND_MATERIAL_MODIFIER
 import expo.modules.pico6.ui.foundation.material.registerBackgroundMaterialModifier
+import expo.modules.pico6.ui.foundation.vibrant.VIBRANT_EFFECT_MODIFIER
+import expo.modules.pico6.ui.foundation.vibrant.registerVibrantEffectModifier
 import expo.modules.ui.ModifierRegistry
 
 private val MODIFIERS = listOf(
   OFFSET_Z_MODIFIER,
   BACKGROUND_MATERIAL_MODIFIER,
+  VIBRANT_EFFECT_MODIFIER,
   CONTROLLER_HAPTIC_FEEDBACK_MODIFIER,
   ROTATE_3D_MODIFIER,
   DISABLE_SPATIAL_HOVER_EFFECT_MODIFIER,
@@ -48,6 +51,7 @@ class ExpoPico6Module : Module() {
     OnCreate {
       registerOffsetModifier()
       registerBackgroundMaterialModifier()
+      registerVibrantEffectModifier()
       registerControllerHapticFeedbackModifier()
       registerRotate3DModifier()
       registerDisableSpatialHoverEffectModifier()

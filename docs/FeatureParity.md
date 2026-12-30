@@ -204,10 +204,10 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.vibrant`
 
-| Feature / API                                                                                                                | Status          | Difficulty | Human Review  | Notes                                                                            |
-| ---------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | -------------------------------------------------------------------------------- |
-| `Vibrant`, `vibrantEffect`                                                                                                   | **Outstanding** | Low        | —             | `Vibrant` is a 9-value enum and `Modifier.vibrantEffect(Vibrant)` is plain data. |
-| `withVibrant`, `obtainVibrant`, `containsVibrant`, `takeOrElse`, `animateColorVibrantAsState`, `observeCurrentVibrantEffect` | **Outstanding** | Medium     | ⚠️ HR-1, HR-6 | Extensions on Compose `Color` and reactive `@Composable` state helpers.          |
+| Feature / API                                                                                                                | Status          | Difficulty | Human Review  | Notes                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------- | -------------------------------------------------------------------------------------------------------------- |
+| `Vibrant`, `vibrantEffect`                                                                                                   | **Implemented** | Low        | —             | [`src/ui/foundation/vibrant/`](../packages/ui/src/ui/foundation/vibrant/). `Vibrant` has 12 values in `6.3.4`. |
+| `withVibrant`, `obtainVibrant`, `containsVibrant`, `takeOrElse`, `animateColorVibrantAsState`, `observeCurrentVibrantEffect` | **Outstanding** | Medium     | ⚠️ HR-1, HR-6 | Extensions on Compose `Color` and reactive `@Composable` state helpers.                                        |
 
 ### `com.pico.spatial.ui.foundation.window`
 
@@ -548,9 +548,7 @@ These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/
 1. **3D Layout Modifiers & Container (`com.pico.spatial.ui.foundation.layout`)**
    - `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`, `DepthAlignment` (**Low**)
    - `Box3D` and `Box3DScope` (**Medium**)
-2. **Standalone Plain-Data Modifiers (`ui:foundation`)**
-   - `Modifier.vibrantEffect` + `Vibrant` (`ui.foundation.vibrant`) (**Low**)
-3. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
+2. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `SpatialPopupDefaults`, `TabBarDefaults` (**Low**)
    - `ViewPoint.orientation` (**Low**)
    - `MotionTokens`, `SpringEasingArgs` (`com.pico.spatial.ui.design.tokens`) (**Low**)
