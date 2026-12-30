@@ -22,9 +22,12 @@ import expo.modules.pico6.ui.foundation.layout.OFFSET_Z_MODIFIER
 import expo.modules.pico6.ui.foundation.layout.registerOffsetModifier
 import expo.modules.pico6.ui.foundation.material.BACKGROUND_MATERIAL_MODIFIER
 import expo.modules.pico6.ui.foundation.material.registerBackgroundMaterialModifier
+import expo.modules.pico6.ui.foundation.spatialhittest.ENABLE_SPATIAL_HITTEST_PROVIDER_MODIFIER
+import expo.modules.pico6.ui.foundation.spatialhittest.registerEnableSpatialHittestProviderModifier
 import expo.modules.ui.ModifierRegistry
 
 private val MODIFIERS = listOf(
+  ENABLE_SPATIAL_HITTEST_PROVIDER_MODIFIER,
   OFFSET_Z_MODIFIER,
   BACKGROUND_MATERIAL_MODIFIER,
   ROTATE_3D_MODIFIER,
@@ -38,6 +41,7 @@ class ExpoPico6Module : Module() {
     Name("ExpoPico6")
 
     OnCreate {
+      registerEnableSpatialHittestProviderModifier()
       registerOffsetModifier()
       registerBackgroundMaterialModifier()
       registerRotate3DModifier()

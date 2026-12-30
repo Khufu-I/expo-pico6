@@ -55,6 +55,7 @@ export { Rotation3D } from "./ui/foundation/geometry/Rotation3D.ts";
 export { RotationAxis3D } from "./ui/foundation/geometry/RotationAxis3D.ts";
 export { offset } from "./ui/foundation/layout/offset.ts";
 export { backgroundMaterial } from "./ui/foundation/material/backgroundMaterial.ts";
+export { enableSpatialHittestProvider } from "./ui/foundation/spatialhittest/enableSpatialHittestProvider.ts";
 export { Material } from "./ui/platform/Material.ts";
 export { MaterialHighlight } from "./ui/platform/MaterialHighlight.ts";
 export { ViewPoint } from "./ui/platform/ViewPoint.ts";

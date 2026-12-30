@@ -202,9 +202,9 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.spatialhittest`
 
-| Feature / API                           | Status          | Difficulty | Human Review | Notes                                     |
-| --------------------------------------- | --------------- | ---------- | ------------ | ----------------------------------------- |
-| `Modifier.enableSpatialHittestProvider` | **Outstanding** | Low        | —            | Plain-data modifier (`ModifierRegistry`). |
+| Feature / API                           | Status          | Difficulty | Human Review | Notes                                                                                                                               |
+| --------------------------------------- | --------------- | ---------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `Modifier.enableSpatialHittestProvider` | **Implemented** | Low        | —            | [`src/ui/foundation/spatialhittest/`](../packages/ui/src/ui/foundation/spatialhittest/). Needs the `experimentalApi` plugin option. |
 
 ### `com.pico.spatial.ui.foundation.vibrant`
 
@@ -558,7 +558,6 @@ These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/
    - `Modifier.vibrantEffect` + `Vibrant` (`ui.foundation.vibrant`) (**Low**)
    - `Modifier.controllerHapticFeedback` (without `interactionSource`) + `HandControllerHapticType` (`ui.foundation.haptic` / `ui.platform`) (**Low**)
    - `Modifier.disableSpatialHoverEffect` (`ui.foundation.hover`) (**Low**)
-   - `Modifier.enableSpatialHittestProvider` (`ui.foundation.spatialhittest`) (**Low**)
 4. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `SpatialPopupDefaults`, `TabBarDefaults` (**Low**)
    - `ViewPoint.orientation` (**Low**)

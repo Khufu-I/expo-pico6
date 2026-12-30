@@ -124,6 +124,18 @@ const [model, setModel] = useState<LoadedModel>();
 - A `LoadedModel` is a reference to the native model, so passing it around is cheap, and animations run without JS.
 - PICO destroys a model when its `Model` is removed. To show it again, load it again.
 
+### Spatial hit testing
+
+`enableSpatialHittestProvider` opts content into spatial hit testing, for the nearest `backgroundMaterial` around it:
+
+```tsx
+<Box modifiers={[backgroundMaterial()]}>
+  <Box modifiers={[enableSpatialHittestProvider(), size(200, 200)]} />
+</Box>;
+```
+
+It is experimental in PICO Spatial SDK and throws on PICO OS, unless the plugin allows it: `["@expo-pico6/ui", { "experimentalApi": true }]`.
+
 ## Differences from PICO Spatial SDK 6.3.4
 
 | Here                                                                              | PICO Spatial SDK                                     | Why                                                                                                                                   |
