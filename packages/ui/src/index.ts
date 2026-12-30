@@ -65,6 +65,7 @@ export { Rect } from "./ui/foundation/geometry/Rect.ts";
 export { Rotation3D } from "./ui/foundation/geometry/Rotation3D.ts";
 export { RotationAxis3D } from "./ui/foundation/geometry/RotationAxis3D.ts";
 export { Scale3D } from "./ui/foundation/geometry/Scale3D.ts";
+export { controllerHapticFeedback } from "./ui/foundation/haptic/controllerHapticFeedback.ts";
 export { disableSpatialHoverEffect } from "./ui/foundation/hover/disableSpatialHoverEffect.ts";
 export { IntSize3D } from "./ui/foundation/layout/IntSize3D.ts";
 export { offset } from "./ui/foundation/layout/offset.ts";

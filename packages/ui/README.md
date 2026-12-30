@@ -68,6 +68,19 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 - `disableSpatialHoverEffect(true)` turns off the hover effects of everything inside.
 - `rotate3D` with a positive angle around `RotationAxis3D.Y` moves the right edge away, where the window can hide it. Use a negative angle (or `RotationAxis3D(0, -1, 0)`) to bring it forward.
 
+### Controller haptics
+
+`controllerHapticFeedback` vibrates the hand controller when it presses the content:
+
+```tsx
+<Button
+  onClick={save}
+  modifiers={[controllerHapticFeedback(HandControllerHapticType.Step)]}
+>
+  <Text>Save</Text>
+</Button>;
+```
+
 ### Tab bar
 
 ```tsx
@@ -133,6 +146,7 @@ const [model, setModel] = useState<LoadedModel>();
 | No `Source.bundle`                                                                | `Source.bundle`                                      | An `AssetBundle` can't cross the native bridge                                                                                        |
 | `state instanceof ModelLoadingState.Success`                                      | `state is ModelLoadingState.Success`                 | TypeScript has no `is` operator. Works for `Error` too. `Loading` is a single object, so compare it with `===`                        |
 | `AnimationPlaybackController` getters return promises, and `valid` is `isValid()` | They return values                                   | PICO only allows them on the main thread, and JS runs on another. The other methods are queued there in order. `entity` isn't wrapped |
+| `controllerHapticFeedback(type)`                                                  | Also takes an `interactionSource`                    | An `InteractionSource` can't cross the native bridge                                                                                  |
 | `AnimationResource` only has `getName` and `repeat`                               | `group`, `sequence`, `generate`, `toGlobal`, `close` | Not wrapped                                                                                                                           |
 | `assetUri` accepts `file://`                                                      | `bitmap: ImageBitmap` overload                       | An `ImageBitmap` can't cross the native bridge                                                                                        |
 | `StereoImage` `onError`                                                           | none                                                 | Decoding can fail                                                                                                                     |
