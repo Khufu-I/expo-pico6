@@ -21,6 +21,8 @@ For changes in `packages/ui`, also follow its [Contributing guide](./packages/ui
 
 [Architecture](./docs/Architecture.md) explains which package a change belongs in. Update a package's `README.md` in the same pull request as its behaviour, including why any new patch or override exists and when it can be removed.
 
+When a commit implements a PICO Spatial SDK feature, update the [feature parity doc](./docs/FeatureParity.md) in the same commit. Set the feature's status, remove it from the backlog, and note anything left out as a follow-up in its row.
+
 ## Coding Style
 
 Run `npm run format` to format the code, and `npm run lint` to check the formatting, lint rules and import order. [Biome](https://biomejs.dev) covers TypeScript, JSON and Markdown, and [ktlint](https://ktlint.github.io) covers Kotlin, configured in `.editorconfig`. ktlint needs Java on your `PATH`. To run only one of them, add `:ts` or `:kotlin` to the command, such as `npm run lint:ts`.
