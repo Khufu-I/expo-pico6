@@ -189,14 +189,14 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.layout`
 
-| Feature / API                                                                          | Status          | Difficulty | Human Review | Notes                                                                                                                                         |
-| -------------------------------------------------------------------------------------- | --------------- | ---------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `offset`                                                                               | **Implemented** | —          | —            | [`src/ui/foundation/layout/offset.ts`](../packages/ui/src/ui/foundation/layout/offset.ts). SDK `6.3.4` only defines `Modifier.offset(z: Dp)`. |
-| `IntSize3D`                                                                            | **Implemented** | Low        | —            | [`src/ui/foundation/layout/IntSize3D.ts`](../packages/ui/src/ui/foundation/layout/IntSize3D.ts).                                              |
-| `DepthAlignment`                                                                       | **Outstanding** | Low        | —            | Value types / companion constants.                                                                                                            |
-| `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`      | **Outstanding** | Low        | —            | Plain-data modifiers (`ModifierRegistry`), directly supported by `ApiDesign.md` (`padding3D` has 1-, 3-, and 6-arg `Dp` overloads).           |
-| `Box3D`, `Box3DScope`                                                                  | **Outstanding** | Medium     | —            | 3D layout container composable (`requireNativeView`); `Box3DScope` adds `matchParentSize()` and `align(Alignment)`.                           |
-| `layout3D`, `zOffset { ... }`, `LayoutCoordinates.depth`, `LayoutCoordinates.sizeIn3D` | **Outstanding** | High       | ⚠️ HR-4      | Lambda-based measure/offset modifiers and Compose `LayoutCoordinates` reads cannot cross bridge directly.                                     |
+| Feature / API                                                                          | Status          | Difficulty | Human Review | Notes                                                                                                                                                                                                         |
+| -------------------------------------------------------------------------------------- | --------------- | ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `offset`                                                                               | **Implemented** | —          | —            | [`src/ui/foundation/layout/offset.ts`](../packages/ui/src/ui/foundation/layout/offset.ts). SDK `6.3.4` only defines `Modifier.offset(z: Dp)`.                                                                 |
+| `IntSize3D`                                                                            | **Implemented** | Low        | —            | [`src/ui/foundation/layout/IntSize3D.ts`](../packages/ui/src/ui/foundation/layout/IntSize3D.ts).                                                                                                              |
+| `DepthAlignment`                                                                       | **Partial**     | Low        | ⚠️ HR-4      | [`src/ui/foundation/layout/`](../packages/ui/src/ui/foundation/layout/). **Follow-up:** custom `DepthAlignment` implementations aren't supported, as `depthOffset` is a function that can't cross the bridge. |
+| `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`      | **Implemented** | Low        | —            | [`src/ui/foundation/layout/`](../packages/ui/src/ui/foundation/layout/).                                                                                                                                      |
+| `Box3D`, `Box3DScope`                                                                  | **Outstanding** | Medium     | —            | 3D layout container composable (`requireNativeView`); `Box3DScope` adds `matchParentSize()` and `align(Alignment)`.                                                                                           |
+| `layout3D`, `zOffset { ... }`, `LayoutCoordinates.depth`, `LayoutCoordinates.sizeIn3D` | **Outstanding** | High       | ⚠️ HR-4      | Lambda-based measure/offset modifiers and Compose `LayoutCoordinates` reads cannot cross bridge directly.                                                                                                     |
 
 ### `com.pico.spatial.ui.foundation.material`
 
@@ -549,7 +549,6 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/ui/docs/ApiDesign.md) as written today and can be implemented immediately without waiting on human review:
 
 1. **3D Layout Modifiers & Container (`com.pico.spatial.ui.foundation.layout`)**
-   - `depth`, `depthIn`, `requiredDepth`, `requiredDepthIn`, `padding3D`, `alignDepth`, `DepthAlignment` (**Low**)
    - `Box3D` and `Box3DScope` (**Medium**)
 2. **Missing Constants & Helpers (`ui:design.windows`, `ui:foundation.content`, `foundation`)**
    - `TabBarDefaults` (**Low**)
