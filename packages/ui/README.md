@@ -60,6 +60,10 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 | `Sheet` | Modal sheet with a title bar |
 | `HeadImageSheet` | Modal sheet with an image at the top |
 | `BasicSheet` | Modal sheet without a layout of its own |
+| `CoachmarkBox` | Points at its children with a coachmark |
+| `SimpleCoachmark` | Coachmark with short text |
+| `RichCoachmark` | Coachmark with text, a title, an image and buttons |
+| `ImageCoachmark` | Coachmark with only an image |
 | `TabBar` | Floating navigation at the top center, at most 7 items |
 
 | Modifier | Purpose |
@@ -141,6 +145,29 @@ const sheet = open && (
 
 The close button calls `onDismissRequest`. To also dismiss the sheet with the back button or a click outside, pass `properties={{}}`.
 
+### Coachmarks
+
+```tsx
+<CoachmarkBox
+  showCoachmark={step === 1}
+  direction={CoachmarkDirection.Below}
+  coachmark={
+    <SimpleCoachmark
+      text="Save your model here"
+      button={
+        <CoachmarkDefaults.CoachmarkButton onClick={() => setStep(2)}>
+          Next
+        </CoachmarkDefaults.CoachmarkButton>
+      }
+    />
+  }
+>
+  <Button onClick={save}>
+    <Text>Save</Text>
+  </Button>
+</CoachmarkBox>;
+```
+
 ### Models
 
 `SpatialModelView` has the same two forms as in PICO Spatial SDK. `children` can be a function of the loading state:
@@ -208,6 +235,8 @@ const [model, setModel] = useState<LoadedModel>();
 | `TabBar.Item` | `TabBarScope.item` | React components have capitalized names |
 | String or number as `TabBar.Item` content | `Text`, `NumberBadge` | PICO's own components aren't wrapped. Elements are shown as they are |
 | String as the `title` of a `Sheet` or `HeadImageSheet` | `Text` | The same |
+| String as the text or title of a coachmark, or in a `CoachmarkButton` | `Text` | The same |
+| A coachmark outside a `CoachmarkBox` shows nothing | It doesn't compile | TypeScript has no receivers like `CoachmarkScope` |
 | `convertToMeters(value, LengthUnit.Centimeters)` | `value.convertToMeters(LengthUnit.Centimeters)` | Extending `Number.prototype` would affect the whole app. The other conversions work the same way |
 | `Quat` has only its values and `identity` | Also operators, interpolation and conversions | Only needed to convert to and from `Rotation3D` |
 

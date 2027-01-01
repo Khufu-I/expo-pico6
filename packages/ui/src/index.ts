@@ -33,6 +33,19 @@ export {
 export { TextureLayout } from "./ui/design/stereoImage/TextureLayout.ts";
 export { MotionTokens } from "./ui/design/tokens/MotionTokens.ts";
 export { SpringEasingArgs } from "./ui/design/tokens/SpringEasingArgs.ts";
+export {
+  CoachmarkBox,
+  type CoachmarkBoxProps,
+  type CoachmarkButtonProps,
+  CoachmarkDefaults,
+  ImageCoachmark,
+  type ImageCoachmarkProps,
+  RichCoachmark,
+  type RichCoachmarkProps,
+  SimpleCoachmark,
+  type SimpleCoachmarkProps,
+} from "./ui/design/windows/Coachmark.tsx";
+export { CoachmarkDirection } from "./ui/design/windows/CoachmarkDirection.ts";
 export { HorizontalPlacement } from "./ui/design/windows/popup/HorizontalPlacement.ts";
 export { VerticalPlacement } from "./ui/design/windows/popup/VerticalPlacement.ts";
 export {
