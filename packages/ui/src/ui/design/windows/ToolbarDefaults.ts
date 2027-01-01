@@ -1,6 +1,7 @@
 import type { PaddingValuesRecord } from "@expo/ui/jetpack-compose";
 import type { ColorValue } from "react-native";
 
+import { toPaddingValues } from "../../../internal/padding.ts";
 import type { Dp } from "../../unit/Dp.ts";
 
 export type ToolbarSegmentConfiguration = {
@@ -26,15 +27,7 @@ const segmentConfiguration = (
     enableMaterial,
     backgroundColor,
     cornerSize,
-    contentPadding:
-      typeof contentPadding === "number"
-        ? {
-            start: contentPadding,
-            top: contentPadding,
-            end: contentPadding,
-            bottom: contentPadding,
-          }
-        : contentPadding,
+    contentPadding: toPaddingValues(contentPadding),
     itemGap,
     minWidth,
   }) as ToolbarSegmentConfiguration;
