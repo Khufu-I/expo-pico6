@@ -9,6 +9,7 @@ import expo.modules.pico6.core.unit.sizeFunctions
 import expo.modules.pico6.ui.design.calendar.calendarFunctions
 import expo.modules.pico6.ui.design.stereoImage.stereoImageView
 import expo.modules.pico6.ui.design.tokens.motionTokensFunctions
+import expo.modules.pico6.ui.design.windows.coachmarkViews
 import expo.modules.pico6.ui.design.windows.sheetViews
 import expo.modules.pico6.ui.design.windows.spatialPopupView
 import expo.modules.pico6.ui.design.windows.subwindowView
@@ -108,6 +109,7 @@ class ExpoPico6Module : Module() {
     toolbarView()
     spatialPopupView()
     sheetViews()
+    coachmarkViews()
     tabBarView()
   }
 }
