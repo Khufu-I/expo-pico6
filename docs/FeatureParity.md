@@ -281,7 +281,7 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 | `SpatialPopupDefaults` | **N/A** | — | — | All of its members are `internal` in `6.3.4`. |
 | `TabBarDefaults` | **Implemented** | Low | — | [`src/ui/design/windows/TabBarDefaults.ts`](../packages/ui/src/ui/design/windows/TabBarDefaults.ts) |
 | `AlertDialog`, `BasicAlertDialog`, `DatePickerDialog`, `DatePickerDialogDefaults` | **Outstanding** | Medium | ⚠️ HR-3, HR-5 | Spatial dialogs; `DatePickerDialog` also depends on `DatePickerState`. |
-| `Sheet`, `BasicSheet`, `HeadImageSheet` | **Outstanding** | Medium | — | Multi-slot spatial sheets; fits `SlotContent` pattern well. |
+| `Sheet`, `BasicSheet`, `HeadImageSheet` | **Implemented** | Medium | — | [`src/ui/design/windows/Sheets.tsx`](../packages/ui/src/ui/design/windows/Sheets.tsx). Follow up: a string `title` is shown as PICO's `Text`, which isn't wrapped yet. Revisit this when `Text` is implemented (HR-5). |
 | `CoachmarkBox`, `SimpleCoachmark`, `RichCoachmark`, `ImageCoachmark`, `CoachmarkDefaults`, `CoachmarkDirection`, `CoachmarkScope` | **Outstanding** | Medium | — | Guided spatial tooltips with anchor/direction; fits `SlotContent` + enum pattern. |
 | `SnackbarHost`, `SnackbarHostState`, `LocalSnackbarHostState`, `SnackbarAction`, `SnackbarDuration`, `SnackbarResult` | **Outstanding** | Medium | ⚠️ HR-1, HR-3 | Imperative `suspend fun showSnackbar(...)` via CompositionLocal state holder. |
 
