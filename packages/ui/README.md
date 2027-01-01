@@ -57,6 +57,9 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 | `Subwindow` | Panel beside the main window, 360 dp wide |
 | `Toolbar` | Floating bar at the bottom center, in one or two parts |
 | `SpatialPopup` | Popup in front of the window, anchored to its parent |
+| `Sheet` | Modal sheet with a title bar |
+| `HeadImageSheet` | Modal sheet with an image at the top |
+| `BasicSheet` | Modal sheet without a layout of its own |
 | `TabBar` | Floating navigation at the top center, at most 7 items |
 
 | Modifier | Purpose |
@@ -117,6 +120,26 @@ Only the components of this package take a `Color`. Those of `@expo/ui` take Rea
   />
 </TabBar>;
 ```
+
+### Sheets
+
+```tsx
+const sheet = open && (
+  <Sheet
+    title="Delete model?"
+    onDismissRequest={() => setOpen(false)}
+    bottom={
+      <Button onClick={remove}>
+        <Text>Delete</Text>
+      </Button>
+    }
+  >
+    <Text>You can't undo this.</Text>
+  </Sheet>
+);
+```
+
+The close button calls `onDismissRequest`. To also dismiss the sheet with the back button or a click outside, pass `properties={{}}`.
 
 ### Models
 
@@ -184,6 +207,7 @@ const [model, setModel] = useState<LoadedModel>();
 | `{ ...offset, z: 1 }` | `offset.copy(z = 1)` | Values are plain objects, which spread already copies |
 | `TabBar.Item` | `TabBarScope.item` | React components have capitalized names |
 | String or number as `TabBar.Item` content | `Text`, `NumberBadge` | PICO's own components aren't wrapped. Elements are shown as they are |
+| String as the `title` of a `Sheet` or `HeadImageSheet` | `Text` | The same |
 | `convertToMeters(value, LengthUnit.Centimeters)` | `value.convertToMeters(LengthUnit.Centimeters)` | Extending `Number.prototype` would affect the whole app. The other conversions work the same way |
 | `Quat` has only its values and `identity` | Also operators, interpolation and conversions | Only needed to convert to and from `Rotation3D` |
 

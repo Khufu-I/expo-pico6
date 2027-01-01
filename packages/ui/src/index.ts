@@ -40,6 +40,14 @@ export {
   rememberSpatialPopupPositionProvider,
 } from "./ui/design/windows/rememberSpatialPopupPositionProvider.ts";
 export {
+  BasicSheet,
+  type BasicSheetProps,
+  HeadImageSheet,
+  type HeadImageSheetProps,
+  Sheet,
+  type SheetProps,
+} from "./ui/design/windows/Sheets.tsx";
+export {
   SpatialPopup,
   type SpatialPopupProperties,
   type SpatialPopupProps,

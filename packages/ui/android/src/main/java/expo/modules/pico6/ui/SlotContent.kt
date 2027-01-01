@@ -12,3 +12,9 @@ internal fun ViewGroup.SlotContent(slotName: String, scope: ComposableScope = UI
   val slot = findChildSlotView(this, slotName) ?: return
   with(scope) { with(slot) { Content() } }
 }
+
+/** The slot [slotName], or null if it isn't in [slots], the names of the slots that have children. */
+internal fun ViewGroup.slotOrNull(
+  slots: List<String>,
+  slotName: String
+): (@Composable () -> Unit)? = if (slotName in slots) ({ SlotContent(slotName) }) else null
