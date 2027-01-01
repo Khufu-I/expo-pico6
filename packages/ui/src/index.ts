@@ -1,4 +1,6 @@
 export type { ModifierConfig } from "@expo/ui/jetpack-compose/modifiers";
+export { CubicBezierEasing } from "./animation/core/CubicBezierEasing.ts";
+export { Easing } from "./animation/core/Easing.ts";
 export { SpaceState } from "./core/container/SpaceState.ts";
 export type { SpatialContainerState } from "./core/container/SpatialContainerState.ts";
 export { SpatialContainerStateEvent } from "./core/container/SpatialContainerStateEvent.ts";
@@ -78,6 +80,10 @@ export { Scale3D } from "./ui/foundation/geometry/Scale3D.ts";
 export { InputDevicePose } from "./ui/foundation/gesture/data/InputDevicePose.ts";
 export { InteractionKind } from "./ui/foundation/gesture/data/InteractionKind.ts";
 export { controllerHapticFeedback } from "./ui/foundation/haptic/controllerHapticFeedback.ts";
+export {
+  CubicBezier,
+  LinearEasing,
+} from "./ui/foundation/hover/CubicBezier.ts";
 export { disableSpatialHoverEffect } from "./ui/foundation/hover/disableSpatialHoverEffect.ts";
 export { alignDepth } from "./ui/foundation/layout/alignDepth.ts";
 export { DepthAlignment } from "./ui/foundation/layout/DepthAlignment.ts";
