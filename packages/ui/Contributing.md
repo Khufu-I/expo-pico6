@@ -43,4 +43,18 @@ Box(
 - When removing an API that PICO Spatial SDK doesn't have, show what to use instead.
 - Mark breaking changes with **Breaking:**.
 
+### When the APIs differ
+
+Start from the difference, and give the reason. For example (all differences are listed in [`README.md`](./README.md#differences-from-pico-spatial-sdk-634)):
+
+`@expo/ui` passes modifiers as an array.
+
+```kotlin
+Box(modifier = Modifier.offset(24.dp).backgroundMaterial(style = Material.Thick))
+```
+
+```tsx
+<Box modifiers={[offset(24), backgroundMaterial(true, Material.Thick)]} />;
+```
+
 Leave the examples out when the public API and its behaviour stay the same, such as for refactoring, tests and docs.
