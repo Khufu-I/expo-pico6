@@ -53,22 +53,24 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 | `SpatialModelView` | Loads a 3D model. Give it a size in `modifiers`.       |
 | `Model`            | Shows the loaded model, inside its `SpatialModelView`  |
 | `StereoImage`      | Normal, side-by-side or top-and-bottom stereo image    |
+| `Box3D`            | Stacks its children along Z, back to front             |
 | `Subwindow`        | Panel beside the main window, 360 dp wide              |
 | `Toolbar`          | Floating bar at the bottom center, in one or two parts |
 | `SpatialPopup`     | Popup in front of the window, anchored to its parent   |
 | `TabBar`           | Floating navigation at the top center, at most 7 items |
 
-| Modifier              | Purpose                                                       |
-| --------------------- | ------------------------------------------------------------- |
-| `offset`              | Moves content along Z, in dp. Positive is towards the viewer. |
-| `depth`, `depthIn`    | Sets or limits the depth, within what the parent allows       |
-| `requiredDepth`       | Sets the depth, whatever the parent allows                    |
-| `requiredDepthIn`     | Limits the depth, whatever the parent allows                  |
-| `padding3D`           | Padding on all sides, including back and front                |
-| `alignDepth`          | Aligns content along Z within a deeper parent                 |
-| `backgroundMaterial`  | Frosted glass behind the content                              |
-| `vibrantEffect`       | Blends the content with what is behind it                     |
-| `rotate3D`, `scale3D` | 3D transforms around a pivot                                  |
+| Modifier                   | Purpose                                                       |
+| -------------------------- | ------------------------------------------------------------- |
+| `offset`                   | Moves content along Z, in dp. Positive is towards the viewer. |
+| `depth`, `depthIn`         | Sets or limits the depth, within what the parent allows       |
+| `requiredDepth`            | Sets the depth, whatever the parent allows                    |
+| `requiredDepthIn`          | Limits the depth, whatever the parent allows                  |
+| `padding3D`                | Padding on all sides, including back and front                |
+| `alignDepth`               | Aligns content along Z within a deeper parent                 |
+| `align`, `matchParentSize` | Aligns or sizes a child of `Box3D` in the XY plane            |
+| `backgroundMaterial`       | Frosted glass behind the content                              |
+| `vibrantEffect`            | Blends the content with what is behind it                     |
+| `rotate3D`, `scale3D`      | 3D transforms around a pivot                                  |
 
 - Order matters: put `offset` before `backgroundMaterial`, or only the content moves forward, not its background.
 - `disableSpatialHoverEffect(true)` turns off the hover effects of everything inside.

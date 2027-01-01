@@ -23,6 +23,7 @@ export { Quat } from "./core/math/Quat.ts";
 export { SpatialBuild } from "./core/platform/SpatialBuild.ts";
 export { Size } from "./core/unit/Size.ts";
 export { type ClosedFloatingPointRange, rangeTo } from "./ranges/rangeTo.ts";
+export { Alignment } from "./ui/Alignment.ts";
 export { formatWithSkeleton } from "./ui/design/calendar/formatWithSkeleton.ts";
 export { DeviceCrop } from "./ui/design/stereoImage/DeviceCrop.ts";
 export {
@@ -90,6 +91,8 @@ export {
 } from "./ui/foundation/hover/CubicBezier.ts";
 export { disableSpatialHoverEffect } from "./ui/foundation/hover/disableSpatialHoverEffect.ts";
 export { alignDepth } from "./ui/foundation/layout/alignDepth.ts";
+export { Box3D, type Box3DProps } from "./ui/foundation/layout/Box3D.tsx";
+export { align, matchParentSize } from "./ui/foundation/layout/Box3DScope.ts";
 export { DepthAlignment } from "./ui/foundation/layout/DepthAlignment.ts";
 export { depth } from "./ui/foundation/layout/depth.ts";
 export { depthIn } from "./ui/foundation/layout/depthIn.ts";
