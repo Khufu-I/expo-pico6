@@ -206,10 +206,12 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 
 ### `com.pico.spatial.ui.foundation.vibrant`
 
-| Feature / API                                                                                                                | Status          | Difficulty | Human Review | Notes                                                                                                                                                     |
-| ---------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Vibrant`, `vibrantEffect`                                                                                                   | **Implemented** | Low        | —            | [`src/ui/foundation/vibrant/`](../packages/ui/src/ui/foundation/vibrant/). `Vibrant` has 12 values in `6.3.4`.                                            |
-| `withVibrant`, `obtainVibrant`, `containsVibrant`, `takeOrElse`, `animateColorVibrantAsState`, `observeCurrentVibrantEffect` | **Outstanding** | Medium     | ⚠️ HR-1      | `withVibrant`/`obtainVibrant`/`containsVibrant`/`takeOrElse` are extensions on custom `Color` (unblocked); reactive `@Composable` helpers wait on `HR-1`. |
+| Feature / API                                               | Status          | Difficulty | Human Review | Notes                                                                                                          |
+| ----------------------------------------------------------- | --------------- | ---------- | ------------ | -------------------------------------------------------------------------------------------------------------- |
+| `Vibrant`, `vibrantEffect`                                  | **Implemented** | Low        | —            | [`src/ui/foundation/vibrant/`](../packages/ui/src/ui/foundation/vibrant/). `Vibrant` has 12 values in `6.3.4`. |
+| `Vibrant.takeOrElse`                                        | **Outstanding** | Low        | —            | Needs `Vibrant` to use the pattern for enums with extensions, as it is a plain string today.                   |
+| `withVibrant`, `obtainVibrant`, `containsVibrant`           | **Outstanding** | Medium     | —            | Extensions on the custom `Color` value class, which has to be added first.                                     |
+| `animateColorVibrantAsState`, `observeCurrentVibrantEffect` | **Outstanding** | Medium     | ⚠️ HR-1      | Reactive `@Composable` state helpers.                                                                          |
 
 ### `com.pico.spatial.ui.foundation.window`
 
@@ -541,12 +543,3 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 | Feature / API                                                                                                                 | Status          | Difficulty | Human Review    | Notes                                                                                 |
 | ----------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------- | --------------- | ------------------------------------------------------------------------------------- |
 | `TensorContent`, `readbackContent`, `readbackContentSuspend`, `readbackAsTextureResource`, `readbackAsTextureResourceSuspend` | **Outstanding** | High       | ⚠️ HR-10, HR-11 | Reads tensor outputs back to binary buffers (`TypedArray`) or ECS `TextureResource`s. |
-
----
-
-## AI-Ready Backlog (No New Rules Needed)
-
-These outstanding features follow [`packages/ui/docs/ApiDesign.md`](../packages/ui/docs/ApiDesign.md) as written today and can be implemented immediately without waiting on human review:
-
-1. **3D Layout Modifiers & Container (`com.pico.spatial.ui.foundation.layout`)**
-   - `Box3D` and `Box3DScope` (**Medium**)

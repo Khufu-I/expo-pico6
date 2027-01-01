@@ -21,7 +21,7 @@ For changes in `packages/ui`, also follow its [Contributing guide](./packages/ui
 
 [Architecture](./docs/Architecture.md) explains which package a change belongs in. Update a package's `README.md` in the same pull request as its behaviour, including why any new patch or override exists and when it can be removed.
 
-When a commit implements a PICO Spatial SDK feature, update the [feature parity doc](./docs/FeatureParity.md) in the same commit. Set the feature's status, remove it from the backlog, and note anything left out as a follow-up in its row.
+When a commit implements a PICO Spatial SDK feature, update the [feature parity doc](./docs/FeatureParity.md) in the same commit. Set the feature's status, and note anything left out as a follow-up in its row.
 
 ## Coding Style
 
