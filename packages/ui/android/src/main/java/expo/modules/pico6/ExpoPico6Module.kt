@@ -32,6 +32,7 @@ import expo.modules.pico6.ui.foundation.layout.ALIGN_DEPTH_MODIFIER
 import expo.modules.pico6.ui.foundation.layout.DEPTH_MODIFIERS
 import expo.modules.pico6.ui.foundation.layout.OFFSET_Z_MODIFIER
 import expo.modules.pico6.ui.foundation.layout.PADDING_3D_MODIFIER
+import expo.modules.pico6.ui.foundation.layout.box3DView
 import expo.modules.pico6.ui.foundation.layout.registerAlignDepthModifier
 import expo.modules.pico6.ui.foundation.layout.registerDepthModifiers
 import expo.modules.pico6.ui.foundation.layout.registerOffsetModifier
@@ -98,6 +99,7 @@ class ExpoPico6Module : Module() {
 
     spatialModelView(pendingModels)
     modelView()
+    box3DView()
     stereoImageView()
     subwindowView()
     toolbarView()
