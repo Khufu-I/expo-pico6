@@ -40,6 +40,10 @@ test.each([
     `${kotlin}/ui/platform/containers/ColorScaleFunctions.kt`,
   ],
   [
+    "src/animation/core/CubicBezierEasing.ts",
+    `${kotlin}/ui/foundation/hover/CubicBezierFunctions.kt`,
+  ],
+  [
     "src/ui/platform/lengthConversions.ts",
     `${kotlin}/ui/platform/LengthConversionFunctions.kt`,
   ],

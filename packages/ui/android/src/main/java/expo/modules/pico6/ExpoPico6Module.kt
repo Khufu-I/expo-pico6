@@ -25,6 +25,7 @@ import expo.modules.pico6.ui.foundation.geometry.rotation3DFunctions
 import expo.modules.pico6.ui.foundation.haptic.CONTROLLER_HAPTIC_FEEDBACK_MODIFIER
 import expo.modules.pico6.ui.foundation.haptic.registerControllerHapticFeedbackModifier
 import expo.modules.pico6.ui.foundation.hover.DISABLE_SPATIAL_HOVER_EFFECT_MODIFIER
+import expo.modules.pico6.ui.foundation.hover.cubicBezierFunctions
 import expo.modules.pico6.ui.foundation.hover.registerDisableSpatialHoverEffectModifier
 import expo.modules.pico6.ui.foundation.layout.ALIGN_DEPTH_MODIFIER
 import expo.modules.pico6.ui.foundation.layout.DEPTH_MODIFIERS
@@ -88,6 +89,7 @@ class ExpoPico6Module : Module() {
     spatialBuildFunctions()
     sizeFunctions()
     colorScaleFunctions()
+    cubicBezierFunctions()
     rotation3DFunctions()
     offset3DFunctions()
     lengthConversionFunctions()
