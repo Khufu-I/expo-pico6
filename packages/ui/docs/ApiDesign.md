@@ -120,7 +120,7 @@ const Dimming = Object.defineProperty(
 
 ### Member Functions and Extensions
 
-Forward member functions, companion functions, and Kotlin extension functions/properties on package-owned value types (such as `Rotation3D.rotateBy`, `CubicBezierEasing.toCubicBezier`, `SpringEasingArgs.toSpring`, and `Offset3D.getDistance`) to a synchronous `Function` in the matching Kotlin module (for example [`Rotation3DFunctions.kt`](../android/src/main/java/expo/modules/pico6/ui/foundation/geometry/Rotation3DFunctions.kt)), named after the PICO API it calls:
+Forward member functions, companion functions, and Kotlin extension functions/properties on package-owned value types (such as `Rotation3D.rotateBy`, `CubicBezierEasing.toCubicBezier`, and `Offset3D.getDistance`) to a synchronous `Function` in the matching Kotlin module (for example [`Rotation3DFunctions.kt`](../android/src/main/java/expo/modules/pico6/ui/foundation/geometry/Rotation3DFunctions.kt)), named after the PICO API it calls:
 
 ```kotlin
 Function("Rotation3D.rotateBy") { rotation: Rotate3DRecord, other: Rotate3DRecord ->
@@ -131,8 +131,8 @@ Function("Rotation3D.rotateBy") { rotation: Rotate3DRecord, other: Rotate3DRecor
 - PICO overloads need one native function each, such as `Rotation3D.rotateByQuat`. The TypeScript method picks the right one.
 - Define methods and extension properties on the instance as **non-enumerable** properties (using `describeMethods` or `Object.defineProperty`). Callers write `rotation.rotateBy(other)` or `easing.toCubicBezier()`, just like Kotlin, and the native bridge only copies enumerable properties, so the record stays plain data. Spreading an instance drops its methods.
 - For Kotlin operator overloads (`+`, `-`, `*`, `/`, `%`, unary `-`, `..`), expose Kotlin's underlying operator function names (`plus`, `minus`, `times`, `div`, `rem`, `unaryMinus`, `rangeTo`) as non-enumerable methods on value types (or top-level functions for primitives like `rangeTo`), forwarding to Kotlin and hydrating returned value objects. Never invent non-Kotlin names.
-- Native results (including module-level token objects such as `MotionTokens`) are plain data. Hydrate them through the value factory so methods are attached before returning them.
-- Forward constructors that check their values, such as `Quat`. Others, such as `Rotation3D`, only store values and stay in TypeScript.
+- Native results (including module-level token objects such as `MotionTokens`) are plain data. Hydrate them through the value factory so methods are attached before returning them. Read module-level native token objects **lazily on first access** and cache the hydrated result behind enumerable getters—never call native functions eagerly at module import time, as [`package.json`](../package.json) sets `"sideEffects": false` and [`src/index.ts`](../src/index.ts) re-exports the entire package.
+- Forward constructors and helpers that compute or validate values, such as `Quat`. Pure data builders that only store values, such as `Rotation3D` and `SpringEasingArgs.toSpring`, stay in TypeScript.
 
 ### Bridge Values
 
@@ -157,6 +157,7 @@ export const Dp = { Unspecified: Number.NaN } as const;
 - Take the special value from the SDK instead of inventing one. A made-up value such as `-1` can also be a valid input.
 - Check that the value reaches Kotlin unchanged. `NaN` does in props and modifiers, but `JSON.stringify` turns it into `null`.
 - In Kotlin records, use the default value itself, such as `val radius: Float = 0f`. Make a field nullable only when leaving it out means something else, such as a default that PICO computes.
+- **Interoperating with `@expo/ui` wire types.** When a Compose or PICO type is more general than `@expo/ui`'s counterpart (such as Compose's generic `SpringSpec<T>` vs. `@expo/ui`'s `number`-only `spring`), define the full generic type using the same wire shape (for example `$type: "spring"`) with a default type parameter matching `@expo/ui` (`T = number`). Scalar usage stays structurally assignable to `@expo/ui`, while structured spatial types (such as `Offset3D`) stay type-safe in TypeScript and deserialize into typed Kotlin records in `@expo-pico6/ui`.
 
 ## Modifier Pattern
 
