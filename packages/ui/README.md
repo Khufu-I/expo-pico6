@@ -24,9 +24,9 @@ The `postinstall` paths assume a flat `node_modules`. If your package manager ne
 
 All options of [`@expo-pico6/runtime`](../runtime/README.md#plugin-options), plus:
 
-| Option            | Default | Purpose                                                                                       |
-| ----------------- | ------- | --------------------------------------------------------------------------------------------- |
-| `editorAssetPath` | none    | Path, relative to the app root, of a PICO Spatial Tools module that compiles `.bundle` assets |
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `editorAssetPath` | none | Path, relative to the app root, of a PICO Spatial Tools module that compiles `.bundle` assets |
 
 ## API
 
@@ -48,29 +48,29 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 </Host>;
 ```
 
-| Component          | Purpose                                                |
-| ------------------ | ------------------------------------------------------ |
-| `SpatialModelView` | Loads a 3D model. Give it a size in `modifiers`.       |
-| `Model`            | Shows the loaded model, inside its `SpatialModelView`  |
-| `StereoImage`      | Normal, side-by-side or top-and-bottom stereo image    |
-| `Box3D`            | Stacks its children along Z, back to front             |
-| `Subwindow`        | Panel beside the main window, 360 dp wide              |
-| `Toolbar`          | Floating bar at the bottom center, in one or two parts |
-| `SpatialPopup`     | Popup in front of the window, anchored to its parent   |
-| `TabBar`           | Floating navigation at the top center, at most 7 items |
+| Component | Purpose |
+| --- | --- |
+| `SpatialModelView` | Loads a 3D model. Give it a size in `modifiers`. |
+| `Model` | Shows the loaded model, inside its `SpatialModelView` |
+| `StereoImage` | Normal, side-by-side or top-and-bottom stereo image |
+| `Box3D` | Stacks its children along Z, back to front |
+| `Subwindow` | Panel beside the main window, 360 dp wide |
+| `Toolbar` | Floating bar at the bottom center, in one or two parts |
+| `SpatialPopup` | Popup in front of the window, anchored to its parent |
+| `TabBar` | Floating navigation at the top center, at most 7 items |
 
-| Modifier                   | Purpose                                                       |
-| -------------------------- | ------------------------------------------------------------- |
-| `offset`                   | Moves content along Z, in dp. Positive is towards the viewer. |
-| `depth`, `depthIn`         | Sets or limits the depth, within what the parent allows       |
-| `requiredDepth`            | Sets the depth, whatever the parent allows                    |
-| `requiredDepthIn`          | Limits the depth, whatever the parent allows                  |
-| `padding3D`                | Padding on all sides, including back and front                |
-| `alignDepth`               | Aligns content along Z within a deeper parent                 |
-| `align`, `matchParentSize` | Aligns or sizes a child of `Box3D` in the XY plane            |
-| `backgroundMaterial`       | Frosted glass behind the content                              |
-| `vibrantEffect`            | Blends the content with what is behind it                     |
-| `rotate3D`, `scale3D`      | 3D transforms around a pivot                                  |
+| Modifier | Purpose |
+| --- | --- |
+| `offset` | Moves content along Z, in dp. Positive is towards the viewer. |
+| `depth`, `depthIn` | Sets or limits the depth, within what the parent allows |
+| `requiredDepth` | Sets the depth, whatever the parent allows |
+| `requiredDepthIn` | Limits the depth, whatever the parent allows |
+| `padding3D` | Padding on all sides, including back and front |
+| `alignDepth` | Aligns content along Z within a deeper parent |
+| `align`, `matchParentSize` | Aligns or sizes a child of `Box3D` in the XY plane |
+| `backgroundMaterial` | Frosted glass behind the content |
+| `vibrantEffect` | Blends the content with what is behind it |
+| `rotate3D`, `scale3D` | 3D transforms around a pivot |
 
 - Order matters: put `offset` before `backgroundMaterial`, or only the content moves forward, not its background.
 - `disableSpatialHoverEffect(true)` turns off the hover effects of everything inside.
@@ -148,25 +148,25 @@ const [model, setModel] = useState<LoadedModel>();
 
 ## Differences from PICO Spatial SDK 6.3.4
 
-| Here                                                                              | PICO Spatial SDK                                     | Why                                                                                                                                           |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `modifiers`                                                                       | `modifier`                                           | `@expo/ui` passes modifiers as an array                                                                                                       |
-| No `Source.bundle`                                                                | `Source.bundle`                                      | An `AssetBundle` can't cross the native bridge                                                                                                |
-| `state instanceof ModelLoadingState.Success`                                      | `state is ModelLoadingState.Success`                 | TypeScript has no `is` operator. Works for `Error` too. `Loading` is a single object, so compare it with `===`                                |
-| `AnimationPlaybackController` getters return promises, and `valid` is `isValid()` | They return values                                   | PICO only allows them on the main thread, and JS runs on another. The other methods are queued there in order. `entity` isn't wrapped         |
-| `controllerHapticFeedback(type)`                                                  | Also takes an `interactionSource`                    | An `InteractionSource` can't cross the native bridge                                                                                          |
-| `AnimationResource` only has `getName` and `repeat`                               | `group`, `sequence`, `generate`, `toGlobal`, `close` | Not wrapped                                                                                                                                   |
-| `locale` as a BCP 47 tag, such as `"en-US"`                                       | `Locale`                                             | JavaScript has no `java.util.Locale` objects                                                                                                  |
-| `assetUri` accepts `file://`                                                      | `bitmap: ImageBitmap` overload                       | An `ImageBitmap` can't cross the native bridge                                                                                                |
-| `StereoImage` `onError`                                                           | none                                                 | Decoding can fail                                                                                                                             |
-| `rangeTo(0, 1)`                                                                   | `0f..1f`                                             | TypeScript has no `..` operator. It is short for `rangeTo` in Kotlin                                                                          |
-| `offset.plus(other)`                                                              | `offset + other`                                     | TypeScript has no operator overloading. Uses Kotlin's underlying operator method names (`plus`, `minus`, `times`, `div`, `rem`, `unaryMinus`) |
-| `Number.isNaN(dp)`                                                                | `dp.isUnspecified`                                   | `Dp` is a plain number, and `Dp.Unspecified` is `NaN`, which never equals itself                                                              |
-| `{ ...offset, z: 1 }`                                                             | `offset.copy(z = 1)`                                 | Values are plain objects, which spread already copies                                                                                         |
-| `TabBar.Item`                                                                     | `TabBarScope.item`                                   | React components have capitalized names                                                                                                       |
-| String or number as `TabBar.Item` content                                         | `Text`, `NumberBadge`                                | PICO's own components aren't wrapped. Elements are shown as they are                                                                          |
-| `convertToMeters(value, LengthUnit.Centimeters)`                                  | `value.convertToMeters(LengthUnit.Centimeters)`      | Extending `Number.prototype` would affect the whole app. The other conversions work the same way                                              |
-| `Quat` has only its values and `identity`                                         | Also operators, interpolation and conversions        | Only needed to convert to and from `Rotation3D`                                                                                               |
+| Here | PICO Spatial SDK | Why |
+| --- | --- | --- |
+| `modifiers` | `modifier` | `@expo/ui` passes modifiers as an array |
+| No `Source.bundle` | `Source.bundle` | An `AssetBundle` can't cross the native bridge |
+| `state instanceof ModelLoadingState.Success` | `state is ModelLoadingState.Success` | TypeScript has no `is` operator. Works for `Error` too. `Loading` is a single object, so compare it with `===` |
+| `AnimationPlaybackController` getters return promises, and `valid` is `isValid()` | They return values | PICO only allows them on the main thread, and JS runs on another. The other methods are queued there in order. `entity` isn't wrapped |
+| `controllerHapticFeedback(type)` | Also takes an `interactionSource` | An `InteractionSource` can't cross the native bridge |
+| `AnimationResource` only has `getName` and `repeat` | `group`, `sequence`, `generate`, `toGlobal`, `close` | Not wrapped |
+| `locale` as a BCP 47 tag, such as `"en-US"` | `Locale` | JavaScript has no `java.util.Locale` objects |
+| `assetUri` accepts `file://` | `bitmap: ImageBitmap` overload | An `ImageBitmap` can't cross the native bridge |
+| `StereoImage` `onError` | none | Decoding can fail |
+| `rangeTo(0, 1)` | `0f..1f` | TypeScript has no `..` operator. It is short for `rangeTo` in Kotlin |
+| `offset.plus(other)` | `offset + other` | TypeScript has no operator overloading. Uses Kotlin's underlying operator method names (`plus`, `minus`, `times`, `div`, `rem`, `unaryMinus`) |
+| `Number.isNaN(dp)` | `dp.isUnspecified` | `Dp` is a plain number, and `Dp.Unspecified` is `NaN`, which never equals itself |
+| `{ ...offset, z: 1 }` | `offset.copy(z = 1)` | Values are plain objects, which spread already copies |
+| `TabBar.Item` | `TabBarScope.item` | React components have capitalized names |
+| String or number as `TabBar.Item` content | `Text`, `NumberBadge` | PICO's own components aren't wrapped. Elements are shown as they are |
+| `convertToMeters(value, LengthUnit.Centimeters)` | `value.convertToMeters(LengthUnit.Centimeters)` | Extending `Number.prototype` would affect the whole app. The other conversions work the same way |
+| `Quat` has only its values and `identity` | Also operators, interpolation and conversions | Only needed to convert to and from `Rotation3D` |
 
 ## Layout
 

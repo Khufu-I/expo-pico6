@@ -8,12 +8,12 @@ Apps that use [`@expo-pico6/ui`](../ui/README.md) or [`@expo-pico6/runtime`](../
 
 ## Workarounds
 
-| Workaround              | Where                           | Why                                                                                                                                       | Remove when                     |
-| ----------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Dependency substitution | `plugin/`                       | The fork contains the same classes as AndroidX `ui`, `ui-graphics`, `ui-text` and `foundation`. Having both fails with duplicate classes. | PICO stops shipping a fork      |
-| Bytecode rewrite        | `compose-compat-gradle-plugin/` | Material3 calls 13 Compose methods the fork lacks, which would throw `NoSuchMethodError`.                                                 | The fork reaches Compose 1.12   |
-| `LocalLocale`           | `android/`                      | Replacement for one of those methods, called by the rewritten code                                                                        | The fork reaches Compose 1.12   |
-| `@expo/ui` patch        | `patches/`                      | `@expo/ui` uses `KeyboardType.PasswordVisible`, which the fork lacks. The patch uses `Password` instead.                                  | The fork adds `PasswordVisible` |
+| Workaround | Where | Why | Remove when |
+| --- | --- | --- | --- |
+| Dependency substitution | `plugin/` | The fork contains the same classes as AndroidX `ui`, `ui-graphics`, `ui-text` and `foundation`. Having both fails with duplicate classes. | PICO stops shipping a fork |
+| Bytecode rewrite | `compose-compat-gradle-plugin/` | Material3 calls 13 Compose methods the fork lacks, which would throw `NoSuchMethodError`. | The fork reaches Compose 1.12 |
+| `LocalLocale` | `android/` | Replacement for one of those methods, called by the rewritten code | The fork reaches Compose 1.12 |
+| `@expo/ui` patch | `patches/` | `@expo/ui` uses `KeyboardType.PasswordVisible`, which the fork lacks. The patch uses `Password` instead. | The fork adds `PasswordVisible` |
 
 `@expo/ui` must also be built from source, so that it compiles against the fork. Prebuild fails if that setting or the patch is missing.
 

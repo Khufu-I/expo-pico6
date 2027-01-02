@@ -1,5 +1,14 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "formatter": { "indentStyle": "space" }
+  "formatter": { "indentStyle": "space" },
+  "markdown": {
+    "formatter": {
+      // Compact GFM tables (lineWidth: 1 covers narrow ones) without wrapping
+      // prose or code blocks. Replace when Biome adds a compact-table option:
+      // https://github.com/biomejs/biome/discussions/13523
+      "proseWrap": "never",
+      "lineWidth": 1
+    }
+  }
 }
