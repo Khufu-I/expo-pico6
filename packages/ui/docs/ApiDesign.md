@@ -231,31 +231,31 @@ PICO's `ui:design` and `ui:foundation` APIs accept standard Jetpack Compose prim
 
 ## Translating Kotlin-Only Features
 
-| Kotlin / Compose feature                                                      | TypeScript convention                                                                                                                                                                                       |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `enum class` (`Material.Thick`)                                               | Branded `as const` string object + type of the same name at its matching `com.pico.spatial.*` path (e.g. `src/ui/platform/Material.ts`)                                                                     |
-| `enum class` with properties or extensions (`DisplayMode.STEREO.value`)       | Frozen singleton objects with properties or non-enumerable getters; Kotlin accepts a 1-field `@OptimizedRecord`                                                                                             |
-| Class with companion constants (`NormalizedPoint3D.Left`, `RotationAxis3D.Y`) | Branded object type + callable factory with the constants attached at its matching path (e.g. `src/ui/foundation/geometry/NormalizedPoint3D.ts`)                                                            |
-| Extension functions/properties on value types (`easing.toCubicBezier()`)      | Non-enumerable methods/getters on the instance via `describeMethods` / `Object.defineProperty`; hydrate plain native results through the factory                                                            |
-| `Dp` parameters (`24.dp`)                                                     | `Dp`: a plain `number` in dp (documented in JSDoc), or `Dp.Unspecified`, which is `NaN`. `Float` in Kotlin                                                                                                  |
-| `Color` (`Color.White`, `color.withVibrant(...)`)                             | Custom branded `Color` value class with non-enumerable PICO extensions; compact flat wire representation                                                                                                    |
-| `Shape` / `RoundedCornerShape`                                                | `@expo/ui`'s `BuiltinShape` / `Shapes` (narrowed to `rectangle \| circle \| roundedCorner` where PICO requires `RoundedCornerShape`); mirrored `ShapeRecord` in Kotlin                                      |
-| `PaddingValues`                                                               | `Dp \| PaddingValuesRecord` normalized in TS; reuse `@expo/ui`'s `PaddingValuesRecord` in TS and Kotlin                                                                                                     |
-| `TextStyle`                                                                   | `TextStyle` record aligned with `@expo/ui`'s `Text` fields using custom `Color`; Kotlin `TextStyleRecord` reusing `@expo/ui`'s public text enums                                                            |
-| `Arrangement`                                                                 | Reuse `@expo/ui`'s `HorizontalArrangement` / `VerticalArrangement` (TS & Kotlin); `fixedSpacedBy` only on PICO-owned components                                                                             |
-| `Painter` / `ImageVector` / `ImageBitmap`                                     | `PainterSource = ImageSourcePropType \| PicoIcon`; Kotlin reuses `ImageSource` + `ExpoUIModule.imageLoader` via `rememberImageSourcePainter`. Keep `@Composable () -> Unit` icons as `ReactNode` slots      |
-| `Brush`                                                                       | Deferred (use `Color` for solid colors until a non-experimental PICO API requires gradients)                                                                                                                |
-| `State<T>` on props / `*Colors`                                               | Plain values `T` (React re-renders drive Compose state; reactive `@Composable` helpers deferred to `HR-1`/`HR-3`)                                                                                           |
-| `Set<ViewPoint>`                                                              | `readonly ViewPoint[]` (serializes directly over the native bridge; Kotlin deduplicates into a `Set`)                                                                                                       |
-| Default parameters (`backgroundMaterial`)                                     | Single function with matching positional parameters and defaults                                                                                                                                            |
-| Overloads (`scale3D`)                                                         | One TypeScript overload signature per supported PICO overload                                                                                                                                               |
-| Lambda overloads (`scale3D { ... }`, `rotate3D { ... }`)                      | Not supported                                                                                                                                                                                               |
-| Operator overloads (e.g. `offset + other`, `-offset`, `0f..1f`)               | Expose Kotlin's underlying operator function names (`plus`, `minus`, `times`, `div`, `rem`, `unaryMinus`, `rangeTo`) as non-enumerable methods (or top-level functions for primitives) forwarding to Kotlin |
-| Trailing `@Composable` content lambdas                                        | `children` for single-slot containers; keep prop names aligned with PICO's slot names for multi-slot components                                                                                             |
-| Content lambdas with a parameter (`content: (state) -> Unit`)                 | A function as `children`                                                                                                                                                                                    |
-| `sealed class` (`SurroundingsEffect`, `OpenStageResult`)                      | Union type + object with singleton instances (`===`) and callable `Symbol.hasInstance` factories (no `new`, checked with `instanceof`); flat tagged `@OptimizedRecord`                                      |
-| Native objects (`LoadedModel`)                                                | Expo shared object, so only an id crosses the bridge. View events can't contain one: send an id and let JS fetch the object                                                                                 |
-| `@MainThread` methods (`AnimationPlaybackController`)                         | Queue calls on the main thread without blocking JS. Getters return promises                                                                                                                                 |
+| Kotlin / Compose feature | TypeScript convention |
+| --- | --- |
+| `enum class` (`Material.Thick`) | Branded `as const` string object + type of the same name at its matching `com.pico.spatial.*` path (e.g. `src/ui/platform/Material.ts`) |
+| `enum class` with properties or extensions (`DisplayMode.STEREO.value`) | Frozen singleton objects with properties or non-enumerable getters; Kotlin accepts a 1-field `@OptimizedRecord` |
+| Class with companion constants (`NormalizedPoint3D.Left`, `RotationAxis3D.Y`) | Branded object type + callable factory with the constants attached at its matching path (e.g. `src/ui/foundation/geometry/NormalizedPoint3D.ts`) |
+| Extension functions/properties on value types (`easing.toCubicBezier()`) | Non-enumerable methods/getters on the instance via `describeMethods` / `Object.defineProperty`; hydrate plain native results through the factory |
+| `Dp` parameters (`24.dp`) | `Dp`: a plain `number` in dp (documented in JSDoc), or `Dp.Unspecified`, which is `NaN`. `Float` in Kotlin |
+| `Color` (`Color.White`, `color.withVibrant(...)`) | Custom branded `Color` value class with non-enumerable PICO extensions; compact flat wire representation |
+| `Shape` / `RoundedCornerShape` | `@expo/ui`'s `BuiltinShape` / `Shapes` (narrowed to `rectangle \| circle \| roundedCorner` where PICO requires `RoundedCornerShape`); mirrored `ShapeRecord` in Kotlin |
+| `PaddingValues` | `Dp \| PaddingValuesRecord` normalized in TS; reuse `@expo/ui`'s `PaddingValuesRecord` in TS and Kotlin |
+| `TextStyle` | `TextStyle` record aligned with `@expo/ui`'s `Text` fields using custom `Color`; Kotlin `TextStyleRecord` reusing `@expo/ui`'s public text enums |
+| `Arrangement` | Reuse `@expo/ui`'s `HorizontalArrangement` / `VerticalArrangement` (TS & Kotlin); `fixedSpacedBy` only on PICO-owned components |
+| `Painter` / `ImageVector` / `ImageBitmap` | `PainterSource = ImageSourcePropType \| PicoIcon`; Kotlin reuses `ImageSource` + `ExpoUIModule.imageLoader` via `rememberImageSourcePainter`. Keep `@Composable () -> Unit` icons as `ReactNode` slots |
+| `Brush` | Deferred (use `Color` for solid colors until a non-experimental PICO API requires gradients) |
+| `State<T>` on props / `*Colors` | Plain values `T` (React re-renders drive Compose state; reactive `@Composable` helpers deferred to `HR-1`/`HR-3`) |
+| `Set<ViewPoint>` | `readonly ViewPoint[]` (serializes directly over the native bridge; Kotlin deduplicates into a `Set`) |
+| Default parameters (`backgroundMaterial`) | Single function with matching positional parameters and defaults |
+| Overloads (`scale3D`) | One TypeScript overload signature per supported PICO overload |
+| Lambda overloads (`scale3D { ... }`, `rotate3D { ... }`) | Not supported |
+| Operator overloads (e.g. `offset + other`, `-offset`, `0f..1f`) | Expose Kotlin's underlying operator function names (`plus`, `minus`, `times`, `div`, `rem`, `unaryMinus`, `rangeTo`) as non-enumerable methods (or top-level functions for primitives) forwarding to Kotlin |
+| Trailing `@Composable` content lambdas | `children` for single-slot containers; keep prop names aligned with PICO's slot names for multi-slot components |
+| Content lambdas with a parameter (`content: (state) -> Unit`) | A function as `children` |
+| `sealed class` (`SurroundingsEffect`, `OpenStageResult`) | Union type + object with singleton instances (`===`) and callable `Symbol.hasInstance` factories (no `new`, checked with `instanceof`); flat tagged `@OptimizedRecord` |
+| Native objects (`LoadedModel`) | Expo shared object, so only an id crosses the bridge. View events can't contain one: send an id and let JS fetch the object |
+| `@MainThread` methods (`AnimationPlaybackController`) | Queue calls on the main thread without blocking JS. Getters return promises |
 
 ## Checklist for Adding or Updating an API
 

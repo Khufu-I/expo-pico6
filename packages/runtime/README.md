@@ -18,12 +18,12 @@ Follow the [`@expo-pico6/ui` setup](../ui/README.md#setup), installing and listi
 
 ## Plugin options
 
-| Option               | Default         | Purpose                                                                            |
-| -------------------- | --------------- | ---------------------------------------------------------------------------------- |
-| `bomVersion`         | `6.3.4`         | PICO Spatial SDK version. Must match the Compose fork version in `compose-compat`. |
-| `defaultWindowSize`  | `1280x720`      | Window size in dp                                                                  |
-| `materialBackground` | `true`          | System frosted glass behind the window                                             |
-| `architectures`      | `["arm64-v8a"]` | ABIs to build. Add `x86_64` for an x86 emulator.                                   |
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `bomVersion` | `6.3.4` | PICO Spatial SDK version. Must match the Compose fork version in `compose-compat`. |
+| `defaultWindowSize` | `1280x720` | Window size in dp |
+| `materialBackground` | `true` | System frosted glass behind the window |
+| `architectures` | `["arm64-v8a"]` | ABIs to build. Add `x86_64` for an x86 emulator. |
 
 ## Patch: `expo-modules-core`
 

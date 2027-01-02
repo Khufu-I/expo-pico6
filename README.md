@@ -4,12 +4,12 @@ Add PICO OS 6 support to Expo, built on `@expo/ui`. Requires Expo SDK 58 (React 
 
 ## Packages
 
-| Folder                                                           | Package                      | Purpose                                                            |
-| ---------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------ |
-| [`packages/ui`](./packages/ui/README.md)                         | `@expo-pico6/ui`             | Spatial components and modifiers. The package apps install.        |
-| [`packages/runtime`](./packages/runtime/README.md)               | `@expo-pico6/runtime`        | Launches an Expo app in a PICO window.                             |
+| Folder | Package | Purpose |
+| --- | --- | --- |
+| [`packages/ui`](./packages/ui/README.md) | `@expo-pico6/ui` | Spatial components and modifiers. The package apps install. |
+| [`packages/runtime`](./packages/runtime/README.md) | `@expo-pico6/runtime` | Launches an Expo app in a PICO window. |
 | [`packages/compose-compat`](./packages/compose-compat/README.md) | `@expo-pico6/compose-compat` | Makes Expo and Material3 work with PICO's fork of Jetpack Compose. |
-| [`apps/example`](./apps/example/README.md)                       | not published                | Demo app, also used for device checks.                             |
+| [`apps/example`](./apps/example/README.md) | not published | Demo app, also used for device checks. |
 
 Each package depends on the one below it. No package is published yet.
 
