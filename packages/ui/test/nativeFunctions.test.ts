@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "@jest/globals";
 
+import { ColorSpaces } from "../src/ui/graphics/colorspace/ColorSpaces.ts";
+
 const root = join(__dirname, "..");
 const kotlin = "android/src/main/java/expo/modules/pico6";
 
@@ -38,6 +40,7 @@ test.each([
     "src/ui/foundation/geometry/Rotation3D.ts",
     `${kotlin}/ui/foundation/geometry/Rotation3DFunctions.kt`,
   ],
+  ["src/ui/graphics/Color.ts", `${kotlin}/ui/graphics/ColorFunctions.kt`],
   ["src/ui/geometry/Offset3D.ts", `${kotlin}/ui/geometry/Offset3DFunctions.kt`],
   [
     "src/ui/platform/containers/ColorScale.ts",
@@ -59,4 +62,13 @@ test.each([
   const defined = await findNames(kt, /\bFunction\("([^"]+)"\)/g);
   expect(defined).not.toHaveLength(0);
   expect(called).toStrictEqual(defined);
+});
+
+test("ColorSpaces has exactly the color spaces Kotlin maps, except the internal one", async () => {
+  const path = `${kotlin}/ui/graphics/colorspace/ColorSpaceName.kt`;
+  const names = await findNames(path, /^ {2}[A-Z0-9_]+\("([^"]+)"\)/gm);
+  const mapped = await findNames(path, /-> ColorSpaces\.(\w+)/g);
+  expect(names.filter((name) => name !== "Unspecified")).toStrictEqual(mapped);
+  expect(Object.values(ColorSpaces).sort()).toStrictEqual(mapped);
+  expect(Object.keys(ColorSpaces)).toStrictEqual(Object.values(ColorSpaces));
 });

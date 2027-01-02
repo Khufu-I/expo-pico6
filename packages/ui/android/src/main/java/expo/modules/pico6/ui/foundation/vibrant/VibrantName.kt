@@ -32,3 +32,5 @@ enum class VibrantName(val value: String) : Enumerable {
     UNSPECIFIED -> Vibrant.Unspecified
   }
 }
+
+fun Vibrant.toName() = VibrantName.entries.first { it.toPico() == this }
