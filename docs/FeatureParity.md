@@ -210,7 +210,7 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 | --- | --- | --- | --- | --- |
 | `Vibrant`, `vibrantEffect` | **Implemented** | Low | — | [`src/ui/foundation/vibrant/`](../packages/ui/src/ui/foundation/vibrant/). `Vibrant` has 12 values in `6.3.4`. |
 | `Vibrant.takeOrElse` | **Outstanding** | Low | — | Needs `Vibrant` to use the pattern for enums with extensions, as it is a plain string today. |
-| `withVibrant`, `obtainVibrant`, `containsVibrant` | **Outstanding** | Medium | — | Extensions on the custom `Color` value class, which has to be added first. |
+| `withVibrant`, `obtainVibrant`, `containsVibrant` | **Implemented** | Medium | — | Methods of [`src/ui/graphics/Color.ts`](../packages/ui/src/ui/graphics/Color.ts), which also has `Color.Vibrant`. |
 | `animateColorVibrantAsState`, `observeCurrentVibrantEffect` | **Outstanding** | Medium | ⚠️ HR-1 | Reactive `@Composable` state helpers. |
 
 ### `com.pico.spatial.ui.foundation.window`
@@ -275,7 +275,7 @@ Before AI agents implement any feature marked `⚠️ HR-#` below, a human shoul
 | Feature / API | Status | Difficulty | Human Review | Notes |
 | --- | --- | --- | --- | --- |
 | `Subwindow`, `SubwindowPlacement` | **Implemented** | — | — | [`src/ui/design/windows/Subwindow.tsx`](../packages/ui/src/ui/design/windows/Subwindow.tsx) |
-| `Toolbar`, `ToolbarDefaults`, `ToolbarSegmentConfiguration` | **Implemented** | — | — | [`src/ui/design/windows/Toolbar.tsx`](../packages/ui/src/ui/design/windows/Toolbar.tsx). Follow up: migrate `backgroundColor` to custom `Color`. |
+| `Toolbar`, `ToolbarDefaults`, `ToolbarSegmentConfiguration` | **Implemented** | — | — | [`src/ui/design/windows/Toolbar.tsx`](../packages/ui/src/ui/design/windows/Toolbar.tsx). |
 | `SpatialPopup`, `rememberSpatialPopupPositionProvider` | **Implemented** | — | — | [`src/ui/design/windows/SpatialPopup.tsx`](../packages/ui/src/ui/design/windows/SpatialPopup.tsx). |
 | `TabBar` (`TabBar.Item` for `TabBarScope.item`) | **Implemented** | — | — | [`src/ui/design/windows/TabBar.tsx`](../packages/ui/src/ui/design/windows/TabBar.tsx). |
 | `SpatialPopupDefaults` | **N/A** | — | — | All of its members are `internal` in `6.3.4`. |

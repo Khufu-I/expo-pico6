@@ -1,12 +1,12 @@
 import type { PaddingValuesRecord } from "@expo/ui/jetpack-compose";
-import type { ColorValue } from "react-native";
 
 import { toPaddingValues } from "../../../internal/padding.ts";
+import { Color } from "../../graphics/Color.ts";
 import type { Dp } from "../../unit/Dp.ts";
 
 export type ToolbarSegmentConfiguration = {
   readonly enableMaterial: boolean;
-  readonly backgroundColor: ColorValue;
+  readonly backgroundColor: Color;
   readonly cornerSize: Dp;
   readonly contentPadding: PaddingValuesRecord;
   readonly itemGap: Dp;
@@ -17,7 +17,7 @@ export type ToolbarSegmentConfiguration = {
 /** Sizes are in dp. A number for `contentPadding` applies to all sides. */
 const segmentConfiguration = (
   enableMaterial = true,
-  backgroundColor: ColorValue = "transparent",
+  backgroundColor: Color = Color.Transparent,
   cornerSize: Dp = 32,
   contentPadding: Dp | PaddingValuesRecord = 8,
   itemGap: Dp = 4,

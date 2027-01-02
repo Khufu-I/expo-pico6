@@ -107,6 +107,12 @@ export { vibrantEffect } from "./ui/foundation/vibrant/vibrantEffect.ts";
 export { AugmentContentAlignment } from "./ui/foundation/window/AugmentContentAlignment.ts";
 export { WindowSizeBehaviors } from "./ui/foundation/window/WindowSizeBehaviors.ts";
 export { Offset3D } from "./ui/geometry/Offset3D.ts";
+export { Color } from "./ui/graphics/Color.ts";
+export {
+  type ColorSpace,
+  ColorSpaces,
+  type Rgb,
+} from "./ui/graphics/colorspace/ColorSpaces.ts";
 export { UpperLimbRenderMode } from "./ui/platform/ability/UpperLimbRenderMode.ts";
 export { ColorScale } from "./ui/platform/containers/ColorScale.ts";
 export { OpenStageResult } from "./ui/platform/containers/OpenStageResult.ts";

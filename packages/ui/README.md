@@ -76,6 +76,22 @@ import { backgroundMaterial, Material, offset } from "@expo-pico6/ui";
 - `disableSpatialHoverEffect(true)` turns off the hover effects of everything inside.
 - `rotate3D` with a positive angle around `RotationAxis3D.Y` moves the right edge away, where the window can hide it. Use a negative angle (or `RotationAxis3D(0, -1, 0)`) to bring it forward.
 
+### Colors
+
+`Color` works as in Compose, with PICO's vibrant extensions:
+
+```tsx
+Color(0xff3366ff);
+Color(1, 1, 1, 0.5);
+Color(1, 0, 0, 1, ColorSpaces.DisplayP3); // A red that sRGB can't show
+Color.White.withVibrant(Vibrant.Light);
+Color.Vibrant.withVibrant(Vibrant.Light); // Only the blend, without a color of its own
+```
+
+Only sRGB colors can have a `Vibrant`, so convert others first: `color.convert(ColorSpaces.Srgb).withVibrant(Vibrant.Light)`.
+
+Only the components of this package take a `Color`. Those of `@expo/ui` take React Native colors, such as `"#3366FF"`.
+
 ### Controller haptics
 
 `controllerHapticFeedback` vibrates the hand controller when it presses the content:
@@ -162,6 +178,9 @@ const [model, setModel] = useState<LoadedModel>();
 | `rangeTo(0, 1)` | `0f..1f` | TypeScript has no `..` operator. It is short for `rangeTo` in Kotlin |
 | `offset.plus(other)` | `offset + other` | TypeScript has no operator overloading. Uses Kotlin's underlying operator method names (`plus`, `minus`, `times`, `div`, `rem`, `unaryMinus`) |
 | `Number.isNaN(dp)` | `dp.isUnspecified` | `Dp` is a plain number, and `Dp.Unspecified` is `NaN`, which never equals itself |
+| `Color(0xffff0000)` instead of `Color(255, 0, 0)` | `Color(255, 0, 0)` | JavaScript can't tell the `Int` overload from the `Float` one, so `Color(1, 0, 0)` always takes values from 0 to 1 |
+| `ColorSpace` has no members | `name`, `isWideGamut`, `getMinValue` and others | Not wrapped. Custom `Rgb` color spaces aren't either, as a Compose `Color` can't use them |
+| No `Color.toColor4` | `toColor4` | `Color4` isn't wrapped yet |
 | `{ ...offset, z: 1 }` | `offset.copy(z = 1)` | Values are plain objects, which spread already copies |
 | `TabBar.Item` | `TabBarScope.item` | React components have capitalized names |
 | String or number as `TabBar.Item` content | `Text`, `NumberBadge` | PICO's own components aren't wrapped. Elements are shown as they are |

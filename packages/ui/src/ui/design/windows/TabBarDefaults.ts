@@ -1,5 +1,4 @@
-import type { ColorValue } from "react-native";
-
+import { Color } from "../../graphics/Color.ts";
 import type { Dp } from "../../unit/Dp.ts";
 import { MotionTokens } from "../tokens/MotionTokens.ts";
 
@@ -27,7 +26,7 @@ export const TabBarDefaults = {
   ItemCornerRadius: 24 as Dp,
   ItemTextHeight: 18 as Dp,
   MainContentMinSize: 20 as Dp,
-  TabBarContainerBgColor: "#CACACA" as ColorValue,
+  TabBarContainerBgColor: Color(0xffcacaca),
   HoverDelayMillis: MotionTokens.durationMedium4,
   ExpandedAlphaShowDelayMillis: 1200,
   ExpandedAlphaHideDelayMillis: 800,
