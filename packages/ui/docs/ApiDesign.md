@@ -229,6 +229,15 @@ PICO's `ui:design` and `ui:foundation` APIs accept standard Jetpack Compose prim
 - **`Brush`:** Deferred until a concrete non-experimental PICO API requires non-solid gradients; use `Color` for solid colors in the meantime. If gradients are needed later, use a flat tagged `@OptimizedRecord`.
 - **`State<T>`:** Do not expose Compose `State<T>` in component props or `*Colors` / `*Defaults` records — pass plain values `T` and let React re-renders drive Compose state updates. Reactive `@Composable` helpers returning `State<T>` (such as `animateColorVibrantAsState` and `observeCurrentVibrantEffect`) are handled separately under `HR-1` / `HR-3`.
 
+## Design System Components
+
+Follow these conventions when wrapping `com.pico.spatial.ui:design` components:
+
+- **Scope (`ui:design` vs. `@expo/ui`):** Wrap all stable `com.pico.spatial.ui:design` components, including controls that overlap `@expo/ui/jetpack-compose` (`Button`, `Text`, `Icon`, `Switch`, `Checkbox`, `Slider`, `TextField`, `AlertDialog`, etc.), using PICO's API and `@expo-pico6/ui` types (`Color`, `Dp`, `TextStyle`, `PainterSource`, `BuiltinShape`). Keep `@expo/ui/jetpack-compose` for `Host`, Compose layout containers (`Column`, `Row`, `Box`, `LazyColumn`, `Spacer`), and 2D modifiers. Omit optional `interactionSource` parameters on interactive controls until `HR-3` is resolved.
+- **Naming and exports:** Export all wrapped `ui:design` components at the root `@expo-pico6/ui` entrypoint under their exact PICO names (no prefixing or subpath split, consistent with `offset`, `align`, and `matchParentSize`). Native view names stay unprefixed because Expo Modules scopes views per module (`ExpoPico6` vs. `ExpoUI`).
+- **Composable slots (`@Composable () -> Unit`):** Match Kotlin strictly — require explicit `<Text>` or `<NumberBadge>` elements in composable slots rather than auto-wrapping raw strings or numbers (Kotlin `String` parameters stay `string`). Remove the temporary string/number shortcuts in `TabBar`, `Sheet`, `HeadImageSheet`, and `Coachmark` once `Text` and `NumberBadge` are implemented.
+- **Theme-dependent `*Colors`, `*TextStyles`, and `*Defaults`:** Represent theme-dependent style/color objects (`ButtonColors`, `TextFieldColors`, `MenuItemColors`, `MenuItemTextStyles`, etc.) as unbranded partial records in TypeScript, backed by `@OptimizedRecord` classes with nullable fields in Kotlin whose omitted fields are resolved from `PicoTheme` inside `@Composable`. Mirror PICO's `@Composable` `*Defaults.*Colors(...)` and `*Defaults.*TextStyles(...)` factories in TypeScript accepting a single partial options object (for example `IconButtonDefaults.iconButtonColors({ containerColor: Color.Red })`) so PICO symbol names stay discoverable without long positional parameter lists; because the type is an unbranded partial record, passing a plain partial object directly on props (`colors={{ containerColor: Color.Red }}`) also works. Document in [`README.md`](../README.md) that omitted fields are `undefined` in TypeScript and resolved natively from `PicoTheme`. Non-composable `*Defaults` members (static constants, non-theme builders such as `ToolbarDefaults.contentConfiguration` or `IconButtonDefaults.iconButtonSize`, and helper components such as `CoachmarkDefaults.CoachmarkButton`) keep their normal signatures.
+
 ## Translating Kotlin-Only Features
 
 | Kotlin / Compose feature | TypeScript convention |
@@ -246,12 +255,14 @@ PICO's `ui:design` and `ui:foundation` APIs accept standard Jetpack Compose prim
 | `Painter` / `ImageVector` / `ImageBitmap` | `PainterSource = ImageSourcePropType \| PicoIcon`; Kotlin reuses `ImageSource` + `ExpoUIModule.imageLoader` via `rememberImageSourcePainter`. Keep `@Composable () -> Unit` icons as `ReactNode` slots |
 | `Brush` | Deferred (use `Color` for solid colors until a non-experimental PICO API requires gradients) |
 | `State<T>` on props / `*Colors` | Plain values `T` (React re-renders drive Compose state; reactive `@Composable` helpers deferred to `HR-1`/`HR-3`) |
+| `ui:design` controls overlapping `@expo/ui` (`Button`, `Text`, `Switch`) | Wrap with exact PICO names at the root `@expo-pico6/ui` export using PICO's API and `@expo-pico6/ui` types; keep `@expo/ui` for `Host`, layouts, and 2D modifiers |
+| Theme-dependent `*Defaults.*Colors(...)` / `*TextStyles(...)` | Unbranded partial record type in TS; mirror `*Defaults` factory accepting a partial options object (plain objects also accepted on props); Kotlin resolves omitted fields from `PicoTheme` inside `@Composable` |
 | `Set<ViewPoint>` | `readonly ViewPoint[]` (serializes directly over the native bridge; Kotlin deduplicates into a `Set`) |
 | Default parameters (`backgroundMaterial`) | Single function with matching positional parameters and defaults |
 | Overloads (`scale3D`) | One TypeScript overload signature per supported PICO overload |
 | Lambda overloads (`scale3D { ... }`, `rotate3D { ... }`) | Not supported |
 | Operator overloads (e.g. `offset + other`, `-offset`, `0f..1f`) | Expose Kotlin's underlying operator function names (`plus`, `minus`, `times`, `div`, `rem`, `unaryMinus`, `rangeTo`) as non-enumerable methods (or top-level functions for primitives) forwarding to Kotlin |
-| Trailing `@Composable` content lambdas | `children` for single-slot containers; keep prop names aligned with PICO's slot names for multi-slot components |
+| Trailing `@Composable` content lambdas | `children` for single-slot containers; keep prop names aligned with PICO's slot names for multi-slot components; require explicit elements (no string/number auto-wrapping) |
 | Content lambdas with a parameter (`content: (state) -> Unit`) | A function as `children` |
 | `sealed class` (`SurroundingsEffect`, `OpenStageResult`) | Union type + object with singleton instances (`===`) and callable `Symbol.hasInstance` factories (no `new`, checked with `instanceof`); flat tagged `@OptimizedRecord` |
 | Native objects (`LoadedModel`) | Expo shared object, so only an id crosses the bridge. View events can't contain one: send an id and let JS fetch the object |
